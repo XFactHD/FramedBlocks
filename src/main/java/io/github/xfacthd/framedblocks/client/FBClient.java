@@ -60,6 +60,7 @@ import io.github.xfacthd.framedblocks.client.render.block.FramedTankRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.FramedBlockDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.CollapsibleBlockDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.ConnectionPredicateDebugRenderer;
+import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadOutlineDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadWindingDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.item.BannerItemRenderer;
 import io.github.xfacthd.framedblocks.client.render.item.CamoApplicatorRenderer;
@@ -196,6 +197,7 @@ public final class FBClient {
     private static void onAttachDebugRenderers(AttachDebugRenderersEvent event) {
         FBContent.getBlockEntities().forEach(type -> event.attach(type.value(), ConnectionPredicateDebugRenderer.INSTANCE));
         FBContent.getBlockEntities().forEach(type -> event.attach(type.value(), QuadWindingDebugRenderer.INSTANCE));
+        FBContent.getBlockEntities().forEach(type -> event.attach(type.value(), QuadOutlineDebugRenderer.INSTANCE));
 
         event.attach(FBContent.BE_TYPE_FRAMED_COLLAPSIBLE_BLOCK.value(), CollapsibleBlockDebugRenderer.INSTANCE);
     }

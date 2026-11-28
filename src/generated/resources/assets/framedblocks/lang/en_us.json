@@ -347,6 +347,8 @@
   "config.framedblocks.devtools.connectionDebug.tooltip": "Enable debug renderer for testing ConnectionPredicates.\nBlockEntities from add-ons must be registered to the renderer via AttachDebugRenderersEvent.",
   "config.framedblocks.devtools.occlusionShapeDebug": "Occlusion shape debug",
   "config.framedblocks.devtools.occlusionShapeDebug.tooltip": "If enabled, switches block selection shape rendering to render the occlusion shape instead of the general shape",
+  "config.framedblocks.devtools.quadOutlineDebug": "Quad-outline debug",
+  "config.framedblocks.devtools.quadOutlineDebug.tooltip": "Enable quad-outline debug renderer to check for issues with quad bounds on transformed quads.\nBlockEntities from add-ons must be registered to the renderer via AttachDebugRenderersEvent.",
   "config.framedblocks.devtools.quadWindingDebug": "Quad-winding debug",
   "config.framedblocks.devtools.quadWindingDebug.tooltip": "Enable quad-winding debug renderer to check for issues with quad winding on transformed quads.\nBlockEntities from add-ons must be registered to the renderer via AttachDebugRenderersEvent.",
   "config.framedblocks.devtools.stateMergerDebug": "StateMerger debug",
