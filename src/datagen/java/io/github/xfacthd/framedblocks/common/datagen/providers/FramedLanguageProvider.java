@@ -784,6 +784,7 @@ public final class FramedLanguageProvider extends LanguageProvider {
         add("framedblocks.configuration.section.framedblocks.devtools.toml.title", "FramedBlocks Dev Tools Configuration");
         addConfigValue(DevToolsConfig.CONNECTION_DEBUG_VALUE, "ConnectionPredicate debug");
         addConfigValue(DevToolsConfig.QUAD_WINDING_DEBUG_VALUE, "Quad-winding debug");
+        addConfigValue(DevToolsConfig.QUAD_OUTLINE_DEBUG_VALUE, "Quad-outline debug");
         addConfigValue(DevToolsConfig.STATE_MERGER_DEBUG_VALUE, "StateMerger debug");
         addConfigValue(DevToolsConfig.STATE_MERGER_DEBUG_FILTER_VALUE, "StateMerger debug filter");
         addConfigValue(DevToolsConfig.OCCLUSION_SHAPE_DEBUG_VALUE, "Occlusion shape debug");

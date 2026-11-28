@@ -21,6 +21,7 @@ public final class DevToolsConfig {
 
     private static final String KEY_CONNECTION_DEBUG = "connectionDebug";
     private static final String KEY_QUAD_WINDING_DEBUG = "quadWindingDebug";
+    private static final String KEY_QUAD_OUTLINE_DEBUG = "quadOutlineDebug";
     private static final String KEY_STATE_MERGER_DEBUG = "stateMergerDebug";
     private static final String KEY_STATE_MERGER_DEBUG_FILTER = "stateMergerDebugFilter";
     private static final String KEY_OCCLUSION_SHAPE_DEBUG = "occlusionShapeDebug";
@@ -28,6 +29,7 @@ public final class DevToolsConfig {
 
     public static final ModConfigSpec.@Nullable BooleanValue CONNECTION_DEBUG_VALUE;
     public static final ModConfigSpec.@Nullable BooleanValue QUAD_WINDING_DEBUG_VALUE;
+    public static final ModConfigSpec.@Nullable BooleanValue QUAD_OUTLINE_DEBUG_VALUE;
     public static final ModConfigSpec.@Nullable BooleanValue STATE_MERGER_DEBUG_VALUE;
     public static final ModConfigSpec.@Nullable ConfigValue<String> STATE_MERGER_DEBUG_FILTER_VALUE;
     public static final ModConfigSpec.@Nullable BooleanValue OCCLUSION_SHAPE_DEBUG_VALUE;
@@ -35,6 +37,7 @@ public final class DevToolsConfig {
 
     private static boolean connectionDebug = false;
     private static boolean quadWindingDebug = false;
+    private static boolean quadOutlineDebug = false;
     private static boolean stateMergerDebug = false;
     @Nullable
     private static Pattern stateMergerDebugFilter = null;
@@ -54,6 +57,7 @@ public final class DevToolsConfig {
             SPEC = null;
             CONNECTION_DEBUG_VALUE = null;
             QUAD_WINDING_DEBUG_VALUE = null;
+            QUAD_OUTLINE_DEBUG_VALUE = null;
             STATE_MERGER_DEBUG_VALUE = null;
             STATE_MERGER_DEBUG_FILTER_VALUE = null;
             OCCLUSION_SHAPE_DEBUG_VALUE = null;
@@ -75,6 +79,13 @@ public final class DevToolsConfig {
                     )
                     .translation(translate(KEY_QUAD_WINDING_DEBUG))
                     .define(KEY_QUAD_WINDING_DEBUG, false);
+            QUAD_OUTLINE_DEBUG_VALUE = builder
+                    .comment(
+                            "Enable quad-outline debug renderer to check for issues with quad bounds on transformed quads.",
+                            "BlockEntities from add-ons must be registered to the renderer via AttachDebugRenderersEvent."
+                    )
+                    .translation(translate(KEY_QUAD_OUTLINE_DEBUG))
+                    .define(KEY_QUAD_OUTLINE_DEBUG, false);
             STATE_MERGER_DEBUG_VALUE = builder
                     .comment("If enabled, all model wrapper registrations will print which state properties of the associated block are used as-is and which ones are handled by a StateMerger")
                     .translation(translate(KEY_STATE_MERGER_DEBUG))
@@ -124,6 +135,7 @@ public final class DevToolsConfig {
         if (event.getConfig().getType() == ModConfig.Type.CLIENT && event.getConfig().getSpec() == SPEC) {
             connectionDebug = Objects.requireNonNull(CONNECTION_DEBUG_VALUE).get();
             quadWindingDebug = Objects.requireNonNull(QUAD_WINDING_DEBUG_VALUE).get();
+            quadOutlineDebug = Objects.requireNonNull(QUAD_OUTLINE_DEBUG_VALUE).get();
             stateMergerDebug = Objects.requireNonNull(STATE_MERGER_DEBUG_VALUE).get();
             String filter = Objects.requireNonNull(STATE_MERGER_DEBUG_FILTER_VALUE).get();
             stateMergerDebugFilter = filter.isBlank() ? null : Pattern.compile(filter);
@@ -145,6 +157,11 @@ public final class DevToolsConfig {
         @Override
         public boolean isQuadWindingDebugRendererEnabled() {
             return IN_DEV && quadWindingDebug;
+        }
+
+        @Override
+        public boolean isQuadOutlineDebugRendererEnabled() {
+            return IN_DEV && quadOutlineDebug;
         }
 
         @Override

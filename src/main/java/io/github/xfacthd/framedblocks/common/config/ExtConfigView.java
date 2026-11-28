@@ -69,6 +69,8 @@ public final class ExtConfigView {
 
         boolean isQuadWindingDebugRendererEnabled();
 
+        boolean isQuadOutlineDebugRendererEnabled();
+
         boolean isStateMergerDebugLoggingEnabled();
 
         @Nullable Pattern getStateMergerDebugFilter();
