@@ -731,8 +731,8 @@ public final class FramedLanguageProvider extends LanguageProvider {
     private void addConfigTranslations() {
         add("framedblocks.configuration.title", "FramedBlocks Configuration");
 
-        add("framedblocks.configuration.section.framedblocks.server.toml", "Server Settings");
-        add("framedblocks.configuration.section.framedblocks.server.toml.title", "FramedBlocks Server Configuration");
+        add("framedblocks.configuration.section.framedblocks.synced.toml", "Synced Settings");
+        add("framedblocks.configuration.section.framedblocks.synced.toml.title", "FramedBlocks Synced Configuration");
         addConfigCategory(SyncedConfig.TRANSLATION_CATEGORY_GENERAL, "General", "General Settings", "Configure general server settings");
         addConfigCategory(SyncedConfig.TRANSLATION_CATEGORY_POWERED_FRAMING_SAW, "Powered Framing Saw", "Powered Framing Saw Settings", "Configure Powered Framing Saw settings");
         addConfigValue(SyncedConfig.ALLOW_BLOCK_ENTITIES_VALUE, "Allow BlockEntities");
