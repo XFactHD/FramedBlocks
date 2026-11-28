@@ -3,6 +3,7 @@ package io.github.xfacthd.framedblocks.client.render.special;
 import com.mojang.math.Axis;
 import io.github.xfacthd.framedblocks.api.render.outline.OutlineRenderer;
 import io.github.xfacthd.framedblocks.api.util.MathUtils;
+import io.github.xfacthd.framedblocks.client.render.outline.LineRenderer;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedCollapsibleBlockEntity;
 import io.github.xfacthd.framedblocks.common.data.collapsible.HammerTarget;
@@ -63,7 +64,7 @@ public final class CollapsibleBlockIndicatorRenderer {
             poseStack.translate(-.5, -.5, -.5);
 
             float lineWidth = Minecraft.getInstance().gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth;
-            BlockOutlineRenderer.submitLineDraw(submitNodeCollector, poseStack, RenderTypes.linesTranslucent(), LINE_COLOR, lineWidth, RenderPhaseKeys.ALWAYS_ON_TOP, drawer -> {
+            LineRenderer.submit(submitNodeCollector, poseStack, RenderTypes.linesTranslucent(), LINE_COLOR, lineWidth, RenderPhaseKeys.ALWAYS_ON_TOP, drawer -> {
                 drawSectionOverlay(drawer, vY);
                 drawCornerMarkers(drawer, target.face(), target.pos(), vY);
             });

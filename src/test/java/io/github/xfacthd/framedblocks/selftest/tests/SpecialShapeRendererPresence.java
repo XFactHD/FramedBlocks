@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.selftest.tests;
 
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
-import io.github.xfacthd.framedblocks.client.render.special.BlockOutlineRenderer;
+import io.github.xfacthd.framedblocks.client.render.outline.BlockOutlineRenderer;
 import io.github.xfacthd.framedblocks.selftest.SelfTestReporter;
 import net.minecraft.world.level.block.Block;
 

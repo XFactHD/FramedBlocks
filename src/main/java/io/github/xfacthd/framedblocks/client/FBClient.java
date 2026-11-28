@@ -62,9 +62,9 @@ import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadWindingDebugR
 import io.github.xfacthd.framedblocks.client.render.item.BannerItemRenderer;
 import io.github.xfacthd.framedblocks.client.render.item.CamoApplicatorRenderer;
 import io.github.xfacthd.framedblocks.client.render.item.TankItemRenderer;
+import io.github.xfacthd.framedblocks.client.render.outline.BlockOutlineRenderer;
 import io.github.xfacthd.framedblocks.client.render.particle.BlockOverlayParticleProvider;
 import io.github.xfacthd.framedblocks.client.render.particle.CamoParticleProvider;
-import io.github.xfacthd.framedblocks.client.render.special.BlockOutlineRenderer;
 import io.github.xfacthd.framedblocks.client.render.special.CollapsibleBlockIndicatorRenderer;
 import io.github.xfacthd.framedblocks.client.render.special.DoubleBlockPartIndicatorRenderer;
 import io.github.xfacthd.framedblocks.client.render.special.GhostBlockFeatureRenderer;

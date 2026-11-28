@@ -1,4 +1,4 @@
-package io.github.xfacthd.framedblocks.client.render.special;
+package io.github.xfacthd.framedblocks.client.render.outline;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.xfacthd.framedblocks.api.model.CachingModel;

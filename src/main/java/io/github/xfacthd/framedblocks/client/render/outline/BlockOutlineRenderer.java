@@ -1,21 +1,18 @@
-package io.github.xfacthd.framedblocks.client.render.special;
+package io.github.xfacthd.framedblocks.client.render.outline;
 
 import com.google.common.base.Preconditions;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.logging.LogUtils;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.render.outline.OutlineRenderer;
-import io.github.xfacthd.framedblocks.api.render.outline.SimpleOutlineRenderer;
 import io.github.xfacthd.framedblocks.api.render.outline.RegisterOutlineRenderersEvent;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
 import io.github.xfacthd.framedblocks.common.config.DevToolsConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.feature.CustomFeatureRenderer;
 import net.minecraft.client.renderer.feature.submit.SubmitNode;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -29,7 +26,6 @@ import net.neoforged.fml.ModLoader;
 import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import net.neoforged.neoforge.client.submit.RenderPhaseKey;
 import net.neoforged.neoforge.client.submit.RenderPhaseKeys;
-import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
@@ -39,7 +35,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.function.Consumer;
 
 public final class BlockOutlineRenderer {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -113,18 +108,13 @@ public final class BlockOutlineRenderer {
 
     private static void submitLineDraw(SubmitNodeCollector submitNodeCollector, PoseStack poseStack, boolean highContrast, boolean translucent, float lineWidth, boolean improvedTransparency, LineRenderer renderer) {
         if (highContrast) {
-            submitLineDraw(submitNodeCollector, poseStack, RenderTypes.secondaryBlockOutline(), CommonColors.BLACK, 7F, RenderPhaseKeys.SOLID, renderer);
-            submitLineDraw(submitNodeCollector, poseStack, RenderTypes.linesDepthBias(), CommonColors.HIGH_CONTRAST_DIAMOND, lineWidth, RenderPhaseKeys.SOLID, renderer);
+            LineRenderer.submit(submitNodeCollector, poseStack, RenderTypes.secondaryBlockOutline(), CommonColors.BLACK, 7F, RenderPhaseKeys.SOLID, renderer);
+            LineRenderer.submit(submitNodeCollector, poseStack, RenderTypes.linesDepthBias(), CommonColors.HIGH_CONTRAST_DIAMOND, lineWidth, RenderPhaseKeys.SOLID, renderer);
         } else {
             RenderPhaseKey<SubmitNode> phase = translucent ? RenderPhaseKeys.AFTER_TERRAIN : RenderPhaseKeys.SHAPE_OUTLINES;
             RenderType renderType = improvedTransparency ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
-            submitLineDraw(submitNodeCollector, poseStack, renderType, DEFAULT_LINE_COLOR, lineWidth, phase, renderer);
+            LineRenderer.submit(submitNodeCollector, poseStack, renderType, DEFAULT_LINE_COLOR, lineWidth, phase, renderer);
         }
-    }
-
-    static void submitLineDraw(SubmitNodeCollector collector, PoseStack poseStack, RenderType renderType, int color, float lineWidth, RenderPhaseKey<SubmitNode> phase, LineRenderer renderer) {
-        SubmitNodeCollector.CustomGeometryRenderer customRenderer = (pose, buffer) -> renderer.accept(new LineDrawerImpl(pose, buffer, color, lineWidth));
-        collector.submitSpecial(phase, new CustomFeatureRenderer.Submit(poseStack.last().copy(), renderType, customRenderer));
     }
 
     public static void init() {
@@ -137,34 +127,6 @@ public final class BlockOutlineRenderer {
     public static boolean hasOutlineRenderer(IBlockType type) {
         return OUTLINE_RENDERERS.containsKey(type);
     }
-
-    private record LineDrawerImpl(PoseStack.Pose pose, VertexConsumer buffer, int lineColor, float lineWidth, Vector3f normal) implements SimpleOutlineRenderer.LineDrawer {
-        private static final int LINE_STRIDE = 6;
-        private static final String STRIDE_ERROR = "Packed vertex array size must be multiple of " + LINE_STRIDE;
-
-        LineDrawerImpl(PoseStack.Pose pose, VertexConsumer buffer, int lineColor, float lineWidth) {
-            this(pose, buffer, lineColor, lineWidth, new Vector3f());
-        }
-
-        @Override
-        public void drawLine(float x1, float y1, float z1, float x2, float y2, float z2) {
-            normal.set(x2 - x1, y2 - y1, z2 - z1).normalize();
-
-            buffer.addVertex(pose, x1, y1, z1).setColor(lineColor).setNormal(pose, normal).setLineWidth(lineWidth);
-            buffer.addVertex(pose, x2, y2, z2).setColor(lineColor).setNormal(pose, normal).setLineWidth(lineWidth);
-        }
-
-        @Override
-        public void drawLines(float[] vertices) {
-            Preconditions.checkArgument(vertices.length % LINE_STRIDE == 0, STRIDE_ERROR);
-
-            for (int i = 0; i < vertices.length; i += LINE_STRIDE) {
-                drawLine(vertices[i], vertices[i + 1], vertices[i + 2], vertices[i + 3], vertices[i + 4], vertices[i + 5]);
-            }
-        }
-    }
-
-    interface LineRenderer extends Consumer<OutlineRenderer.LineDrawer> { }
 
     private BlockOutlineRenderer() { }
 }
