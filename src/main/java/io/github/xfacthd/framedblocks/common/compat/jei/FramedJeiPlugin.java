@@ -48,7 +48,7 @@ public final class FramedJeiPlugin implements IModPlugin {
 
     private static boolean isCamoCraftingDisplayEnabled() {
         if (enableCamoCraftingDisplay == null) {
-            enableCamoCraftingDisplay = ClientConfig.VIEW.showCamoCraftingInJei();
+            enableCamoCraftingDisplay = ClientConfig.VIEW.isCamoCraftingJeiSupportEnabled();
         }
         return enableCamoCraftingDisplay;
     }

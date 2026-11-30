@@ -121,7 +121,7 @@ public final class FramedBlockItemModel implements ItemModel, CachingModel {
             @Nullable ItemOwner owner,
             int seed
     ) {
-        boolean showCamo = ConfigView.Client.INSTANCE.shouldRenderItemModelsWithCamo();
+        boolean showCamo = ConfigView.Client.INSTANCE.isItemModelCamoDisplayEnabled();
         CamoList camos = showCamo ? stack.getOrDefault(FramedConstants.Objects.DC_TYPE_CAMO_LIST, CamoList.EMPTY) : CamoList.EMPTY;
         Holder<BlockOverlay> overlay = showCamo ? stack.get(FramedConstants.Objects.DC_TYPE_BLOCK_OVERLAY) : null;
 

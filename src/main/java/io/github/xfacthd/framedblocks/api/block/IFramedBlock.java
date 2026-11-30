@@ -205,7 +205,7 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
     /// @return the loot param builder
     default LootParams.Builder getCamoDrops(LootParams.Builder builder) {
         if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof IFramedBlockEntity be) {
-            boolean dropCamo = ConfigView.Synced.INSTANCE.shouldConsumeCamoItem() &&
+            boolean dropCamo = ConfigView.Synced.INSTANCE.isCamoItemConsumed() &&
                     !builder.getParameter(LootContextParams.TOOL).has(FramedConstants.Objects.DC_TYPE_RETAIN_CAMO);
             builder.withDynamicDrop(DYNAMIC_DROPS, consumer ->
                     be.addAdditionalDrops(consumer, dropCamo)
@@ -280,7 +280,7 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
     /// @param adjPos   The position of the block being occluded
     /// @param adjState The state of the block being occluded
     default boolean canOccludeNeighbor(BlockGetter level, BlockPos pos, BlockState state, BlockPos adjPos, BlockState adjState) {
-        if (!ConfigView.Synced.INSTANCE.enableIntangibility()) {
+        if (!ConfigView.Synced.INSTANCE.isIntangibilityEnabled()) {
             return true;
         }
         if (adjState.getBlock() instanceof IFramedBlock adjBlock && adjBlock.isIntangible(adjState, level, adjPos, null)) {
@@ -396,7 +396,7 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
     /// @param pos   The position of this block
     /// @param ctx   The collision context the intangibility is queried in
     default boolean isIntangible(@SuppressWarnings("unused") BlockState state, BlockGetter level, BlockPos pos, @Nullable CollisionContext ctx) {
-        if (!ConfigView.Synced.INSTANCE.enableIntangibility() || !getBlockType().allowMakingIntangible()) {
+        if (!ConfigView.Synced.INSTANCE.isIntangibilityEnabled() || !getBlockType().allowMakingIntangible()) {
             return false;
         }
         return level.getBlockEntity(pos) instanceof IFramedBlockEntity be && be.isIntangible(ctx);

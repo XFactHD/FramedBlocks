@@ -136,12 +136,12 @@ public final class SyncedConfig {
 
     public static final class ViewImpl implements ExtConfigView.Synced {
         @Override
-        public boolean allowBlockEntities() {
+        public boolean isBlockEntityAsCamoEnabled() {
             return allowBlockEntities;
         }
 
         @Override
-        public boolean enableIntangibility() {
+        public boolean isIntangibilityEnabled() {
             return enableIntangibility;
         }
 
@@ -151,7 +151,7 @@ public final class SyncedConfig {
         }
 
         @Override
-        public boolean shouldConsumeCamoItem() {
+        public boolean isCamoItemConsumed() {
             return consumeCamoItem;
         }
 

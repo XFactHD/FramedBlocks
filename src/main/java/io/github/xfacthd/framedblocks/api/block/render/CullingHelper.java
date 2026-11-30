@@ -41,7 +41,7 @@ public final class CullingHelper {
         }
 
         boolean fullFace = state.framedblocks$getCache().isFullFace(side);
-        if (!adjFramed || fullFace || !ConfigView.Client.INSTANCE.detailedCullingEnabled()) {
+        if (!adjFramed || fullFace || !ConfigView.Client.INSTANCE.isDetailedCullingEnabled()) {
             if (fullFace && (!adjFramed || adjState.framedblocks$getCache().isFullFace(side.getOpposite()))) {
                 CamoContent<?> camoContent = blockEntity.getCamo(side, null).getContent();
                 if (adjFramed) {

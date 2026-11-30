@@ -21,7 +21,7 @@ public final class PhantomPasteItem extends Item {
     @Override
     @SuppressWarnings("deprecation")
     public void appendHoverText(ItemStack stack, TooltipContext ctx, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
-        if (!ConfigView.Synced.INSTANCE.enableIntangibility()) {
+        if (!ConfigView.Synced.INSTANCE.isIntangibilityEnabled()) {
             lines.accept(FEATURE_DISABLED);
         }
     }

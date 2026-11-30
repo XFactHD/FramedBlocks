@@ -207,7 +207,7 @@ abstract sealed class FramingSawTransferHandler<C extends AbstractContainerMenu 
 
         @Override
         protected boolean useAlternativeInputs() {
-            return ClientConfig.VIEW.useAlternativesInSawJeiTransfer();
+            return ClientConfig.VIEW.isAlternativeInputsEnabledInSawJeiTransfer();
         }
     }
 
@@ -218,7 +218,7 @@ abstract sealed class FramingSawTransferHandler<C extends AbstractContainerMenu 
 
         @Override
         protected @Nullable IRecipeTransferError transferRecipeInputs(IRecipeTransferContext<FramingSawRecipe, PoweredFramingSawMenu> context, boolean doTransfer) {
-            if (!ClientConfig.VIEW.transferItemsInPoweredSawJeiTransfer()) {
+            if (!ClientConfig.VIEW.isItemTransferEnabledInPoweredSawJeiTransfer()) {
                 return null;
             }
             IRecipeTransferError error = super.transferRecipeInputs(context, doTransfer);
@@ -230,7 +230,7 @@ abstract sealed class FramingSawTransferHandler<C extends AbstractContainerMenu 
 
         @Override
         protected boolean useAlternativeInputs() {
-            return ClientConfig.VIEW.useAlternativesInPoweredSawJeiTransfer();
+            return ClientConfig.VIEW.isAlternativeInputsEnabledInPoweredSawJeiTransfer();
         }
     }
 

@@ -55,7 +55,7 @@ public final class GhostBlockRenderer {
     private static final ContextKey<List<GhostRenderState>> DATA_KEY = new ContextKey<>(Utils.id("placement_preview"));
 
     private static void onExtractRenderState(ExtractLevelRenderStateEvent event) {
-        if (!ClientConfig.VIEW.showGhostBlocks()) {
+        if (!ClientConfig.VIEW.isPlacementPreviewEnabled()) {
             return;
         }
 

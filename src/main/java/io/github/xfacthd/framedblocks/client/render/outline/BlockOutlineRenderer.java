@@ -43,7 +43,7 @@ public final class BlockOutlineRenderer {
     private static final Set<IBlockType> ERRORED_TYPES = new HashSet<>();
 
     public static void onRenderBlockHighlight(ExtractBlockOutlineRenderStateEvent event) {
-        if (!ClientConfig.VIEW.useFancySelectionBoxes() && !DevToolsConfig.VIEW.isOcclusionShapeDebugRenderingEnabled()) {
+        if (!ClientConfig.VIEW.isAdvancedBlockOutlinesEnabled() && !DevToolsConfig.VIEW.isOcclusionShapeDebugRenderingEnabled()) {
             return;
         }
 

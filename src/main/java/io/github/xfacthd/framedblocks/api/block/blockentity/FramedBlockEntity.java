@@ -30,7 +30,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.TriState;
 import net.minecraft.world.InteractionHand;
@@ -487,7 +486,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
 
     @Override
     public final boolean isIntangible(@Nullable CollisionContext ctx) {
-        if (!ConfigView.Synced.INSTANCE.enableIntangibility() || !intangible) {
+        if (!ConfigView.Synced.INSTANCE.isIntangibilityEnabled() || !intangible) {
             return false;
         }
 

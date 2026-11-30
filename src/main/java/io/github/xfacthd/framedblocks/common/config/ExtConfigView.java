@@ -23,23 +23,23 @@ public final class ExtConfigView {
 
         SolidFrameMode getSolidFrameMode();
 
-        boolean showButtonPlateOverlay();
+        boolean isButtonPlateOverlayEnabled();
 
-        boolean showSpecialCubeOverlay();
+        boolean isSpecialCubeOverlayEnabled();
 
-        boolean shouldRenderCamoInJade();
+        boolean isCamoShownInJadeTooltip();
 
-        boolean showCamoCraftingInJei();
+        boolean isCamoCraftingJeiSupportEnabled();
 
-        boolean useAlternativesInSawJeiTransfer();
+        boolean isAlternativeInputsEnabledInSawJeiTransfer();
 
-        boolean useAlternativesInPoweredSawJeiTransfer();
+        boolean isAlternativeInputsEnabledInPoweredSawJeiTransfer();
 
-        boolean transferItemsInPoweredSawJeiTransfer();
+        boolean isItemTransferEnabledInPoweredSawJeiTransfer();
 
         boolean isDoubleBlockPartIndicatorEnabled();
 
-        OverlayDisplayMode getMaxOverlayMode();
+        OverlayDisplayMode getGlobalMaxOverlayMode();
 
         OverlayDisplayMode getStateLockMode();
 

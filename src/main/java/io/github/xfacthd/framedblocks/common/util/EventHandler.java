@@ -32,7 +32,7 @@ public final class EventHandler {
                 }
             }
 
-            if (SyncedConfig.VIEW.enableIntangibility() && !event.isCanceled() && block.getBlockType().allowMakingIntangible()) {
+            if (SyncedConfig.VIEW.isIntangibilityEnabled() && !event.isCanceled() && block.getBlockType().allowMakingIntangible()) {
                 if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be && be.isIntangible(null)) {
                     event.setCanceled(true);
                 }

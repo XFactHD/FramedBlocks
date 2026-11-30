@@ -18,7 +18,7 @@ abstract sealed class GhostBlockRenderConfig {
     private static final GhostBlockRenderConfig FALLBACK = new Fallback();
 
     static GhostBlockRenderConfig get() {
-        return ClientConfig.VIEW.useAltGhostRenderer() ? FALLBACK : DEFAULT;
+        return ClientConfig.VIEW.isAlternatePlacementPreviewRendererEnabled() ? FALLBACK : DEFAULT;
     }
 
     void setupSamplers(FeatureFrameContext context, RenderPass renderPass) {

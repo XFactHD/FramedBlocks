@@ -13,16 +13,16 @@ public final class ConfigView {
         Synced INSTANCE = Utils.loadService(Synced.class);
 
         /// {@return whether blocks with BEs can be used as camos}
-        boolean allowBlockEntities();
+        boolean isBlockEntityAsCamoEnabled();
 
         /// {@return whether framed blocks can be made intangible}
-        boolean enableIntangibility();
+        boolean isIntangibilityEnabled();
 
         /// {@return whether the One-Way Window is owned by the player who placed it and can only be configured by said player}
         boolean isOneWayWindowOwnable();
 
         /// {@return whether the camo item should be consumed on application and dropped on removal of the camo}
-        boolean shouldConsumeCamoItem();
+        boolean isCamoItemConsumed();
 
         /// {@return the light value to use when glowstone is applied to a block}
         int getGlowstoneLightLevel();
@@ -37,16 +37,16 @@ public final class ConfigView {
         Client INSTANCE = Utils.loadService(ConfigView.Client.class);
 
         /// {@return whether a placement preview will be rendered while holding a framed block}
-        boolean showGhostBlocks();
+        boolean isPlacementPreviewEnabled();
 
         /// {@return whether an alternative render type should be used for the placement preview in an attempt to improve compatibility with certain shaders}
-        boolean useAltGhostRenderer();
+        boolean isAlternatePlacementPreviewRendererEnabled();
 
         /// {@return whether custom shape-adapted selection boxes are drawn instead of the collision box}
-        boolean useFancySelectionBoxes();
+        boolean isAdvancedBlockOutlinesEnabled();
 
         /// {@return whether all faces should be checked for interaction with neighboring blocks for culling purposes instead of only full faces}
-        boolean detailedCullingEnabled();
+        boolean isDetailedCullingEnabled();
 
         /// {@return the detail level of connected textures support}
         ConTexMode getConTexMode();
@@ -55,7 +55,7 @@ public final class ConfigView {
         CamoMessageVerbosity getCamoMessageVerbosity();
 
         /// {@return whether item models of framed blocks should render with the camo stored on the stack, if present}
-        boolean shouldRenderItemModelsWithCamo();
+        boolean isItemModelCamoDisplayEnabled();
     }
 
     /// Provides access to the values of the dev-tools client config.

@@ -54,7 +54,7 @@ public record MarkedPressurePlateOverlayProvider(Material.Baked frameMaterial, B
             default -> throw new IllegalArgumentException("Invalid block: " + block);
         };
         return ctx -> {
-            if (!ClientConfig.VIEW.showButtonPlateOverlay()) {
+            if (!ClientConfig.VIEW.isButtonPlateOverlayEnabled()) {
                 return null;
             }
             return new MarkedPressurePlateOverlayProvider(ctx.materialLookup().getMaterial(frameMaterial), frameShaderState);

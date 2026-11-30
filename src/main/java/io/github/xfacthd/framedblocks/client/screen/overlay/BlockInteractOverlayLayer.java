@@ -34,7 +34,7 @@ public final class BlockInteractOverlayLayer implements GuiLayer {
             return;
         }
 
-        OverlayDisplayMode cfgMode = ClientConfig.VIEW.getMaxOverlayMode();
+        OverlayDisplayMode cfgMode = ClientConfig.VIEW.getGlobalMaxOverlayMode();
         Identifier renderedOverlay = null;
         for (BlockInteractOverlayWrapper overlay : OVERLAYS) {
             if (overlay.render(graphics, player, cfgMode)) {

@@ -72,7 +72,7 @@ public final class CamoApplicationRecipe extends CustomRecipe {
             return false;
         }
 
-        boolean consume = ConfigView.Synced.INSTANCE.shouldConsumeCamoItem();
+        boolean consume = ConfigView.Synced.INSTANCE.isCamoItemConsumed();
 
         ItemStack camoOneStack = input.getItem(CAMO_ONE_X, CAMO_ONE_Y);
         boolean camoOne = false;
@@ -109,7 +109,7 @@ public final class CamoApplicationRecipe extends CustomRecipe {
             return ItemStack.EMPTY;
         }
 
-        boolean consume = ConfigView.Synced.INSTANCE.shouldConsumeCamoItem();
+        boolean consume = ConfigView.Synced.INSTANCE.isCamoItemConsumed();
         List<CamoContainer<?, ?>> camos = new ArrayList<>(2);
 
         ItemStack camoOneStack = input.getItem(CAMO_ONE_X, CAMO_ONE_Y);
@@ -144,7 +144,7 @@ public final class CamoApplicationRecipe extends CustomRecipe {
             remaining.set(TOOL_INDEX, input.getItem(TOOL_X, TOOL_Y).copy());
         }
 
-        boolean consume = ConfigView.Synced.INSTANCE.shouldConsumeCamoItem();
+        boolean consume = ConfigView.Synced.INSTANCE.isCamoItemConsumed();
 
         ItemStack camoOneStack = input.getItem(CAMO_ONE_X, CAMO_ONE_Y);
         if (!camoOneStack.isEmpty()) {

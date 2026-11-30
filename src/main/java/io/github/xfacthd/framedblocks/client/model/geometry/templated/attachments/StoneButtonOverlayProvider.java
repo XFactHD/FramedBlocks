@@ -74,7 +74,7 @@ public record StoneButtonOverlayProvider(
 
     private static Factory makeSmallFactory(Direction facing, Direction.Axis wideAxis) {
         return ctx -> {
-            if (!ClientConfig.VIEW.showButtonPlateOverlay()) {
+            if (!ClientConfig.VIEW.isButtonPlateOverlayEnabled()) {
                 return null;
             }
 
@@ -100,7 +100,7 @@ public record StoneButtonOverlayProvider(
         for (Direction facing : Direction.values()) {
             @Nullable Direction[] cullFaces = new @Nullable Direction[] { facing.getOpposite(), null };
             factories[facing.ordinal()] = ctx -> {
-                if (!ClientConfig.VIEW.showButtonPlateOverlay()) {
+                if (!ClientConfig.VIEW.isButtonPlateOverlayEnabled()) {
                     return null;
                 }
 

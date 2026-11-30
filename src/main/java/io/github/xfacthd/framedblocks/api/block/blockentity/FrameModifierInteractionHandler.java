@@ -33,7 +33,7 @@ sealed class FrameModifierInteractionHandler {
     static final class Intangibility extends FrameModifierInteractionHandler {
         @Override
         public boolean apply(FramedBlockEntity blockEntity, FrameModifier modifier, ItemAccess itemAccess, ItemResource resource) {
-            if (!ConfigView.Synced.INSTANCE.enableIntangibility() || !blockEntity.getBlockType().allowMakingIntangible()) {
+            if (!ConfigView.Synced.INSTANCE.isIntangibilityEnabled() || !blockEntity.getBlockType().allowMakingIntangible()) {
                 return false;
             }
             return super.apply(blockEntity, modifier, itemAccess, resource);

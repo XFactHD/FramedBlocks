@@ -46,7 +46,7 @@ final class FramedBlockElement extends Element {
                     poseStack.translate(-.5, -.5, -.5);
                 },
                 Lighting.Entry.ITEMS_3D,
-                ClientConfig.VIEW.shouldRenderCamoInJade()
+                ClientConfig.VIEW.isCamoShownInJadeTooltip()
         );
     }
 

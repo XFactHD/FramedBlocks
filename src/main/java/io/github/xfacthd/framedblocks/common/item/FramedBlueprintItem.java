@@ -237,7 +237,7 @@ public class FramedBlueprintItem extends FramedToolItem {
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canCopyAllCamos(CamoList camos) {
-        if (!SyncedConfig.VIEW.shouldConsumeCamoItem()) {
+        if (!SyncedConfig.VIEW.isCamoItemConsumed()) {
             return true;
         }
 
@@ -248,7 +248,7 @@ public class FramedBlueprintItem extends FramedToolItem {
     private static List<ItemStack> collectMaterials(BlueprintData data, CamoList camos) {
         List<ItemStack> materials = new ArrayList<>();
         materials.add(getBlockItem(data));
-        if (SyncedConfig.VIEW.shouldConsumeCamoItem()) {
+        if (SyncedConfig.VIEW.isCamoItemConsumed()) {
             materials.addAll(getCamoStacksMerged(camos));
         }
 

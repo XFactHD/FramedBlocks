@@ -82,7 +82,7 @@ public final class FramedBlocks {
         CrashReportCallables.registerCrashCallable(
                 "FramedBlocks BlockEntity Warning",
                 FramedBlocks::getBlockEntityWarning,
-                SyncedConfig.VIEW::allowBlockEntities
+                SyncedConfig.VIEW::isBlockEntityAsCamoEnabled
         );
     }
 

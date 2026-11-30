@@ -43,14 +43,14 @@ public class FramedMarkedCubeGeometry extends FramedCubeGeometry {
     }
 
     public static FramedCubeGeometry slime(GeometryFactory.Context ctx) {
-        if (ClientConfig.VIEW.showSpecialCubeOverlay()) {
+        if (ClientConfig.VIEW.isSpecialCubeOverlayEnabled()) {
             return new FramedMarkedCubeGeometry(ctx, Blocks.SLIME_BLOCK.defaultBlockState());
         }
         return new FramedCubeGeometry(ctx);
     }
 
     public static FramedCubeGeometry redstone(GeometryFactory.Context ctx) {
-        if (ClientConfig.VIEW.showSpecialCubeOverlay()) {
+        if (ClientConfig.VIEW.isSpecialCubeOverlayEnabled()) {
             return new FramedMarkedCubeGeometry(ctx, Blocks.REDSTONE_BLOCK.defaultBlockState());
         }
         return new FramedCubeGeometry(ctx);

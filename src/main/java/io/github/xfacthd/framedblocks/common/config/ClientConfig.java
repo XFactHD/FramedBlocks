@@ -337,12 +337,12 @@ public final class ClientConfig {
 
     public static final class ViewImpl implements ExtConfigView.Client {
         @Override
-        public boolean showGhostBlocks() {
+        public boolean isPlacementPreviewEnabled() {
             return showGhostBlocks;
         }
 
         @Override
-        public boolean useAltGhostRenderer() {
+        public boolean isAlternatePlacementPreviewRendererEnabled() {
             return altGhostRenderer;
         }
 
@@ -352,12 +352,12 @@ public final class ClientConfig {
         }
 
         @Override
-        public boolean useFancySelectionBoxes() {
+        public boolean isAdvancedBlockOutlinesEnabled() {
             return fancyHitboxes;
         }
 
         @Override
-        public boolean detailedCullingEnabled() {
+        public boolean isDetailedCullingEnabled() {
             return detailedCulling;
         }
 
@@ -372,7 +372,7 @@ public final class ClientConfig {
         }
 
         @Override
-        public boolean shouldRenderItemModelsWithCamo() {
+        public boolean isItemModelCamoDisplayEnabled() {
             return renderItemModelsWithCamo;
         }
 
@@ -382,37 +382,37 @@ public final class ClientConfig {
         }
 
         @Override
-        public boolean showButtonPlateOverlay() {
+        public boolean isButtonPlateOverlayEnabled() {
             return showButtonPlateOverlay;
         }
 
         @Override
-        public boolean showSpecialCubeOverlay() {
+        public boolean isSpecialCubeOverlayEnabled() {
             return showSpecialCubeOverlay;
         }
 
         @Override
-        public boolean shouldRenderCamoInJade() {
+        public boolean isCamoShownInJadeTooltip() {
             return renderCamoInJade;
         }
 
         @Override
-        public boolean showCamoCraftingInJei() {
+        public boolean isCamoCraftingJeiSupportEnabled() {
             return showCamoCraftingInJei;
         }
 
         @Override
-        public boolean useAlternativesInSawJeiTransfer() {
+        public boolean isAlternativeInputsEnabledInSawJeiTransfer() {
             return useAlternativesInSawJeiTransfer;
         }
 
         @Override
-        public boolean useAlternativesInPoweredSawJeiTransfer() {
+        public boolean isAlternativeInputsEnabledInPoweredSawJeiTransfer() {
             return useAlternativesInPoweredSawJeiTransfer;
         }
 
         @Override
-        public boolean transferItemsInPoweredSawJeiTransfer() {
+        public boolean isItemTransferEnabledInPoweredSawJeiTransfer() {
             return transferItemsInPoweredSawJeiTransfer;
         }
 
@@ -422,7 +422,7 @@ public final class ClientConfig {
         }
 
         @Override
-        public OverlayDisplayMode getMaxOverlayMode() {
+        public OverlayDisplayMode getGlobalMaxOverlayMode() {
             return maxOverlayMode;
         }
 
