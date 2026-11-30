@@ -1,9 +1,9 @@
 package io.github.xfacthd.framedblocks.client.model.template;
 
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.model.template.GeometryTemplateSpec;
 import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
 import io.github.xfacthd.framedblocks.api.util.Utils;
-import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import io.github.xfacthd.framedblocks.client.util.CacheCleaner;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.core.Holder;
@@ -56,7 +56,7 @@ public final class GeometryTemplateSpecImpl extends GeometryTemplateSpec {
         int specCount = 0;
         for (Map.Entry<Block, GeometryTemplateSpecImpl> entry : SPECS_BY_BLOCK.entrySet()) {
             GeometryTemplateSpecImpl templateSpec = entry.getValue();
-            specCount += templateSpec.resolve(entry.getKey(), ModelWrappingManager.tryGetStateMerger(entry.getKey()));
+            specCount += templateSpec.resolve(entry.getKey(), ((IFramedBlock) entry.getKey()).getStateMerger());
             GeometryTemplateManager.registerSourceFiles(
                     templateSpec.builtSpecs.values()
                             .stream()

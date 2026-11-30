@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Set;
 
 public class FramedMiniCubeBlock extends FramedBlock {
-    public static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new MiniCubeStateMerger());
+    private static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new MiniCubeStateMerger());
 
     public FramedMiniCubeBlock(Properties props) {
         super(BlockType.FRAMED_MINI_CUBE, props);
@@ -73,6 +73,11 @@ public class FramedMiniCubeBlock extends FramedBlock {
     public TriState shouldNotifyBlockEntityOfWrenchRotation(WrenchRotationMode mode, BlockState oldState, BlockState newState) {
         boolean quadrantChanged = DirUtils.isDifferentRot16Quadrant(oldState, newState);
         return quadrantChanged ? TriState.DEFAULT : TriState.FALSE;
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return STATE_MERGER;
     }
 
     @Override

@@ -52,7 +52,7 @@ import java.util.List;
 import java.util.Set;
 
 public final class FramedStandingSignBlock extends StandingSignBlock implements IFramedBlockInternal {
-    public static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new RotatingSignStateMerger());
+    static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new RotatingSignStateMerger());
 
     public FramedStandingSignBlock(Properties properties) {
         super(WoodType.OAK, IFramedBlock.applyDefaultProperties(properties, BlockType.FRAMED_SIGN)
@@ -147,6 +147,11 @@ public final class FramedStandingSignBlock extends StandingSignBlock implements 
     @Override
     public BlockType getBlockType() {
         return BlockType.FRAMED_SIGN;
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return STATE_MERGER;
     }
 
     @Override

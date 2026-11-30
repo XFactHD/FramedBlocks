@@ -5,6 +5,7 @@ import io.github.xfacthd.framedblocks.api.block.PlacementStateBuilder;
 import io.github.xfacthd.framedblocks.api.block.item.placement.StateCycleSpec;
 import io.github.xfacthd.framedblocks.api.compat.jade.JadeDisplayConfig;
 import io.github.xfacthd.framedblocks.api.component.WrenchRotationMode;
+import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.api.util.MathUtils;
 import io.github.xfacthd.framedblocks.common.FBContent;
@@ -167,6 +168,11 @@ public class FramedGateBlock extends FramedBlock {
 
     private void playSound(@Nullable Entity entity, Level level, BlockPos pos, boolean open) {
         level.playSound(entity, pos, open ? openSound : closeSound, SoundSource.BLOCKS, 1F, level.getRandom().nextFloat() * .1F + .9F);
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return FramedDoorBlock.STATE_MERGER;
     }
 
     @Override

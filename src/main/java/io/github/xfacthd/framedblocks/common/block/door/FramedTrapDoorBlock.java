@@ -7,6 +7,8 @@ import io.github.xfacthd.framedblocks.api.block.item.placement.PropertyLabels;
 import io.github.xfacthd.framedblocks.api.block.item.placement.StateCycleSpec;
 import io.github.xfacthd.framedblocks.api.compat.jade.JadeDisplayConfig;
 import io.github.xfacthd.framedblocks.api.component.WrenchRotationMode;
+import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
+import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMergers;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.common.block.IFramedBlockInternal;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
@@ -139,6 +141,11 @@ public class FramedTrapDoorBlock extends TrapDoorBlock implements IFramedBlockIn
     @Override
     public BlockType getBlockType() {
         return type;
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return StateMergers.POWERED;
     }
 
     @Override

@@ -1,6 +1,8 @@
 package io.github.xfacthd.framedblocks.client.apiimpl;
 
+import com.google.common.base.Preconditions;
 import com.mojang.datafixers.util.Either;
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.camo.resource.ResourceCamoContent;
 import io.github.xfacthd.framedblocks.api.camo.resource.ResourceCamoContentClientHandler;
@@ -54,6 +56,7 @@ import java.util.function.BiConsumer;
 public final class InternalClientApiImpl implements InternalClientAPI {
     @Override
     public GeometryTemplateSpec createGeometryTemplateSpec(Holder<Block> block, BiConsumer<BlockState, GeometryTemplateSpec.SpecEntryBuilder> builderOperator) {
+        Preconditions.checkArgument(block.value() instanceof IFramedBlock, "Cannot create geometry template for non-IFramedBlock");
         return GeometryTemplateSpecImpl.createImpl(block, builderOperator);
     }
 

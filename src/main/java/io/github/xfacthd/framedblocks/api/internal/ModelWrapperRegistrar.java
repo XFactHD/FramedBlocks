@@ -14,15 +14,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.function.Function;
 
 public interface ModelWrapperRegistrar {
-    void wrapSingle(Holder<Block> block, GeometryFactory geometryFactory, StateMerger stateMerger);
+    void wrapSingle(Holder<Block> block, GeometryFactory geometryFactory);
 
-    void wrapSingle(Holder<Block> block, GeometryTemplateSpec templateSpec, StateMerger stateMerger);
+    void wrapSingle(Holder<Block> block, GeometryTemplateSpec templateSpec);
 
-    void wrapDouble(Holder<Block> block, StateMerger stateMerger);
+    void wrapDouble(Holder<Block> block);
 
-    void wrapCustom(Holder<Block> block, ModelFactory modelFactory, StateMerger stateMerger);
+    void wrapCustom(Holder<Block> block, ModelFactory modelFactory);
 
-    void copyModels(Holder<Block> block, Holder<Block> srcBlock, StateMerger stateMerger);
+    void copyModels(Holder<Block> block, Holder<Block> srcBlock);
 
     void wrapEmpty(Holder<Block> block);
 

@@ -45,14 +45,18 @@ import java.util.List;
 import java.util.Set;
 
 public class FramedStairsBlock extends StairBlock implements IFramedBlockInternal, ShapeLockableBlock {
-    public static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new StairStateMerger());
-
     private final BlockType type;
+    private final StateMerger stateMerger;
 
+    @SuppressWarnings("SwitchStatementWithTooFewBranches")
     public FramedStairsBlock(BlockType type, Properties props) {
         this.type = type;
         super(FBContent.BLOCK_FRAMED_CUBE.value().defaultBlockState(), IFramedBlock.applyDefaultProperties(props, type));
         BlockUtils.configureStandardProperties(this);
+        this.stateMerger = switch (type) {
+            case FRAMED_STAIRS -> StateMergers.compound(StateMergers.DEFAULT, new StairStateMerger());
+            default -> StateMergers.DEFAULT;
+        };
     }
 
     @Override
@@ -165,6 +169,11 @@ public class FramedStairsBlock extends StairBlock implements IFramedBlockInterna
                 .propertyPrinter(SHAPE, PropertyLabels.SHAPE)
                 .propertyPrinter(HALF, PropertyLabels.HALF)
                 .build();
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return stateMerger;
     }
 
     @Override

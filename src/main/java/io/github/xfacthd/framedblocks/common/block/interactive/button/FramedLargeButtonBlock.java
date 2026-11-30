@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.Set;
 
 public class FramedLargeButtonBlock extends FramedButtonBlock {
-    public static final StateMerger LARGE_STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new LargeButtonStateMerger());
+    private static final StateMerger LARGE_STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new LargeButtonStateMerger());
     private static final VoxelShape SHAPE_BOTTOM = box(1, 0, 1, 15, 2, 15);
     private static final VoxelShape SHAPE_BOTTOM_PRESSED = box(1, 0, 1, 15, 1, 15);
     private static final VoxelShape SHAPE_TOP = box(1, 14, 1, 15, 16, 15);
@@ -36,6 +36,11 @@ public class FramedLargeButtonBlock extends FramedButtonBlock {
     @Override
     public boolean doesBlockOccludeBeaconBeam(BlockState state, LevelReader level, BlockPos pos) {
         return state.getValue(FACE) != AttachFace.WALL;
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return LARGE_STATE_MERGER;
     }
 
     public static VoxelShape getShape(BlockState state) {

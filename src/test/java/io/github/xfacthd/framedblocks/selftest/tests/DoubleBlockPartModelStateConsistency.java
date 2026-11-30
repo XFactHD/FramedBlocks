@@ -1,9 +1,8 @@
 package io.github.xfacthd.framedblocks.selftest.tests;
 
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.IFramedDoubleBlock;
 import io.github.xfacthd.framedblocks.api.block.doubleblock.DoubleBlockParts;
-import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingHandler;
-import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import io.github.xfacthd.framedblocks.selftest.SelfTestReporter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,8 +28,7 @@ public final class DoubleBlockPartModelStateConsistency {
     }
 
     private static void testPart(SelfTestReporter reporter, IFramedDoubleBlock block, BlockState state) {
-        ModelWrappingHandler handler = ModelWrappingManager.getHandler(state.getBlock());
-        BlockState filtered = handler.getStateMerger().apply(state);
+        BlockState filtered = ((IFramedBlock) state.getBlock()).getStateMerger().apply(state);
         if (filtered != state) {
             List<String> diffs = new ArrayList<>();
             for (Property<?> property : state.getProperties()) {

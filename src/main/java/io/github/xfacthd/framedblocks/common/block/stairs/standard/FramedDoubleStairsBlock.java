@@ -118,7 +118,7 @@ public class FramedDoubleStairsBlock extends FramedStairsBlock implements IFrame
                     .setValue(FramedProperties.TOP, !top);
         };
 
-        return new DoubleBlockParts(FramedStairsBlock.STATE_MERGER.apply(partOne), partTwo);
+        return new DoubleBlockParts(partOne, partTwo);
     }
 
     @Override

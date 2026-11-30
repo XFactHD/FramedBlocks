@@ -5,9 +5,8 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import io.github.xfacthd.framedblocks.api.block.CopycatStyleBlock;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.ShapeLockableBlock;
-import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingHandler;
-import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import io.github.xfacthd.framedblocks.cmdtests.SpecialTestCommand;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
@@ -54,9 +53,13 @@ public final class BlockStateInfo {
         for (BlockType type : TYPES) {
             Block block = FBContent.byType(type);
             String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
-            ModelWrappingHandler wrapper = ModelWrappingManager.getHandler(block);
             int stateCount = block.getStateDefinition().getPossibleStates().size();
-            int modelStateCount = wrapper.getVisitedStateCount();
+            int modelStateCount = (int) block.getStateDefinition()
+                    .getPossibleStates()
+                    .stream()
+                    .map(((IFramedBlock) block).getStateMerger()::apply)
+                    .distinct()
+                    .count();
 
             String blockOverlays = type.supportsBlockOverlays() ? "supported" : "-";
             String solid = type.canOccludeWithSolidCamo() ? checkBooleanProperty(block, FramedProperties.SOLID) : "-";
@@ -69,7 +72,7 @@ public final class BlockStateInfo {
                 case CopycatStyleBlock.StateDependent _ -> "state";
                 default -> "-";
             };
-            String ignoredProperties = printIgnoredProperties(wrapper, block);
+            String ignoredProperties = printIgnoredProperties(block);
 
             table.cell(name)
                     .cell("%,d".formatted(stateCount))
@@ -123,8 +126,8 @@ public final class BlockStateInfo {
         return Command.SINGLE_SUCCESS;
     }
 
-    private static String printIgnoredProperties(ModelWrappingHandler wrapper, Block block) {
-        return wrapper.getStateMerger()
+    private static String printIgnoredProperties(Block block) {
+        return ((IFramedBlock) block).getStateMerger()
                 .getHandledProperties()
                 .stream()
                 .filter(block.defaultBlockState()::hasProperty)

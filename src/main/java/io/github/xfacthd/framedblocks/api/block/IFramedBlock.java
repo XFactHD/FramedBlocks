@@ -14,6 +14,8 @@ import io.github.xfacthd.framedblocks.api.compat.jade.JadeDisplayConfig;
 import io.github.xfacthd.framedblocks.api.component.WrenchRotationMode;
 import io.github.xfacthd.framedblocks.api.internal.InternalAPI;
 import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
+import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
+import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMergers;
 import io.github.xfacthd.framedblocks.api.predicate.cull.SideSkipPredicate;
 import io.github.xfacthd.framedblocks.api.shapes.ShapeLookup;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
@@ -629,6 +631,11 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
     /// Create a new [BlockEntity] for this block. BEs returned from this method must implement [IFramedBlockEntity]
     @Override
     BlockEntity newBlockEntity(BlockPos pos, BlockState state);
+
+    /// {@return the state merger to use for model and state-cache deduplication}
+    default StateMerger getStateMerger() {
+        return StateMergers.DEFAULT;
+    }
 
     /// {@return the state whose block model to reuse for the item or null if the loaded item model should be used}
     @Nullable BlockState getItemModelSource();

@@ -8,6 +8,7 @@ import io.github.xfacthd.framedblocks.api.block.item.placement.PropertyLabels;
 import io.github.xfacthd.framedblocks.api.block.item.placement.StateCycleSpec;
 import io.github.xfacthd.framedblocks.api.compat.jade.JadeDisplayConfig;
 import io.github.xfacthd.framedblocks.api.component.WrenchRotationMode;
+import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.api.util.RotationDirection;
 import io.github.xfacthd.framedblocks.common.FBContent;
@@ -141,6 +142,11 @@ public final class FramedCeilingHangingSignBlock extends CeilingHangingSignBlock
     @Override
     public BlockType getBlockType() {
         return BlockType.FRAMED_HANGING_SIGN;
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return FramedStandingSignBlock.STATE_MERGER;
     }
 
     @Override

@@ -32,7 +32,7 @@ import java.util.Map;
 import java.util.Set;
 
 public class FramedWeightedPressurePlateBlock extends WeightedPressurePlateBlock implements IFramedBlockInternal, CopycatStyleBlock.StateDependent {
-    public static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new WeightedStateMerger());
+    private static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new WeightedStateMerger());
     private static final Map<BlockType, BlockType> WATERLOGGING_SWITCH = Map.of(
             BlockType.FRAMED_GOLD_PRESSURE_PLATE, BlockType.FRAMED_WATERLOGGABLE_GOLD_PRESSURE_PLATE,
             BlockType.FRAMED_WATERLOGGABLE_GOLD_PRESSURE_PLATE, BlockType.FRAMED_GOLD_PRESSURE_PLATE,
@@ -101,6 +101,11 @@ public class FramedWeightedPressurePlateBlock extends WeightedPressurePlateBlock
 
     protected final Block getCounterpart() {
         return FBContent.byType(WATERLOGGING_SWITCH.get(type));
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return STATE_MERGER;
     }
 
     @Override

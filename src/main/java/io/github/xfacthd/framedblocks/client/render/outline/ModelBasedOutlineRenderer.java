@@ -1,13 +1,13 @@
 package io.github.xfacthd.framedblocks.client.render.outline;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.model.CachingModel;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
 import io.github.xfacthd.framedblocks.api.render.outline.OutlineRenderer;
 import io.github.xfacthd.framedblocks.api.render.outline.SimpleOutlineRenderer;
 import io.github.xfacthd.framedblocks.api.util.Utils;
-import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -48,7 +48,7 @@ public final class ModelBasedOutlineRenderer implements SimpleOutlineRenderer, C
     private final StateMerger stateMerger;
 
     public ModelBasedOutlineRenderer(Block block) {
-        this.stateMerger = ModelWrappingManager.tryGetStateMerger(block);
+        this.stateMerger = ((IFramedBlock) block).getStateMerger();
         if (!Utils.PRODUCTION) {
             CachingModel.registerPersistent(this);
         }

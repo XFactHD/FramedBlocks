@@ -47,7 +47,7 @@ import java.util.List;
 import java.util.Set;
 
 public class FramedDoorBlock extends DoorBlock implements IFramedBlockInternal {
-    public static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.POWERED, new DoorStateMerger());
+    static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.POWERED, new DoorStateMerger());
 
     private final BlockType type;
 
@@ -154,6 +154,11 @@ public class FramedDoorBlock extends DoorBlock implements IFramedBlockInternal {
     @Override
     public FramedBlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new FramedDoorBlockEntity(pos, state);
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return STATE_MERGER;
     }
 
     @Override

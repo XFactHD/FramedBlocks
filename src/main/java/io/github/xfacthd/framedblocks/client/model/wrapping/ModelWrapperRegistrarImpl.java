@@ -25,30 +25,36 @@ import java.util.function.Function;
 
 final class ModelWrapperRegistrarImpl implements ModelWrapperRegistrar {
     @Override
-    public void wrapSingle(Holder<Block> block, GeometryFactory geometryFactory, StateMerger stateMerger) {
+    public void wrapSingle(Holder<Block> block, GeometryFactory geometryFactory) {
         Preconditions.checkArgument(block.value() instanceof IFramedBlock, "Cannot register model wrapper for non-IFramedBlock");
-        wrapCustom(block, ctx -> new UnbakedFramedBlockStateModel(ctx, geometryFactory, false), stateMerger);
+        wrapCustom(block, ctx -> new UnbakedFramedBlockStateModel(ctx, geometryFactory, false));
     }
 
     @Override
-    public void wrapSingle(Holder<Block> block, GeometryTemplateSpec templateSpec, StateMerger stateMerger) {
-        wrapSingle(block, GeometryTemplateManager.createTemplatedGeometryFactory(templateSpec), stateMerger);
+    public void wrapSingle(Holder<Block> block, GeometryTemplateSpec templateSpec) {
+        wrapSingle(block, GeometryTemplateManager.createTemplatedGeometryFactory(templateSpec));
     }
 
     @Override
-    public void wrapDouble(Holder<Block> block, StateMerger stateMerger) {
+    public void wrapDouble(Holder<Block> block) {
         Preconditions.checkArgument(block.value() instanceof IFramedDoubleBlock, "Cannot register double model wrapper for non-IFramedDoubleBlock");
-        wrapCustom(block, UnbakedFramedDoubleBlockStateModel::new, stateMerger);
+        wrapCustom(block, UnbakedFramedDoubleBlockStateModel::new);
     }
 
     @Override
-    public void wrapCustom(Holder<Block> block, ModelFactory modelFactory, StateMerger stateMerger) {
+    public void wrapCustom(Holder<Block> block, ModelFactory modelFactory) {
+        Preconditions.checkArgument(block.value() instanceof IFramedBlock, "Cannot register model wrapper for non-IFramedBlock");
+        wrapCustom(block, modelFactory, ((IFramedBlock) block.value()).getStateMerger());
+    }
+
+    private static void wrapCustom(Holder<Block> block, ModelFactory modelFactory, StateMerger stateMerger) {
         ModelWrappingManager.register(block, new ModelWrappingHandler(block, modelFactory, stateMerger));
     }
 
     @Override
-    public void copyModels(Holder<Block> block, Holder<Block> srcBlock, StateMerger stateMerger) {
-        wrapCustom(block, ctx -> new UnbakedCopyingFramedBlockStateModel(ctx, srcBlock.value()), stateMerger);
+    public void copyModels(Holder<Block> block, Holder<Block> srcBlock) {
+        Preconditions.checkArgument(block.value() instanceof IFramedBlock, "Cannot register model wrapper for non-IFramedBlock");
+        wrapCustom(block, ctx -> new UnbakedCopyingFramedBlockStateModel(ctx, srcBlock.value()));
     }
 
     @Override

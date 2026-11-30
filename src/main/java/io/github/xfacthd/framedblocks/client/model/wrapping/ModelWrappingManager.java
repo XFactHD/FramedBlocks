@@ -6,7 +6,6 @@ import io.github.xfacthd.framedblocks.api.model.AbstractFramedBlockStateModel;
 import io.github.xfacthd.framedblocks.api.model.standalone.StandaloneWrapperKey;
 import io.github.xfacthd.framedblocks.api.model.wrapping.RegisterModelWrappersEvent;
 import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
-import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMergers;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.model.template.GeometryTemplateSpecImpl;
 import io.github.xfacthd.framedblocks.client.model.unbaked.UnbakedStandaloneFramedBlockModel;
@@ -83,7 +82,7 @@ public final class ModelWrappingManager {
             throw new IllegalStateException("ModelWrappingHandler for '" + block + "' already registered");
         }
 
-        debugStateMerger(block, handler.getStateMerger());
+        debugStateMerger(block, handler.stateMerger);
     }
 
     static void register(StandaloneWrapperKey<?> wrapperKey, StandaloneModelWrappingHandler<?> handler) {
@@ -93,7 +92,7 @@ public final class ModelWrappingManager {
         }
 
         StandaloneWrapperKeys.registerKey(wrapperKey);
-        debugStateMerger(wrapperKey.block(), wrapperKey.definitionFile().toString(), handler.getStateMerger());
+        debugStateMerger(wrapperKey.block(), wrapperKey.definitionFile().toString(), handler.stateMerger);
     }
 
     public static ModelWrappingHandler getHandler(Block block) {
@@ -102,16 +101,6 @@ public final class ModelWrappingManager {
             throw new NullPointerException("No ModelWrappingHandler registered for block '" + block + "'");
         }
         return handler;
-    }
-
-    public static StateMerger tryGetStateMerger(Block block) {
-        ModelWrappingHandler handler = HANDLERS.get(block);
-        if (handler != null) {
-            return handler.getStateMerger();
-        }
-
-        LOGGER.error("No ModelWrappingHandler registered for block {}, falling back to passthrough StateMerger", block);
-        return StateMergers.PASSTHROUGH;
     }
 
     @SuppressWarnings("unchecked")

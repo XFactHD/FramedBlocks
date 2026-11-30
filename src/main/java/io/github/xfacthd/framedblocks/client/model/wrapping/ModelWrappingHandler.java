@@ -24,7 +24,7 @@ public sealed class ModelWrappingHandler permits StandaloneModelWrappingHandler 
     private final Map<BlockState, BlockStateModel.UnbakedRoot> visitedStates = new IdentityHashMap<>();
     private final Holder<Block> block;
     private final ModelFactory blockStateModelFactory;
-    private final StateMerger stateMerger;
+    final StateMerger stateMerger;
     private Function<BlockState, BlockModel.Unbaked> blockModelFactory = DEFAULT_BLOCK_MODEL_FACTORY;
 
     public ModelWrappingHandler(Holder<Block> block, ModelFactory blockStateModelFactory, StateMerger stateMerger) {
@@ -56,15 +56,7 @@ public sealed class ModelWrappingHandler permits StandaloneModelWrappingHandler 
         this.blockModelFactory = blockModelFactory;
     }
 
-    public final Block getBlock() {
-        return block.value();
-    }
-
-    public final StateMerger getStateMerger() {
-        return stateMerger;
-    }
-
-    public final int getVisitedStateCount() {
+    final int getVisitedStateCount() {
         return visitedStates.size();
     }
 }

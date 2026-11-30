@@ -15,7 +15,6 @@ import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.block.ExtPlacementStateBuilder;
 import io.github.xfacthd.framedblocks.common.block.FramedDoubleBlock;
 import io.github.xfacthd.framedblocks.common.block.slope.FramedCornerSlopeBlock;
-import io.github.xfacthd.framedblocks.common.block.stairs.standard.FramedStairsBlock;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.data.property.CornerType;
@@ -123,7 +122,6 @@ public class FramedStackedCornerSlopeEdgeBlock extends FramedDoubleBlock impleme
                     .setValue(BlockStateProperties.HORIZONTAL_FACING, dir)
                     .setValue(BlockStateProperties.HALF, type.isTop() ? Half.TOP : Half.BOTTOM)
                     .setValue(BlockStateProperties.STAIRS_SHAPE, StairsShape.OUTER_LEFT);
-            stateOne = FramedStairsBlock.STATE_MERGER.apply(stateOne);
         }
         return new DoubleBlockParts(
                 stateOne,

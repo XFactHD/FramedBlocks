@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.Set;
 
 public class FramedFenceGateBlock extends FenceGateBlock implements IFramedBlockInternal {
-    public static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.POWERED, new FenceGateStateMerger());
+    private static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.POWERED, new FenceGateStateMerger());
 
     public FramedFenceGateBlock(Properties props) {
         super(WoodType.OAK, IFramedBlock.applyDefaultProperties(props, BlockType.FRAMED_FENCE_GATE));
@@ -102,6 +102,11 @@ public class FramedFenceGateBlock extends FenceGateBlock implements IFramedBlock
     @Override
     public BlockType getBlockType() {
         return BlockType.FRAMED_FENCE_GATE;
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return STATE_MERGER;
     }
 
     @Override

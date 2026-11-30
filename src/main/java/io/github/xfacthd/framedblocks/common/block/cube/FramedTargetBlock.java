@@ -6,6 +6,8 @@ import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.block.item.placement.StateCycleSpec;
 import io.github.xfacthd.framedblocks.api.compat.jade.JadeDisplayConfig;
+import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
+import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMergers;
 import io.github.xfacthd.framedblocks.common.block.IFramedBlockInternal;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTargetBlockEntity;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
@@ -39,9 +41,12 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class FramedTargetBlock extends TargetBlock implements IFramedBlockInternal {
+    private final StateMerger stateMerger;
+
     public FramedTargetBlock(Properties props) {
         super(IFramedBlock.applyDefaultProperties(props, BlockType.FRAMED_TARGET));
         BlockUtils.configureStandardProperties(this);
+        this.stateMerger = StateMergers.ignoreAll(this);
     }
 
     @Override
@@ -141,6 +146,11 @@ public class FramedTargetBlock extends TargetBlock implements IFramedBlockIntern
     @Override
     public BlockType getBlockType() {
         return BlockType.FRAMED_TARGET;
+    }
+
+    @Override
+    public StateMerger getStateMerger() {
+        return stateMerger;
     }
 
     @Override

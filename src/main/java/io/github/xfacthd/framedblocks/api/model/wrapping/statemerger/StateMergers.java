@@ -40,6 +40,13 @@ public final class StateMergers {
     ///
     /// @param block The block to use this merger for
     public static StateMerger ignoreAll(Holder<Block> block) {
+        return new IgnoreAllStateMerger(block.value());
+    }
+
+    /// {@return a state merger that always returns the default state of the given block}
+    ///
+    /// @param block The block to use this merger for
+    public static StateMerger ignoreAll(Block block) {
         return new IgnoreAllStateMerger(block);
     }
 

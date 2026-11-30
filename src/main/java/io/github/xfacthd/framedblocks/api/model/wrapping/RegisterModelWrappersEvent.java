@@ -33,64 +33,58 @@ public final class RegisterModelWrappersEvent extends Event implements IModBusEv
     /// Wrap the models of all states of the given block with models generated from [Geometry]s created by
     /// the given [GeometryFactory].
     ///
-    /// States which match an already wrapped state after applying the given [StateMerger] will re-use the
+    /// States which match an already wrapped state after applying the block's [StateMerger] will re-use the
     /// existing wrapped model.
     ///
     /// @param block           The block whose models to wrap (must implement [IFramedBlock])
     /// @param geometryFactory The [GeometryFactory] to generate the wrapping models with
-    /// @param stateMerger     The [StateMerger] to use for merging visually redundant states during wrapping
-    public void wrapSingle(Holder<Block> block, GeometryFactory geometryFactory, StateMerger stateMerger) {
-        registrar.wrapSingle(block, geometryFactory, stateMerger);
+    public void wrapSingle(Holder<Block> block, GeometryFactory geometryFactory) {
+        registrar.wrapSingle(block, geometryFactory);
     }
 
     /// Wrap the models of all states of the given block with models generated from [Geometry]s created from
     /// the given [GeometryTemplateSpec].
     ///
-    /// States which match an already wrapped state after applying the given [StateMerger] will re-use the
+    /// States which match an already wrapped state after applying the block's [StateMerger] will re-use the
     /// existing wrapped model.
     ///
     /// @param block        The block whose models to wrap (must implement [IFramedBlock])
     /// @param templateSpec The [GeometryTemplateSpec] to generate the wrapping models with
-    /// @param stateMerger  The [StateMerger] to use for merging visually redundant states during wrapping
-    public void wrapSingle(Holder<Block> block, GeometryTemplateSpec templateSpec, StateMerger stateMerger) {
-        registrar.wrapSingle(block, templateSpec, stateMerger);
+    public void wrapSingle(Holder<Block> block, GeometryTemplateSpec templateSpec) {
+        registrar.wrapSingle(block, templateSpec);
     }
 
     /// Wrap the models of all states of the given block with double block models using the [DoubleBlockParts]
     /// retrieved from the given block for the respective state.
     ///
-    /// States which match an already wrapped state after applying the given [StateMerger] will re-use the
+    /// States which match an already wrapped state after applying the block's [StateMerger] will re-use the
     /// existing wrapped model.
     ///
     /// @param block       The block whose models to wrap (must implement [IFramedDoubleBlock])
-    /// @param stateMerger The [StateMerger] to use for merging visually redundant states during wrapping
-    public void wrapDouble(Holder<Block> block, StateMerger stateMerger) {
-        registrar.wrapDouble(block, stateMerger);
+    public void wrapDouble(Holder<Block> block) {
+        registrar.wrapDouble(block);
     }
 
     /// Wrap the models of all states of the given block with models created by the given [ModelFactory].
     ///
-    /// States which match an already wrapped state after applying the given [StateMerger] will re-use the
+    /// States which match an already wrapped state after applying the block's [StateMerger] will re-use the
     /// existing wrapped model.
     ///
     /// @param block        The block whose models to wrap
     /// @param modelFactory The [ModelFactory] to generate the wrapping models with
-    /// @param stateMerger  The [StateMerger] to use for merging visually redundant states during wrapping
-    public void wrapCustom(Holder<Block> block, ModelFactory modelFactory, StateMerger stateMerger) {
-        registrar.wrapCustom(block, modelFactory, stateMerger);
+    public void wrapCustom(Holder<Block> block, ModelFactory modelFactory) {
+        registrar.wrapCustom(block, modelFactory);
     }
 
     /// Re-use the wrapped models from the given source block for the given block.
     ///
-    /// States which match an already handled state after applying the given [StateMerger] to the target block's
+    /// States which match an already handled state after applying the block's [StateMerger] to the target block's
     /// state will re-use the previously retrieved model.
     ///
     /// @param block       The block whose models to replace
     /// @param srcBlock    The block whose models to re-use
-    /// @param stateMerger The [StateMerger] to use for merging visually redundant states during copying before applying
-    ///                    the target block's properties to the source block for retrieving the wrapped model
-    public void copyModels(Holder<Block> block, Holder<Block> srcBlock, StateMerger stateMerger) {
-        registrar.copyModels(block, srcBlock, stateMerger);
+    public void copyModels(Holder<Block> block, Holder<Block> srcBlock) {
+        registrar.copyModels(block, srcBlock);
     }
 
     /// Wrap the model of the given block's default state in a model providing no parts and apply this model to all states.

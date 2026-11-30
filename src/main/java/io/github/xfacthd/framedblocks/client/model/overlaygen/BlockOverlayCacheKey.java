@@ -1,8 +1,8 @@
 package io.github.xfacthd.framedblocks.client.model.overlaygen;
 
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
-import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -52,7 +52,7 @@ record BlockOverlayCacheKey(
         }
 
         if (outerState != null) {
-            outerState = ModelWrappingManager.tryGetStateMerger(outerState.getBlock()).apply(outerState);
+            outerState = ((IFramedBlock) outerState.getBlock()).getStateMerger().apply(outerState);
         }
         BlockState keyPartState = metadata.stateDependent() ? partState : null;
         boolean forceTranslucent = computeForceTranslucent(overlay, sourceParts);

@@ -15,7 +15,6 @@ import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.block.ExtPlacementStateBuilder;
 import io.github.xfacthd.framedblocks.common.block.FramedDoubleBlock;
 import io.github.xfacthd.framedblocks.common.block.slope.FramedCornerSlopeBlock;
-import io.github.xfacthd.framedblocks.common.block.stairs.standard.FramedStairsBlock;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.data.property.CornerType;
@@ -111,11 +110,11 @@ public class FramedStackedInnerCornerSlopeEdgeBlock extends FramedDoubleBlock im
         boolean altSlope = state.getValue(FramedProperties.ALT_SLOPE);
         StairsShape shape = type.isRight() ? StairsShape.INNER_RIGHT : StairsShape.INNER_LEFT;
         return new DoubleBlockParts(
-                FramedStairsBlock.STATE_MERGER.apply(FBContent.BLOCK_FRAMED_STAIRS.value()
+                FBContent.BLOCK_FRAMED_STAIRS.value()
                         .defaultBlockState()
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, dir)
                         .setValue(BlockStateProperties.HALF, type.isTop() ? Half.TOP : Half.BOTTOM)
-                        .setValue(BlockStateProperties.STAIRS_SHAPE, shape)),
+                        .setValue(BlockStateProperties.STAIRS_SHAPE, shape),
                 FBContent.BLOCK_FRAMED_INNER_CORNER_SLOPE_EDGE.value()
                         .defaultBlockState()
                         .setValue(FramedProperties.FACING_HOR, dir)

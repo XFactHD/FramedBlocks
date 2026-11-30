@@ -1,10 +1,10 @@
 package io.github.xfacthd.framedblocks.client.model.overlaygen;
 
 import com.mojang.blaze3d.platform.Transparency;
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMerger;
 import io.github.xfacthd.framedblocks.client.model.RuntimeMaterialBaker;
-import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import io.github.xfacthd.framedblocks.client.util.CacheCleaner;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -27,7 +27,7 @@ final class BlockOverlayMetaCache {
     static Entry get(BlockOverlay overlay, @Nullable BlockState state) {
         Object key;
         if (state != null && overlay.solidFace().isDynamic()) {
-            StateMerger stateMerger = ModelWrappingManager.tryGetStateMerger(state.getBlock());
+            StateMerger stateMerger = ((IFramedBlock) state.getBlock()).getStateMerger();
             key = new DynamicKey(overlay, stateMerger.apply(state));
         } else {
             key = overlay;
