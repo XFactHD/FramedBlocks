@@ -1,13 +1,14 @@
 package io.github.xfacthd.framedblocks.common.block.cube;
 
 import io.github.xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.item.FramedBlockItem;
 import io.github.xfacthd.framedblocks.api.block.item.IFramedBlockItem;
 import io.github.xfacthd.framedblocks.api.block.item.placement.StateCycleSpec;
 import io.github.xfacthd.framedblocks.api.compat.jade.JadeDisplayConfig;
+import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.block.FramedBlock;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTankBlockEntity;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
-import io.github.xfacthd.framedblocks.common.item.block.FramedTankBlockItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 public class FramedTankBlock extends FramedBlock {
     public FramedTankBlock(Properties props) {
@@ -56,7 +58,7 @@ public class FramedTankBlock extends FramedBlock {
 
     @Override
     public IFramedBlockItem createBlockItem(Item.Properties props) {
-        return new FramedTankBlockItem(this, props);
+        return new FramedBlockItem(this, props.component(FBContent.DC_TYPE_TANK_CONTENTS, SimpleFluidContent.EMPTY));
     }
 
     @Override

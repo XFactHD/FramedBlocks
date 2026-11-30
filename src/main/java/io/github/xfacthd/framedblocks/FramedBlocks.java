@@ -15,6 +15,7 @@ import io.github.xfacthd.framedblocks.common.data.NullCullPredicates;
 import io.github.xfacthd.framedblocks.common.data.StateCacheBuilder;
 import io.github.xfacthd.framedblocks.common.data.camo.CamoContainerFactories;
 import io.github.xfacthd.framedblocks.common.data.camo.block.rotator.BlockCamoRotators;
+import io.github.xfacthd.framedblocks.common.data.component.TooltipAppenders;
 import io.github.xfacthd.framedblocks.common.data.conpreds.ConnectionPredicates;
 import io.github.xfacthd.framedblocks.common.data.cullupdate.CullingUpdateTracker;
 import io.github.xfacthd.framedblocks.common.data.dynreg.DynamicRegistrySetup;
@@ -52,6 +53,7 @@ public final class FramedBlocks {
         modBus.addListener(DataMapsSetup::onRegisterDataMapTypes);
         modBus.addListener(FramedBlocks::onExtendPoiTypes);
         modBus.addListener(DynamicRegistrySetup::onCreateDatapackRegistries);
+        modBus.addListener(TooltipAppenders::onRegisterTooltipAppenders);
 
         NeoForge.EVENT_BUS.addListener(EventHandler::onBlockLeftClick);
         NeoForge.EVENT_BUS.addListener(EventHandler::onBlockRightClick);
