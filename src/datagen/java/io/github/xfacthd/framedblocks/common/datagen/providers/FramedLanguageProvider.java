@@ -806,7 +806,7 @@ public final class FramedLanguageProvider extends LanguageProvider {
 
     private void addBlockOverlay(String id, String name) {
         Holder<BlockOverlay> overlay = Objects.requireNonNull(lookup).getOrThrow(
-                ResourceKey.create(FramedConstants.Registries.BLOCK_OVERLAY_REGISTRY_KEY, Utils.id(id))
+                ResourceKey.create(FramedConstants.Registries.BLOCK_OVERLAY, Utils.id(id))
         );
         add(BlockOverlay.getDescriptionId(overlay), name);
     }

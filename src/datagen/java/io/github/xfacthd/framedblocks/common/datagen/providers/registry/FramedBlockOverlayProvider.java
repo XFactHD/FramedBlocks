@@ -78,7 +78,7 @@ public final class FramedBlockOverlayProvider {
     }
 
     private static ResourceKey<BlockOverlay> key(String name) {
-        return ResourceKey.create(FramedConstants.Registries.BLOCK_OVERLAY_REGISTRY_KEY, Utils.id(name));
+        return ResourceKey.create(FramedConstants.Registries.BLOCK_OVERLAY, Utils.id(name));
     }
 
     private interface BuilderOperator {

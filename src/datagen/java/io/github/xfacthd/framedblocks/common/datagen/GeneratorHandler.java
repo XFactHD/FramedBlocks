@@ -25,7 +25,7 @@ public final class GeneratorHandler {
     }
 
     private static void onGatherRegistries(GatherDataRegistryEntriesEvent event) {
-        event.add(FramedConstants.Registries.BLOCK_OVERLAY_REGISTRY_KEY, FramedBlockOverlayProvider::buildBlockOverlayEntries)
+        event.add(FramedConstants.Registries.BLOCK_OVERLAY, FramedBlockOverlayProvider::buildBlockOverlayEntries)
                 .lootTable(FramedBlockLoot.create())
                 .recipe(FramedRecipeProvider::new)
                 .recipe(FramingSawRecipeProvider::new);

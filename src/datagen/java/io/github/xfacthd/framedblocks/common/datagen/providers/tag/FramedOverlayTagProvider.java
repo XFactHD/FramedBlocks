@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class FramedOverlayTagProvider extends TagsProvider<BlockOverlay> {
     public FramedOverlayTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, FramedConstants.Registries.BLOCK_OVERLAY_REGISTRY_KEY, registries, FramedConstants.MOD_ID);
+        super(output, FramedConstants.Registries.BLOCK_OVERLAY, registries, FramedConstants.MOD_ID);
     }
 
     @Override
@@ -42,6 +42,6 @@ public final class FramedOverlayTagProvider extends TagsProvider<BlockOverlay> {
     }
 
     private static ResourceKey<BlockOverlay> key(String name) {
-        return ResourceKey.create(FramedConstants.Registries.BLOCK_OVERLAY_REGISTRY_KEY, Utils.id(name));
+        return ResourceKey.create(FramedConstants.Registries.BLOCK_OVERLAY, Utils.id(name));
     }
 }

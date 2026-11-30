@@ -46,7 +46,7 @@ public final class BlockOverlayCache {
 
         if (!initialized) {
             initialized = true;
-            registries.lookupOrThrow(FramedConstants.Registries.BLOCK_OVERLAY_REGISTRY_KEY)
+            registries.lookupOrThrow(FramedConstants.Registries.BLOCK_OVERLAY)
                     .listElements()
                     .forEach(overlay -> {
                         Item item = overlay.value().sourceItem().value();

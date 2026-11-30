@@ -6,7 +6,7 @@ import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 public final class DynamicRegistrySetup {
     public static void onCreateDatapackRegistries(NewDatapackRegistryEvent event) {
-        event.worldRegistry(FramedConstants.Registries.BLOCK_OVERLAY_REGISTRY_KEY, BlockOverlay.DIRECT_CODEC, BlockOverlay.DIRECT_CODEC);
+        event.worldRegistry(FramedConstants.Registries.BLOCK_OVERLAY, BlockOverlay.DIRECT_CODEC, BlockOverlay.DIRECT_CODEC);
     }
 
     private DynamicRegistrySetup() { }

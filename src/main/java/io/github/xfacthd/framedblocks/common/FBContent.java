@@ -135,7 +135,7 @@ public final class FBContent {
     private static final DeferredMapCodecRegister<LootItemFunction> LOOT_FUNCTIONS = mapCodecRegister(Registries.LOOT_FUNCTION_TYPE);
     private static final DeferredMapCodecRegister<ContextIntProvider> CONTEXT_INT_PROVIDERS = mapCodecRegister(Registries.CONTEXT_INT_PROVIDER_TYPE);
     private static final DeferredAttachmentTypeRegister ATTACHMENT_TYPES = DeferredAttachmentTypeRegister.create(FramedConstants.MOD_ID);
-    private static final DeferredRegister<CamoContainerFactory<?>> CAMO_CONTAINER_FACTORIES = register(FramedConstants.Registries.CAMO_CONTAINER_FACTORY_REGISTRY_KEY);
+    private static final DeferredRegister<CamoContainerFactory<?>> CAMO_CONTAINER_FACTORIES = register(FramedConstants.Registries.CAMO_CONTAINER_FACTORY);
 
     private static final Map<BlockType, Holder<Block>> BLOCKS_BY_TYPE = new EnumMap<>(BlockType.class);
     private static final Map<FramedToolType, Holder<Item>> TOOLS_BY_TYPE = new EnumMap<>(FramedToolType.class);

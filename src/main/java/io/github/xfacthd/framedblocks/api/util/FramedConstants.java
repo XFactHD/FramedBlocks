@@ -29,9 +29,9 @@ public final class FramedConstants {
     /// Holds the keys of custom registries created by FramedBlocks.
     public static final class Registries {
         /// The camo container factory registry (static).
-        public static final ResourceKey<Registry<CamoContainerFactory<?>>> CAMO_CONTAINER_FACTORY_REGISTRY_KEY = registry("camo_container");
+        public static final ResourceKey<Registry<CamoContainerFactory<?>>> CAMO_CONTAINER_FACTORY = registry("camo_container");
         /// The block overlay registry (datapack).
-        public static final ResourceKey<Registry<BlockOverlay>> BLOCK_OVERLAY_REGISTRY_KEY = registry("block_overlay");
+        public static final ResourceKey<Registry<BlockOverlay>> BLOCK_OVERLAY = registry("block_overlay");
 
         private static <T> ResourceKey<Registry<T>> registry(String name) {
             return ResourceKey.createRegistryKey(Utils.id(name));
@@ -89,7 +89,7 @@ public final class FramedConstants {
         public static final TagKey<Item> CRAFTING_BLOCKED_FLUID_CONTAINERS = Utils.itemTag("crafting_blocked_fluid_containers");
 
         /// Specifies the order in which [BlockOverlay]s are listed in the Paint Roller screen
-        public static final TagKey<BlockOverlay> OVERLAY_ORDER = TagKey.create(Registries.BLOCK_OVERLAY_REGISTRY_KEY, Utils.id("overlay_order"));
+        public static final TagKey<BlockOverlay> OVERLAY_ORDER = TagKey.create(Registries.BLOCK_OVERLAY, Utils.id("overlay_order"));
 
         private Tags() { }
     }
