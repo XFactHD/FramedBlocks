@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import org.jspecify.annotations.Nullable;
 
-public class FramedSlabBlock extends FramedBlock implements CopycatStyleBlock.StateDependent {
+public class FramedSlabBlock extends FramedBlock implements CopycatStyleBlock {
     public FramedSlabBlock(Properties props) {
         super(BlockType.FRAMED_SLAB, props);
         registerDefaultState(defaultBlockState().setValue(FramedProperties.TOP, false));

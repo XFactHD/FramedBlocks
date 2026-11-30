@@ -10,7 +10,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-public class FramedCenteredSlabBlock extends FramedBlock implements CopycatStyleBlock.StateDependent {
+public class FramedCenteredSlabBlock extends FramedBlock implements CopycatStyleBlock {
     public FramedCenteredSlabBlock(Properties props) {
         super(BlockType.FRAMED_CENTERED_SLAB, props);
     }

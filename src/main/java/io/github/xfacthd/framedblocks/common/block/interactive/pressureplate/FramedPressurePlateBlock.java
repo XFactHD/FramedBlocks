@@ -31,7 +31,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.List;
 import java.util.Map;
 
-public class FramedPressurePlateBlock extends PressurePlateBlock implements IFramedBlockInternal, CopycatStyleBlock.StateDependent {
+public class FramedPressurePlateBlock extends PressurePlateBlock implements IFramedBlockInternal, CopycatStyleBlock {
     private static final Map<BlockType, BlockType> WATERLOGGING_SWITCH = Map.of(
             BlockType.FRAMED_PRESSURE_PLATE, BlockType.FRAMED_WATERLOGGABLE_PRESSURE_PLATE,
             BlockType.FRAMED_WATERLOGGABLE_PRESSURE_PLATE, BlockType.FRAMED_PRESSURE_PLATE,

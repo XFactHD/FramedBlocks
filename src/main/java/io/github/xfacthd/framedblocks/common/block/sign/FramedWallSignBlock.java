@@ -42,7 +42,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-public final class FramedWallSignBlock extends WallSignBlock implements IFramedBlockInternal, CopycatStyleBlock.StateDependent {
+public final class FramedWallSignBlock extends WallSignBlock implements IFramedBlockInternal, CopycatStyleBlock {
     public FramedWallSignBlock(Properties properties) {
         super(WoodType.OAK, IFramedBlock.applyDefaultProperties(properties, BlockType.FRAMED_WALL_SIGN)
                 .forceSolidOn()

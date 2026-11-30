@@ -383,7 +383,7 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
         if (this instanceof SlopeToggleBlock) {
             return SlopeToggleBlock.toggleAltSlope(state, level, pos, player);
         }
-        if (this instanceof CopycatStyleBlock.StateDependent block) {
+        if (this instanceof CopycatStyleBlock block) {
             return block.toggleCopycatStyle(state, level, pos, player);
         }
         return false;

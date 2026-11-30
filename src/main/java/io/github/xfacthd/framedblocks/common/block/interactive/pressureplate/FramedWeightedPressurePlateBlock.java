@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public class FramedWeightedPressurePlateBlock extends WeightedPressurePlateBlock implements IFramedBlockInternal, CopycatStyleBlock.StateDependent {
+public class FramedWeightedPressurePlateBlock extends WeightedPressurePlateBlock implements IFramedBlockInternal, CopycatStyleBlock {
     private static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new WeightedStateMerger());
     private static final Map<BlockType, BlockType> WATERLOGGING_SWITCH = Map.of(
             BlockType.FRAMED_GOLD_PRESSURE_PLATE, BlockType.FRAMED_WATERLOGGABLE_GOLD_PRESSURE_PLATE,

@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jspecify.annotations.Nullable;
 
-public class FramedPillarBlock extends FramedBlock implements PillarLikeBlock, AxisOverlayCarrier, CopycatStyleBlock.StateDependent {
+public class FramedPillarBlock extends FramedBlock implements PillarLikeBlock, AxisOverlayCarrier, CopycatStyleBlock {
     private final PillarConnection pillarConnection;
 
     public FramedPillarBlock(BlockType blockType, Properties props) {

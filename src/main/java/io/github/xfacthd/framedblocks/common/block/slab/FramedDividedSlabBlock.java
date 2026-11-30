@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
 
-public class FramedDividedSlabBlock extends FramedDoubleBlock implements CopycatStyleBlock.StateDependent {
+public class FramedDividedSlabBlock extends FramedDoubleBlock implements CopycatStyleBlock {
     public FramedDividedSlabBlock(Properties props) {
         super(BlockType.FRAMED_DIVIDED_SLAB, props);
         registerDefaultState(defaultBlockState().setValue(FramedProperties.TOP, false));

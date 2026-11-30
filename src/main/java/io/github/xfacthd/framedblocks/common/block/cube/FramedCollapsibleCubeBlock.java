@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class FramedCollapsibleCubeBlock extends FramedBlock implements CopycatStyleBlock.StateDependent {
+public class FramedCollapsibleCubeBlock extends FramedBlock implements CopycatStyleBlock {
     private static final int UP = Direction.UP.ordinal();
     private static final int DOWN = Direction.DOWN.ordinal();
     private static final int NORTH = Direction.NORTH.ordinal();

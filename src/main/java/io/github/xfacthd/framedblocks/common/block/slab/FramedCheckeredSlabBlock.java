@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
 
-public class FramedCheckeredSlabBlock extends FramedDoubleBlock implements CopycatStyleBlock.StateDependent {
+public class FramedCheckeredSlabBlock extends FramedDoubleBlock implements CopycatStyleBlock {
     public FramedCheckeredSlabBlock(Properties props) {
         super(BlockType.FRAMED_CHECKERED_SLAB, props);
         registerDefaultState(defaultBlockState()

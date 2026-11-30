@@ -70,7 +70,7 @@ public final class BlockUtils {
             builder.add(FramedProperties.ALT_SLOPE);
         }
 
-        if (block instanceof CopycatStyleBlock.StateDependent) {
+        if (block instanceof CopycatStyleBlock) {
             builder.add(FramedProperties.COPYCAT_STYLE);
         }
     }
@@ -94,7 +94,7 @@ public final class BlockUtils {
         if (block instanceof SlopeToggleBlock) {
             state = state.setValue(FramedProperties.ALT_SLOPE, false);
         }
-        if (block instanceof CopycatStyleBlock.StateDependent) {
+        if (block instanceof CopycatStyleBlock) {
             state = state.setValue(FramedProperties.COPYCAT_STYLE, false);
         }
         ((InvokerBlock) block).framedblocks$callRegisterDefaultState(state);
@@ -124,7 +124,7 @@ public final class BlockUtils {
         if (block instanceof SlopeToggleBlock) {
             to = BlockBehaviour.BlockStateBase.copyProperty(from, to, FramedProperties.ALT_SLOPE);
         }
-        if (block instanceof CopycatStyleBlock.StateDependent) {
+        if (block instanceof CopycatStyleBlock) {
             to = BlockBehaviour.BlockStateBase.copyProperty(from, to, FramedProperties.COPYCAT_STYLE);
         }
         return to;

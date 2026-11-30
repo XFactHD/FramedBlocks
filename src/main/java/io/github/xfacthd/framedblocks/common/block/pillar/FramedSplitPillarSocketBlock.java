@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jspecify.annotations.Nullable;
 
-public class FramedSplitPillarSocketBlock extends FramedPillarSocketBlock implements IFramedDoubleBlockInternal, CopycatStyleBlock.StateDependent {
+public class FramedSplitPillarSocketBlock extends FramedPillarSocketBlock implements IFramedDoubleBlockInternal, CopycatStyleBlock {
     public FramedSplitPillarSocketBlock(Properties props) {
         super(BlockType.FRAMED_SPLIT_PILLAR_SOCKET, props);
     }

@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-public class FramedLightningRodBlock extends LightningRodBlock implements IFramedBlockInternal, CopycatStyleBlock.StateDependent {
+public class FramedLightningRodBlock extends LightningRodBlock implements IFramedBlockInternal, CopycatStyleBlock {
     public FramedLightningRodBlock(Properties props) {
         super(props);
         BlockUtils.configureStandardProperties(this);

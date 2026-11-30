@@ -57,7 +57,7 @@ public final class BlockStateInfo {
             int modelStateCount = (int) block.getStateDefinition()
                     .getPossibleStates()
                     .stream()
-                    .map(((IFramedBlock) block).getStateMerger()::apply)
+                    .map(((IFramedBlock) block).getStateMerger())
                     .distinct()
                     .count();
 
@@ -67,11 +67,7 @@ public final class BlockStateInfo {
             String skylight = checkBooleanProperty(block, FramedProperties.PROPAGATES_SKYLIGHT);
             String waterlogging = type.isWaterloggable() ? checkBooleanProperty(block, BlockStateProperties.WATERLOGGED) : "-";
             String stateLock = block instanceof ShapeLockableBlock ? checkBooleanProperty(block, FramedProperties.STATE_LOCKED) : "-";
-            String copycat = switch (block) {
-                case CopycatStyleBlock.Always _ -> "always";
-                case CopycatStyleBlock.StateDependent _ -> "state";
-                default -> "-";
-            };
+            String copycat = block instanceof CopycatStyleBlock ? "supported" : "-";
             String ignoredProperties = printIgnoredProperties(block);
 
             table.cell(name)

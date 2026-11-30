@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
 
-public class FramedPanelBlock extends FramedBlock implements CopycatStyleBlock.StateDependent {
+public class FramedPanelBlock extends FramedBlock implements CopycatStyleBlock {
     public FramedPanelBlock(Properties props) {
         super(BlockType.FRAMED_PANEL, props);
     }

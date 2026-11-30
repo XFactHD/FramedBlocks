@@ -36,7 +36,7 @@ public final class CopycatStyleOverlay extends BlockInteractOverlay {
 
     @Override
     public boolean isValidTarget(Target target) {
-        return target.state().getBlock() instanceof CopycatStyleBlock.StateDependent;
+        return target.state().getBlock() instanceof CopycatStyleBlock;
     }
 
     @Override

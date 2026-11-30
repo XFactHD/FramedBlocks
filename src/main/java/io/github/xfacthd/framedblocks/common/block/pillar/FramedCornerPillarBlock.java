@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
 
-public class FramedCornerPillarBlock extends FramedBlock implements CopycatStyleBlock.StateDependent {
+public class FramedCornerPillarBlock extends FramedBlock implements CopycatStyleBlock {
     public FramedCornerPillarBlock(Properties props) {
         super(BlockType.FRAMED_CORNER_PILLAR, props);
     }

@@ -53,7 +53,7 @@ public interface BlueprintCopyBehaviour {
             properties.addAll(lockable.getPropertiesToCopy());
             properties.add(FramedProperties.STATE_LOCKED);
         }
-        if (state.getBlock() instanceof CopycatStyleBlock.StateDependent block && block.isCopycatStyle(state)) {
+        if (state.getBlock() instanceof CopycatStyleBlock block && block.isCopycatStyle(state)) {
             properties.add(FramedProperties.COPYCAT_STYLE);
         }
         return Set.copyOf(properties);

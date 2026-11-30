@@ -34,7 +34,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.List;
 import java.util.Set;
 
-public class FramedButtonBlock extends ButtonBlock implements IFramedBlockInternal, CopycatStyleBlock.StateDependent {
+public class FramedButtonBlock extends ButtonBlock implements IFramedBlockInternal, CopycatStyleBlock {
     private static final StateMerger STATE_MERGER = StateMergers.compound(StateMergers.DEFAULT, new ButtonStateMerger());
 
     private final BlockType type;

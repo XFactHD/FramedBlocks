@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import org.jspecify.annotations.Nullable;
 
-public class FramedLayeredCubeBlock extends FramedBlock implements CopycatStyleBlock.StateDependent {
+public class FramedLayeredCubeBlock extends FramedBlock implements CopycatStyleBlock {
     public FramedLayeredCubeBlock(Properties props) {
         super(BlockType.FRAMED_LAYERED_CUBE, props);
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));

@@ -19,7 +19,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
-public class FramedDoubleSlabBlock extends FramedDoubleBlock implements CopycatStyleBlock.StateDependent {
+public class FramedDoubleSlabBlock extends FramedDoubleBlock implements CopycatStyleBlock {
     public FramedDoubleSlabBlock(Properties props) {
         super(BlockType.FRAMED_DOUBLE_SLAB, props);
     }

@@ -31,7 +31,7 @@ public final class BlueprintCopiedProperties {
                     collector.check(FramedProperties.STATE_LOCKED);
                     lockable.getPropertiesToCopy().forEach(collector::check);
                 }
-                if (block instanceof CopycatStyleBlock.StateDependent copycat && copycat.isCopycatStyle(state)) {
+                if (block instanceof CopycatStyleBlock copycat && copycat.isCopycatStyle(state)) {
                     collector.check(FramedProperties.COPYCAT_STYLE);
                 }
             }

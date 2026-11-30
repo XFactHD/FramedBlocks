@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.function.Function;
 
-public abstract class FramedAdjustableDoubleBlock extends FramedDoubleBlock implements CopycatStyleBlock.StateDependent {
+public abstract class FramedAdjustableDoubleBlock extends FramedDoubleBlock implements CopycatStyleBlock {
     private final Function<BlockState, Direction> facingGetter;
 
     protected FramedAdjustableDoubleBlock(BlockType type, Properties props, Function<BlockState, Direction> facingGetter) {
