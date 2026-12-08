@@ -35,7 +35,6 @@ import java.util.List;
 import java.util.Objects;
 
 public final class QuadOutlineDebugRenderer implements BlockDebugRenderer<IFramedBlockEntity> {
-    public static final QuadOutlineDebugRenderer INSTANCE = new QuadOutlineDebugRenderer();
     private static final Direction[] DIRECTIONS = Arrays.copyOf(Direction.values(), 7);
     private static final RandomSource RANDOM = RandomSource.create();
     private static final ContextKey<QuadOutlineRenderState> DATA_KEY = new ContextKey<>(Utils.id("quad_outline_debug_renderer"));
@@ -89,6 +88,11 @@ public final class QuadOutlineDebugRenderer implements BlockDebugRenderer<IFrame
     @Override
     public boolean isEnabled() {
         return DevToolsConfig.VIEW.isQuadOutlineDebugRendererEnabled();
+    }
+
+    @Override
+    public boolean isValidFor(IFramedBlockEntity blockEntity) {
+        return true;
     }
 
     private record QuadOutlineRenderState(

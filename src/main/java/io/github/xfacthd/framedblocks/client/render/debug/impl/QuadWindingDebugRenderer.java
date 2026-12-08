@@ -37,8 +37,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
-public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlockEntity> {
-    public static final QuadWindingDebugRenderer INSTANCE = new QuadWindingDebugRenderer();
+public final class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlockEntity> {
     private static final Direction[] DIRECTIONS = Arrays.copyOf(Direction.values(), 7);
     private static final int[] VERT_INDEX_COLORS = { 0xFFFFFFFF, 0xFFFF0000, 0xFF00FF00, 0xFF0000FF };
     private static final RandomSource RANDOM = RandomSource.create();
@@ -132,6 +131,11 @@ public class QuadWindingDebugRenderer implements BlockDebugRenderer<IFramedBlock
     @Override
     public boolean isEnabled() {
         return DevToolsConfig.VIEW.isQuadWindingDebugRendererEnabled();
+    }
+
+    @Override
+    public boolean isValidFor(IFramedBlockEntity blockEntity) {
+        return true;
     }
 
     private record QuadWindingRenderState(

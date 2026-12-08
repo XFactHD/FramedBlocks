@@ -25,4 +25,8 @@ public interface BlockDebugRenderer<T extends IFramedBlockEntity> {
 
     /// {@return whether this debug renderer is enabled}
     boolean isEnabled();
+
+    /// {@return whether this debug renderer is valid for the given BE}
+    /// This method must ensure the block entity satisfied the renderer's generic bound.
+    boolean isValidFor(IFramedBlockEntity blockEntity);
 }

@@ -43,7 +43,6 @@
 - If the block needs custom handling in the placement preview, register a `GhostRenderBehaviour` in `RegisterGhostRenderBehavioursEvent`
   - All double blocks must have `DoubleBlockGhostRenderBehaviour` or a subclass thereof registered as their ghost render behavior
 - If the block needs custom handling when copied by a Framed Blueprint, register a `BlueprintCopyBehaviour` in `RegisterBlueprintCopyBehavioursEvent`
-- To participate in dev-only debug renderers, the debug renderers must be attached to the `BlockEntityType`s in `AttachDebugRenderersEvent`
 - For visually correct and safe particle handling, all blocks must have a custom `IClientBlockExtensions` attached in `RegisterClientExtensionsEvent`
   - Single-camo blocks should use `FramedClientBlockExtensions` or a subclass thereof
   - Double-camo blocks should use `FramedClientDoubleBlockExtensions`

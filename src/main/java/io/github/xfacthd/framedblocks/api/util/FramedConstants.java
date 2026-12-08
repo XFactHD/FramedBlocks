@@ -7,6 +7,7 @@ import io.github.xfacthd.framedblocks.api.component.FrameConfig;
 import io.github.xfacthd.framedblocks.api.component.WrenchRotationMode;
 import io.github.xfacthd.framedblocks.api.model.item.ItemModelDataProvider;
 import io.github.xfacthd.framedblocks.api.model.item.block.BlockItemModelProvider;
+import io.github.xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
 import io.github.xfacthd.framedblocks.api.render.particle.CamoParticleOptions;
 import io.github.xfacthd.framedblocks.api.screen.overlay.BlockInteractOverlay;
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredDataComponentType;
@@ -47,6 +48,7 @@ public final class FramedConstants {
         public static final ResourceKey<Registry<BlockItemModelProvider>> BLOCK_ITEM_MODEL_PROVIDERS = registry("block_item_model_provider");
         public static final ResourceKey<Registry<ItemModelDataProvider>> ITEM_MODEL_DATA_PROVIDERS = registry("item_model_data_provider");
         public static final ResourceKey<Registry<BlockInteractOverlay>> BLOCK_INTERACT_OVERLAYS = registry("block_interact_overlay");
+        public static final ResourceKey<Registry<BlockDebugRenderer<?>>> BLOCK_DEBUG_RENDERERS = registry("block_debug_renderer");
 
         private static <T> ResourceKey<Registry<T>> registry(String name) {
             return ResourceKey.createRegistryKey(net.minecraft.client.core.registries.ClientRegistries.ROOT_REGISTRY_NAME, Utils.id(name));

@@ -3,6 +3,7 @@ package io.github.xfacthd.framedblocks.client;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.model.item.ItemModelDataProvider;
 import io.github.xfacthd.framedblocks.api.model.item.block.BlockItemModelProvider;
+import io.github.xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
 import io.github.xfacthd.framedblocks.api.screen.overlay.BlockInteractOverlay;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.client.data.FramedClientRegistries;
@@ -19,6 +20,10 @@ import io.github.xfacthd.framedblocks.client.render.block.FramedChestRenderer;
 import io.github.xfacthd.framedblocks.client.render.block.FramedItemFrameRenderer;
 import io.github.xfacthd.framedblocks.client.render.block.FramedStandingSignRenderer;
 import io.github.xfacthd.framedblocks.client.render.block.FramedTankRenderer;
+import io.github.xfacthd.framedblocks.client.render.debug.impl.CollapsibleBlockDebugRenderer;
+import io.github.xfacthd.framedblocks.client.render.debug.impl.ConnectionPredicateDebugRenderer;
+import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadOutlineDebugRenderer;
+import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadWindingDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.item.BannerItemRenderer;
 import io.github.xfacthd.framedblocks.client.render.item.CamoApplicatorRenderer;
 import io.github.xfacthd.framedblocks.client.render.item.TankItemRenderer;
@@ -73,6 +78,7 @@ public final class FBClientContent {
     private static final DeferredRegister<BlockItemModelProvider> BLOCK_ITEM_MODEL_PROVIDERS = register(FramedConstants.ClientRegistries.BLOCK_ITEM_MODEL_PROVIDERS);
     private static final DeferredRegister<ItemModelDataProvider> ITEM_MODEL_DATA_PROVIDERS = register(FramedConstants.ClientRegistries.ITEM_MODEL_DATA_PROVIDERS);
     private static final DeferredRegister<BlockInteractOverlay> BLOCK_INTERACT_OVERLAYS = register(FramedConstants.ClientRegistries.BLOCK_INTERACT_OVERLAYS);
+    private static final DeferredRegister<BlockDebugRenderer<?>> BLOCK_DEBUG_RENDERERS = register(FramedConstants.ClientRegistries.BLOCK_DEBUG_RENDERERS);
 
     public static final ResourceKey<PipelineModifier> PIPELINE_MODIFIER_FORCE_ENTITY_SOLID;
 
@@ -131,6 +137,11 @@ public final class FBClientContent {
         BLOCK_INTERACT_OVERLAYS.register("camo_rotation", CamoRotationOverlay::new);
         BLOCK_INTERACT_OVERLAYS.register("trapdoor_texture_rotation", TrapdoorTextureRotationOverlay::new);
         BLOCK_INTERACT_OVERLAYS.register("copycat_style", CopycatStyleOverlay::new);
+
+        BLOCK_DEBUG_RENDERERS.register("collapsible_block", CollapsibleBlockDebugRenderer::new);
+        BLOCK_DEBUG_RENDERERS.register("connection_predicate", ConnectionPredicateDebugRenderer::new);
+        BLOCK_DEBUG_RENDERERS.register("quad_outline", QuadOutlineDebugRenderer::new);
+        BLOCK_DEBUG_RENDERERS.register("quad_winding", QuadWindingDebugRenderer::new);
     }
 
     public static void init(IEventBus modBus) {
@@ -148,6 +159,7 @@ public final class FBClientContent {
         BLOCK_ITEM_MODEL_PROVIDERS.register(modBus);
         ITEM_MODEL_DATA_PROVIDERS.register(modBus);
         BLOCK_INTERACT_OVERLAYS.register(modBus);
+        BLOCK_DEBUG_RENDERERS.register(modBus);
     }
 
     private static <T> DeferredRegister<T> register(ResourceKey<Registry<T>> key) {

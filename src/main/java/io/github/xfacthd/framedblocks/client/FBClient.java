@@ -8,7 +8,6 @@ import io.github.xfacthd.framedblocks.api.block.render.FramedClientDoubleBlockEx
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.api.model.wrapping.RegisterModelWrappersEvent;
 import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMergers;
-import io.github.xfacthd.framedblocks.api.render.debug.AttachDebugRenderersEvent;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.data.BlockOutlineRenderers;
@@ -39,10 +38,6 @@ import io.github.xfacthd.framedblocks.client.net.ClientNetworkHandler;
 import io.github.xfacthd.framedblocks.client.render.block.FramedBannerRenderer;
 import io.github.xfacthd.framedblocks.client.render.block.FramedChestRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.FramedBlockDebugRenderer;
-import io.github.xfacthd.framedblocks.client.render.debug.impl.CollapsibleBlockDebugRenderer;
-import io.github.xfacthd.framedblocks.client.render.debug.impl.ConnectionPredicateDebugRenderer;
-import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadOutlineDebugRenderer;
-import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadWindingDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.item.BannerItemRenderer;
 import io.github.xfacthd.framedblocks.client.render.outline.BlockOutlineRenderer;
 import io.github.xfacthd.framedblocks.client.render.special.CollapsibleBlockIndicatorRenderer;
@@ -85,7 +80,6 @@ public final class FBClient {
         FBClientContent.init(modBus);
 
         modBus.addListener(FBClient::onRegisterBlockModels);
-        modBus.addListener(FBClient::onAttachDebugRenderers);
         modBus.addListener(FBClient::onRegisterGuiLayers);
         modBus.addListener(FBClient::onRegisterModelWrappers);
         modBus.addListener(FBClient::onRegisterStandaloneModels);
@@ -117,14 +111,6 @@ public final class FBClient {
 
     private static void onRegisterBlockModels(RegisterBlockModelsEvent event) {
         ModelWrappingManager.onRegisterBlockModels(event);
-    }
-
-    private static void onAttachDebugRenderers(AttachDebugRenderersEvent event) {
-        FBContent.getBlockEntities().forEach(type -> event.attach(type.value(), ConnectionPredicateDebugRenderer.INSTANCE));
-        FBContent.getBlockEntities().forEach(type -> event.attach(type.value(), QuadWindingDebugRenderer.INSTANCE));
-        FBContent.getBlockEntities().forEach(type -> event.attach(type.value(), QuadOutlineDebugRenderer.INSTANCE));
-
-        event.attach(FBContent.BE_TYPE_FRAMED_COLLAPSIBLE_BLOCK.value(), CollapsibleBlockDebugRenderer.INSTANCE);
     }
 
     private static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {

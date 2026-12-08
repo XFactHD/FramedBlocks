@@ -2,6 +2,7 @@ package io.github.xfacthd.framedblocks.client.data;
 
 import io.github.xfacthd.framedblocks.api.model.item.ItemModelDataProvider;
 import io.github.xfacthd.framedblocks.api.model.item.block.BlockItemModelProvider;
+import io.github.xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
 import io.github.xfacthd.framedblocks.api.screen.overlay.BlockInteractOverlay;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
@@ -22,6 +23,7 @@ public final class FramedClientRegistries {
             builder -> builder.defaultKey(Utils.id("default"))
     );
     public static final Registry<BlockInteractOverlay> BLOCK_INTERACT_OVERLAYS = create(FramedConstants.ClientRegistries.BLOCK_INTERACT_OVERLAYS);
+    public static final Registry<BlockDebugRenderer<?>> BLOCK_DEBUG_RENDERERS = create(FramedConstants.ClientRegistries.BLOCK_DEBUG_RENDERERS);
 
     private static <T> Registry<T> create(ResourceKey<Registry<T>> key) {
         return create(key, _ -> {});
@@ -37,6 +39,7 @@ public final class FramedClientRegistries {
         event.register(BLOCK_ITEM_MODEL_PROVIDERS);
         event.register(ITEM_MODEL_DATA_PROVIDERS);
         event.register(BLOCK_INTERACT_OVERLAYS);
+        event.register(BLOCK_DEBUG_RENDERERS);
     }
 
     private FramedClientRegistries() { }

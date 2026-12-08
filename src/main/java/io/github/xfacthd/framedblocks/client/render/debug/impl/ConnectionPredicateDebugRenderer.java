@@ -17,11 +17,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class ConnectionPredicateDebugRenderer implements BlockDebugRenderer<IFramedBlockEntity> {
-    public static final ConnectionPredicateDebugRenderer INSTANCE = new ConnectionPredicateDebugRenderer();
+public final class ConnectionPredicateDebugRenderer implements BlockDebugRenderer<IFramedBlockEntity> {
     private static final ContextKey<ConnectionPredicateRenderState> DATA_KEY = new ContextKey<>(Utils.id("con_pred_debug_renderer"));
-
-    private ConnectionPredicateDebugRenderer() { }
 
     @Override
     public void extract(IFramedBlockEntity be, BlockHitResult blockHit, float partialTick, LevelRenderState renderState) {
@@ -135,6 +132,11 @@ public class ConnectionPredicateDebugRenderer implements BlockDebugRenderer<IFra
     @Override
     public boolean isEnabled() {
         return DevToolsConfig.VIEW.isConnectionDebugRendererEnabled();
+    }
+
+    @Override
+    public boolean isValidFor(IFramedBlockEntity blockEntity) {
+        return true;
     }
 
     private record ConnectionPredicateRenderState(Direction face, StateCache cache) { }

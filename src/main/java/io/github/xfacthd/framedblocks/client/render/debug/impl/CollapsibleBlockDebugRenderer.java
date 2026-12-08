@@ -3,6 +3,7 @@ package io.github.xfacthd.framedblocks.client.render.debug.impl;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.render.debug.BlockDebugRenderer;
 import io.github.xfacthd.framedblocks.api.util.Triangle;
 import io.github.xfacthd.framedblocks.api.util.Utils;
@@ -30,13 +31,10 @@ import org.jspecify.annotations.Nullable;
 import java.util.Objects;
 
 public final class CollapsibleBlockDebugRenderer implements BlockDebugRenderer<FramedCollapsibleBlockEntity> {
-    public static final CollapsibleBlockDebugRenderer INSTANCE = new CollapsibleBlockDebugRenderer();
     private static final ContextKey<DebugInfo> DATA_KEY = new ContextKey<>(Utils.id("collapsible_block_debug_renderer"));
     private static final float VERT_TEXT_SCALE = 16F;
     private static final float TARGET_TEXT_SCALE = 64F;
     private static final int TARGET_COLOR = 0xFF404040;
-
-    private CollapsibleBlockDebugRenderer() { }
 
     @Override
     public void extract(FramedCollapsibleBlockEntity be, BlockHitResult blockHit, float partialTick, LevelRenderState renderState) {
@@ -191,5 +189,10 @@ public final class CollapsibleBlockDebugRenderer implements BlockDebugRenderer<F
     @Override
     public boolean isEnabled() {
         return DevToolsConfig.VIEW.isCollapsibleBlockDebugRendererEnabled();
+    }
+
+    @Override
+    public boolean isValidFor(IFramedBlockEntity blockEntity) {
+        return blockEntity instanceof FramedCollapsibleBlockEntity;
     }
 }
