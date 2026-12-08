@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /// Specialized deferred holder for [ParticleType]s.
 public final class DeferredParticleType<T extends ParticleOptions> extends DeferredHolder<ParticleType<?>, ParticleType<T>> {
     private DeferredParticleType(ResourceKey<ParticleType<?>> key) {
-        super(key);
+        super(Registries.PARTICLE_TYPE, key);
     }
 
     /// {@return a deferred holder for the particle type registered under the given name}

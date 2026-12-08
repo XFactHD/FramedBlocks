@@ -16,11 +16,11 @@ import io.github.xfacthd.framedblocks.common.net.payload.serverbound.Serverbound
 import io.github.xfacthd.framedblocks.common.util.ArrayBackedRecipeInput;
 import net.minecraft.Optionull;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -86,7 +86,7 @@ public class FramingSawWithEncoderScreen extends FramingSawScreen {
         encodeButton = addRenderableWidget(new ImageButton(leftPos + 224, topPos + 92, 14, 14, ENCODE_BTN_SPRITES, this::onEncodePressed));
         ((FramingSawWithEncoderMenu) menu).setEncoderModeListener(encoder -> {
             encoding = encoder;
-            encodeButton.visible = encoder;
+            encodeButton.setVisible(encoder);
             resetEncoderInputs(encoder);
 
             if (encoder) {
@@ -99,15 +99,15 @@ public class FramingSawWithEncoderScreen extends FramingSawScreen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         Identifier rlTop = encoding ? TAB_ICON : TAB_SELECTED_ICON;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, rlTop, leftPos + TAB_X, topPos + TAB_TOP_Y, TAB_WIDTH, TAB_HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, rlTop, leftPos + TAB_X, topPos + TAB_TOP_Y, TAB_WIDTH, TAB_HEIGHT);
         graphics.fakeItem(tableStack, leftPos + TAB_ICON_X, topPos + TAB_ICON_TOP_Y);
 
         Identifier rlBot = encoding ? TAB_SELECTED_ICON : TAB_ICON;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, rlBot, leftPos + TAB_X, topPos + TAB_BOT_Y, TAB_WIDTH, TAB_HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, rlBot, leftPos + TAB_X, topPos + TAB_BOT_Y, TAB_WIDTH, TAB_HEIGHT);
         graphics.fakeItem(sawPatternStack, leftPos + TAB_ICON_X, topPos + TAB_ICON_BOT_Y);
 
         if (encoding) {
@@ -122,6 +122,38 @@ public class FramingSawWithEncoderScreen extends FramingSawScreen {
             }
             if (!menu.getSlot(FramingSawWithEncoderMenu.SLOT_PATTERN_OUTPUT).hasItem()) {
                 ClientUtils.renderTransparentFakeItem(graphics, sawPatternStack, leftPos + 223, topPos + 109);
+            }
+        }
+
+        if (graphics.mouseX() >= leftPos + TAB_X && graphics.mouseX() <= leftPos) {
+            if (graphics.mouseY() >= topPos + TAB_TOP_Y && graphics.mouseY() <= topPos + TAB_BOT_Y) {
+                graphics.setTooltipForNextFrame(font, TOOLTIP_TAB_CRAFTING, graphics.mouseX(), graphics.mouseY());
+            } else if (graphics.mouseY() >= topPos + TAB_BOT_Y && graphics.mouseY() <= topPos + (TAB_BOT_Y + TAB_HEIGHT)) {
+                graphics.setTooltipForNextFrame(font, TOOLTIP_TAB_PATTERN, graphics.mouseX(), graphics.mouseY());
+            }
+        } else if (encodeButton.isMouseOver(graphics.mouseX(), graphics.mouseY()) && encoderMatchResult != null && !encoderMatchResult.success()) {
+            List<Component> lines = new ArrayList<>();
+            FramingSawMenu.FramedRecipeHolder recipe = menu.getRecipes().get(menu.getSelectedRecipeIndex());
+            SawRecipeFailurePrinter.appendRecipeFailure(lines, cache, additiveResolver, recipe.getRecipe(), encoderMatchResult, this);
+            graphics.setTooltipForNextFrame(font, lines, Optional.empty(), graphics.mouseX(), graphics.mouseY());
+        } else if (encoding) {
+            for (int i = 0; i <= FramingSawMenu.SLOT_RESULT; i++) {
+                Slot slot = menu.getSlot(i);
+                int sy = i == FramingSawMenu.SLOT_RESULT ? ENCODER_RESULT_SLOT_Y : slot.y;
+                if (isHovering(slot.x, sy, 16, 16, graphics.mouseX(), graphics.mouseY())) {
+                    ItemStack stack = switch (i) {
+                        case FramingSawMenu.SLOT_INPUT -> getInputStack();
+                        case FramingSawMenu.SLOT_RESULT -> menu.getRecipes()
+                                .get(menu.getSelectedRecipeIndex())
+                                .getRecipe()
+                                .getResultStack();
+                        default -> getAdditiveStack(i - 1);
+                    };
+                    if (!stack.isEmpty()) {
+                        renderItemTooltip(graphics, stack, null);
+                    }
+                    break;
+                }
             }
         }
     }
@@ -192,43 +224,6 @@ public class FramingSawWithEncoderScreen extends FramingSawScreen {
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractTooltip(graphics, mouseX, mouseY);
-
-        if (mouseX >= leftPos + TAB_X && mouseX <= leftPos) {
-            if (mouseY >= topPos + TAB_TOP_Y && mouseY <= topPos + TAB_BOT_Y) {
-                graphics.setTooltipForNextFrame(font, TOOLTIP_TAB_CRAFTING, mouseX, mouseY);
-            } else if (mouseY >= topPos + TAB_BOT_Y && mouseY <= topPos + (TAB_BOT_Y + TAB_HEIGHT)) {
-                graphics.setTooltipForNextFrame(font, TOOLTIP_TAB_PATTERN, mouseX, mouseY);
-            }
-        } else if (encodeButton.isMouseOver(mouseX, mouseY) && encoderMatchResult != null && !encoderMatchResult.success()) {
-            List<Component> lines = new ArrayList<>();
-            FramingSawMenu.FramedRecipeHolder recipe = menu.getRecipes().get(menu.getSelectedRecipeIndex());
-            SawRecipeFailurePrinter.appendRecipeFailure(lines, cache, additiveResolver, recipe.getRecipe(), encoderMatchResult, this);
-            graphics.setTooltipForNextFrame(font, lines, Optional.empty(), mouseX, mouseY);
-        } else if (encoding) {
-            for (int i = 0; i <= FramingSawMenu.SLOT_RESULT; i++) {
-                Slot slot = menu.getSlot(i);
-                int sy = i == FramingSawMenu.SLOT_RESULT ? ENCODER_RESULT_SLOT_Y : slot.y;
-                if (isHovering(slot.x, sy, 16, 16, mouseX, mouseY)) {
-                    ItemStack stack = switch (i) {
-                        case FramingSawMenu.SLOT_INPUT -> getInputStack();
-                        case FramingSawMenu.SLOT_RESULT -> menu.getRecipes()
-                                .get(menu.getSelectedRecipeIndex())
-                                .getRecipe()
-                                .getResultStack();
-                        default -> getAdditiveStack(i - 1);
-                    };
-                    if (!stack.isEmpty()) {
-                        renderItemTooltip(graphics, mouseX, mouseY, stack, null);
-                    }
-                    break;
-                }
-            }
-        }
-    }
-
-    @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             if (event.x() >= leftPos + TAB_X && event.x() <= leftPos) {
@@ -242,7 +237,7 @@ public class FramingSawWithEncoderScreen extends FramingSawScreen {
                     hit = true;
                 }
                 if (hit) {
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1F));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
                     //noinspection ConstantConditions
                     minecraft.gameMode.handleInventoryButtonClick(menu.containerId, value);
                     return true;

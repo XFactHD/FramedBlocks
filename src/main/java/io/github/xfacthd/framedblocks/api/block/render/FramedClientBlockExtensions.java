@@ -73,7 +73,7 @@ public class FramedClientBlockExtensions implements IClientBlockExtensions {
     @Override
     public boolean playHitSound(BlockState state, Level level, BlockPos pos, Direction hitFace, SoundManager soundManager) {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be) {
-            SoundUtils.Client.playHitSound(soundManager, pos, be.getCamo().getContent().getSoundType());
+            SoundUtils.Client.playHitSound(soundManager, pos, be.getCamo().getContent().getSounds(level));
             return true;
         }
         return false;
@@ -82,7 +82,7 @@ public class FramedClientBlockExtensions implements IClientBlockExtensions {
     @Override
     public boolean playBreakSound(BlockState state, Level level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be) {
-            SoundUtils.Client.playBreakSound(level, pos, be.getCamo().getContent().getSoundType());
+            SoundUtils.Client.playBreakSound(level, pos, be.getCamo().getContent().getSounds(level));
             return true;
         }
         return false;

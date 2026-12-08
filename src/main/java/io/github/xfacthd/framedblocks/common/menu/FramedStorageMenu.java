@@ -44,7 +44,7 @@ public class FramedStorageMenu extends AbstractContainerMenu {
         IndexModifier<ItemResource> indexModifier = itemHandler.getIndexModifier();
         for (int row = 0; row < rows; ++row) {
             for (int col = 0; col < 9; ++col) {
-                addSlot(new ResourceHandlerSlot(itemHandler, indexModifier, col + row * 9, 8 + col * 18, y));
+                addSlot(new ResourceHandlerSlot(itemHandler, indexModifier, col + row * 9, 8 + col * 18, y, Slot.Section.CONTAINER));
             }
             y += 18;
         }

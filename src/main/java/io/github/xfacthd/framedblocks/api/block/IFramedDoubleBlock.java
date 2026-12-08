@@ -23,7 +23,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
@@ -164,21 +164,21 @@ public interface IFramedDoubleBlock extends IFramedBlock {
     @SuppressWarnings("deprecation")
     default void playStepSound(BlockState state, Level level, BlockPos pos, Entity entity, float volumeMult, float pitchMult) {
         if (!(level.getBlockEntity(pos) instanceof FramedDoubleBlockEntity be)) {
-            SoundUtils.playStepSound(entity, state.getSoundType(), volumeMult, pitchMult);
+            SoundUtils.playStepSound(entity, SoundUtils.resolve(level, state.getSounds()), volumeMult, pitchMult);
             return;
         }
 
         DoubleBlockTopInteractionMode mode = getCache(state).getTopInteractionMode();
 
-        SoundType soundOne = null;
+        BlockSoundSet soundOne = null;
         if (mode.applyFirst()) {
-            soundOne = be.getCamo().getContent().getSoundType();
+            soundOne = be.getCamo().getContent().getSounds(level);
             SoundUtils.playStepSound(entity, soundOne, volumeMult, pitchMult);
         }
 
         if (mode.applySecond()) {
-            SoundType soundTwo = be.getCamoTwo().getContent().getSoundType();
-            if (soundOne == null || !SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.STEP)) {
+            BlockSoundSet soundTwo = be.getCamoTwo().getContent().getSounds(level);
+            if (!SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.STEP)) {
                 SoundUtils.playStepSound(entity, soundTwo, volumeMult, pitchMult);
             }
         }
@@ -188,21 +188,24 @@ public interface IFramedDoubleBlock extends IFramedBlock {
     @SuppressWarnings("deprecation")
     default void playFallSound(BlockState state, Level level, BlockPos pos, LivingEntity entity) {
         if (!(level.getBlockEntity(pos) instanceof FramedDoubleBlockEntity be)) {
-            SoundUtils.playFallSound(entity, state.getSoundType());
+            BlockSoundSet soundSet = SoundUtils.resolve(level, state.getSounds());
+            if (soundSet != null) {
+                SoundUtils.playFallSound(entity, soundSet);
+            }
             return;
         }
 
         DoubleBlockTopInteractionMode mode = getCache(state).getTopInteractionMode();
 
-        SoundType soundOne = null;
+        BlockSoundSet soundOne = null;
         if (mode.applyFirst()) {
-            soundOne = be.getCamo().getContent().getSoundType();
+            soundOne = be.getCamo().getContent().getSounds(level);
             SoundUtils.playFallSound(entity, soundOne);
         }
 
         if (mode.applySecond()) {
-            SoundType soundTwo = be.getCamoTwo().getContent().getSoundType();
-            if (soundOne == null || !SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.FALL)) {
+            BlockSoundSet soundTwo = be.getCamoTwo().getContent().getSounds(level);
+            if (!SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.FALL)) {
                 SoundUtils.playFallSound(entity, soundTwo);
             }
         }

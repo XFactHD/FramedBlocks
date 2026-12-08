@@ -3,14 +3,15 @@ package io.github.xfacthd.framedblocks.common.datagen.providers.registry;
 import io.github.xfacthd.framedblocks.api.datamaps.SoundEventGroup;
 import io.github.xfacthd.framedblocks.api.util.sound.SoundEventType;
 import io.github.xfacthd.framedblocks.common.data.DataMapsSetup;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public final class FramedDataMapProvider extends DataMapProvider {
@@ -26,17 +27,17 @@ public final class FramedDataMapProvider extends DataMapProvider {
         SoundEventGroup stoneLikeFall = new SoundEventGroup(SoundEventType.FALL, "stone_like");
 
         builder(DataMapsSetup.SOUND_EVENT_GROUPS)
-                .add(key(SoundEvents.STONE_STEP), stoneLikeStep, false)
-                .add(key(SoundEvents.STONE_PLACE), stoneLikePlace, false)
-                .add(key(SoundEvents.STONE_HIT), stoneLikeHit, false)
-                .add(key(SoundEvents.STONE_FALL), stoneLikeFall, false)
-                .add(key(SoundEvents.GLASS_STEP), stoneLikeStep, false)
-                .add(key(SoundEvents.GLASS_PLACE), stoneLikePlace, false)
-                .add(key(SoundEvents.GLASS_HIT), stoneLikeHit, false)
-                .add(key(SoundEvents.GLASS_FALL), stoneLikeFall, false);
+                .add(key(SoundEvents.STONE.stepSound()), stoneLikeStep, false)
+                .add(key(SoundEvents.STONE.placeSound()), stoneLikePlace, false)
+                .add(key(SoundEvents.STONE.hitSound()), stoneLikeHit, false)
+                .add(key(SoundEvents.STONE.fallSound()), stoneLikeFall, false)
+                .add(key(SoundEvents.GLASS.stepSound()), stoneLikeStep, false)
+                .add(key(SoundEvents.GLASS.placeSound()), stoneLikePlace, false)
+                .add(key(SoundEvents.GLASS.hitSound()), stoneLikeHit, false)
+                .add(key(SoundEvents.GLASS.fallSound()), stoneLikeFall, false);
     }
 
-    private static ResourceKey<SoundEvent> key(SoundEvent event) {
-        return BuiltInRegistries.SOUND_EVENT.getResourceKey(event).orElseThrow();
+    private static ResourceKey<SoundEvent> key(Optional<Holder<SoundEvent>> event) {
+        return event.orElseThrow().key();
     }
 }

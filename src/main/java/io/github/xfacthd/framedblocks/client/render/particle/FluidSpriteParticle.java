@@ -13,7 +13,7 @@ public final class FluidSpriteParticle extends BlockAtlasSpriteParticle {
     public FluidSpriteParticle(ClientLevel level, double x, double y, double z, double sx, double sy, double sz, BlockPos pos, Fluid fluid, int tintColor) {
         TextureAtlasSprite sprite = ModelUtils.getFluidModel(fluid.defaultFluidState()).stillMaterial().sprite();
         super(level, x, y, z, sx, sy, sz, pos, sprite, tintColor);
-        this.brightness = fluid.getFluidType().getLightLevel(fluid.defaultFluidState(), level, pos);
+        this.brightness = fluid.getLightEmission(fluid.defaultFluidState(), level, pos);
     }
 
     @Override

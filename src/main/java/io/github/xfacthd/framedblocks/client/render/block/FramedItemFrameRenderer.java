@@ -72,7 +72,7 @@ public class FramedItemFrameRenderer implements BlockEntityRenderer<FramedItemFr
             poseStack.translate(-64.0D, -64.0D, -1.0D);
 
             int mapLight = renderState.isGlowFrame ? 0x00F000D2 : renderState.lightCoords;
-            mapRenderer.render(renderState.mapRenderState, poseStack, submitNodeCollector, true, mapLight);
+            mapRenderer.submit(renderState.mapRenderState, poseStack, submitNodeCollector, true, mapLight);
         } else if (!renderState.item.isEmpty()) {
             poseStack.scale(0.5F, 0.5F, 0.5F);
 

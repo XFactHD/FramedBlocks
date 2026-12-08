@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class FramedClientDoubleBlockExtensions extends FramedClientBlockExtensions {
@@ -49,10 +49,10 @@ public final class FramedClientDoubleBlockExtensions extends FramedClientBlockEx
     @Override
     public boolean playHitSound(BlockState state, Level level, BlockPos pos, Direction hitFace, SoundManager soundManager) {
         if (level.getBlockEntity(pos) instanceof FramedDoubleBlockEntity be) {
-            SoundType soundOne = be.getCamo().getContent().getSoundType();
+            BlockSoundSet soundOne = be.getCamo().getContent().getSounds(level);
             SoundUtils.Client.playHitSound(soundManager, pos, soundOne);
 
-            SoundType soundTwo = be.getCamoTwo().getContent().getSoundType();
+            BlockSoundSet soundTwo = be.getCamoTwo().getContent().getSounds(level);
             if (!SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.HIT)) {
                 SoundUtils.Client.playHitSound(soundManager, pos, soundTwo);
             }
@@ -64,10 +64,10 @@ public final class FramedClientDoubleBlockExtensions extends FramedClientBlockEx
     @Override
     public boolean playBreakSound(BlockState state, Level level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof FramedDoubleBlockEntity be) {
-            SoundType soundOne = be.getCamo().getContent().getSoundType();
+            BlockSoundSet soundOne = be.getCamo().getContent().getSounds(level);
             SoundUtils.Client.playBreakSound(level, pos, soundOne);
 
-            SoundType soundTwo = be.getCamoTwo().getContent().getSoundType();
+            BlockSoundSet soundTwo = be.getCamoTwo().getContent().getSounds(level);
             if (!SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.BREAK)) {
                 SoundUtils.Client.playBreakSound(level, pos, soundTwo);
             }

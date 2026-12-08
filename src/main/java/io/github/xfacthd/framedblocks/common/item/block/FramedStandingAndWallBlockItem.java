@@ -5,6 +5,7 @@ import io.github.xfacthd.framedblocks.api.block.item.IFramedBlockItem;
 import io.github.xfacthd.framedblocks.api.block.item.placement.StateCycleSpec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionResult;
@@ -45,7 +46,7 @@ public class FramedStandingAndWallBlockItem extends StandingAndWallBlockItem imp
     }
 
     @Override
-    protected SoundEvent getPlaceSound(BlockState state, Level level, BlockPos pos, Player entity) {
+    protected @Nullable Holder<SoundEvent> getPlaceSound(BlockState state, Level level, BlockPos pos, @Nullable Player entity) {
         return getCamoPlaceSound(state, level, pos, entity, super::getPlaceSound);
     }
 

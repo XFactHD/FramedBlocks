@@ -9,7 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.ItemCapability;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.resource.Resource;
@@ -47,7 +47,7 @@ public abstract class ResourceCamoContainerFactory<R extends Resource, C extends
 
             if (consume && ConfigView.Synced.INSTANCE.isCamoItemConsumed()) {
                 try (Transaction tx = Transaction.open(null)) {
-                    if (handler.extract(tank, resource, FluidType.BUCKET_VOLUME, tx) != FluidType.BUCKET_VOLUME) {
+                    if (handler.extract(tank, resource, FluidInstance.BUCKET_VOLUME, tx) != FluidInstance.BUCKET_VOLUME) {
                         continue;
                     }
                     if (commit) {

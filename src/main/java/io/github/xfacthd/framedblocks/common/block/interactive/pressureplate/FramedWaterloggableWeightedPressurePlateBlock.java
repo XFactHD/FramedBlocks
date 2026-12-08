@@ -48,7 +48,7 @@ public class FramedWaterloggableWeightedPressurePlateBlock extends FramedWeighte
     @Override
     protected FluidState getFluidState(BlockState state) {
         if (state.getValue(BlockStateProperties.WATERLOGGED)) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
         return Fluids.EMPTY.defaultFluidState();
     }

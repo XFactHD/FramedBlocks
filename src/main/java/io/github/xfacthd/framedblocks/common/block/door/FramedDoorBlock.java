@@ -192,7 +192,7 @@ public class FramedDoorBlock extends DoorBlock implements IFramedBlockInternal {
     public static FramedDoorBlock wood(Properties props) {
         return new FramedDoorBlock(
                 BlockType.FRAMED_DOOR,
-                BlockSetType.OAK,
+                BlockSetType.DEFAULT_WOOD,
                 IFramedBlock.applyDefaultProperties(props, BlockType.FRAMED_DOOR)
         );
     }

@@ -5,7 +5,10 @@ import io.github.xfacthd.framedblocks.api.camo.CamoContainerFactory;
 import io.github.xfacthd.framedblocks.api.camo.CamoList;
 import io.github.xfacthd.framedblocks.api.component.FrameConfig;
 import io.github.xfacthd.framedblocks.api.component.WrenchRotationMode;
+import io.github.xfacthd.framedblocks.api.model.item.ItemModelDataProvider;
+import io.github.xfacthd.framedblocks.api.model.item.block.BlockItemModelProvider;
 import io.github.xfacthd.framedblocks.api.render.particle.CamoParticleOptions;
+import io.github.xfacthd.framedblocks.api.screen.overlay.BlockInteractOverlay;
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredDataComponentType;
 import io.github.xfacthd.framedblocks.api.util.registration.DeferredParticleType;
 import net.minecraft.core.Holder;
@@ -38,6 +41,18 @@ public final class FramedConstants {
         }
 
         private Registries() { }
+    }
+
+    public static final class ClientRegistries {
+        public static final ResourceKey<Registry<BlockItemModelProvider>> BLOCK_ITEM_MODEL_PROVIDERS = registry("block_item_model_provider");
+        public static final ResourceKey<Registry<ItemModelDataProvider>> ITEM_MODEL_DATA_PROVIDERS = registry("item_model_data_provider");
+        public static final ResourceKey<Registry<BlockInteractOverlay>> BLOCK_INTERACT_OVERLAYS = registry("block_interact_overlay");
+
+        private static <T> ResourceKey<Registry<T>> registry(String name) {
+            return ResourceKey.createRegistryKey(net.minecraft.client.core.registries.ClientRegistries.ROOT_REGISTRY_NAME, Utils.id(name));
+        }
+
+        private ClientRegistries() { }
     }
 
     /// Holds holders of various registry objects created by FramedBlocks.

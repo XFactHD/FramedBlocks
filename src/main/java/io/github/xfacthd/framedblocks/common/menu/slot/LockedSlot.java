@@ -6,8 +6,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class LockedSlot extends Slot {
-    public LockedSlot(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+    public LockedSlot(Container container, int slot, int x, int y, Slot.Section section) {
+        super(container, slot, x, y, section);
     }
 
     @Override

@@ -4,7 +4,7 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.DelegatingFramedBloc
 import io.github.xfacthd.framedblocks.api.block.blockentity.WrappedFramedBlockEntity;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
@@ -78,7 +78,7 @@ public final class FramedChiseledBookshelfBlockEntity extends ChiseledBookShelfB
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return delegate.getUpdateTag(registries, super::getUpdateTag);
     }
 

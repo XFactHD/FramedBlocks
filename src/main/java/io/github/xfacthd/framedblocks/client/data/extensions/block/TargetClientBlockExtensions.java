@@ -4,6 +4,7 @@ import io.github.xfacthd.framedblocks.api.block.render.FramedClientBlockExtensio
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTargetBlockEntity;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,7 +15,10 @@ import java.util.Objects;
 public final class TargetClientBlockExtensions extends FramedClientBlockExtensions {
     @Override
     protected void collectAdditionalTintValues(BlockState state, BlockAndTintGetter level, BlockPos pos, ModelData modelData, IntList tintValues) {
-        DyeColor dyeColor = modelData.get(FramedTargetBlockEntity.COLOR_PROPERTY);
-        tintValues.add(Objects.requireNonNullElse(dyeColor, FramedTargetBlockEntity.DEFAULT_COLOR).getTextColor());
+        DyeColor dyeColor = Objects.requireNonNullElse(
+                modelData.get(FramedTargetBlockEntity.COLOR_PROPERTY),
+                FramedTargetBlockEntity.DEFAULT_COLOR
+        );
+        tintValues.add(AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(dyeColor).intValue());
     }
 }

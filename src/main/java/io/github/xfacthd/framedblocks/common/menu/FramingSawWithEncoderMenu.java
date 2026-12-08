@@ -156,8 +156,8 @@ public class FramingSawWithEncoderMenu extends FramingSawMenu {
     private static class EncoderSlot extends Slot {
         private final FramingSawWithEncoderMenu menu;
 
-        public EncoderSlot(FramingSawWithEncoderMenu menu, Container pContainer, int pSlot, int pX, int pY) {
-            super(pContainer, pSlot, pX, pY);
+        public EncoderSlot(FramingSawWithEncoderMenu menu, Container pContainer, int pSlot, int pX, int pY, Section section) {
+            super(pContainer, pSlot, pX, pY, section);
             this.menu = menu;
         }
 
@@ -169,7 +169,7 @@ public class FramingSawWithEncoderMenu extends FramingSawMenu {
 
     private static class EncoderInputSlot extends EncoderSlot {
         public EncoderInputSlot(FramingSawWithEncoderMenu menu, Container pContainer, int pSlot, int pX, int pY) {
-            super(menu, pContainer, pSlot, pX, pY);
+            super(menu, pContainer, pSlot, pX, pY, Section.SECOND_INPUT);
         }
 
         @Override
@@ -180,7 +180,7 @@ public class FramingSawWithEncoderMenu extends FramingSawMenu {
 
     private static class EncoderOutputSlot extends EncoderSlot {
         public EncoderOutputSlot(FramingSawWithEncoderMenu menu, Container pContainer, int pSlot, int pX, int pY) {
-            super(menu, pContainer, pSlot, pX, pY);
+            super(menu, pContainer, pSlot, pX, pY, Section.RESULT);
         }
 
         @Override

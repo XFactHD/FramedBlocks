@@ -1,25 +1,19 @@
 package io.github.xfacthd.framedblocks.client.screen.overlay;
 
-import io.github.xfacthd.framedblocks.api.screen.overlay.BlockInteractOverlay;
 import io.github.xfacthd.framedblocks.api.screen.overlay.OverlayDisplayMode;
-import io.github.xfacthd.framedblocks.api.screen.overlay.RegisterBlockInteractOverlaysEvent;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.client.data.FramedClientRegistries;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.fml.ModLoader;
 import net.neoforged.neoforge.client.gui.GuiLayer;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 import java.util.Objects;
 
 public final class BlockInteractOverlayLayer implements GuiLayer {
@@ -28,7 +22,7 @@ public final class BlockInteractOverlayLayer implements GuiLayer {
     private static final List<BlockInteractOverlayWrapper> OVERLAYS = new ArrayList<>();
 
     @Override
-    public void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+    public void render(GuiGraphicsExtractor graphics) {
         Player player = Objects.requireNonNull(Minecraft.getInstance().player);
         if (player.isSpectator() || Minecraft.getInstance().gui.hud.isHidden()) {
             return;
@@ -53,17 +47,9 @@ public final class BlockInteractOverlayLayer implements GuiLayer {
     }
 
     public static void init() {
-        Map<Identifier, BlockInteractOverlay> overlays = new HashMap<>();
-        ModLoader.postEvent(new RegisterBlockInteractOverlaysEvent((name, overlay) -> {
-            BlockInteractOverlay prevOverlay = overlays.putIfAbsent(name, overlay);
-            if (prevOverlay != null) {
-                throw new IllegalStateException(String.format(
-                        Locale.ROOT, "Duplicate overlay registration for name: %s (old: %s, new: %s)", name, prevOverlay, overlay
-                ));
-            }
-            OVERLAYS.add(new BlockInteractOverlayWrapper(name, overlay));
-        }
-        ));
+        FramedClientRegistries.BLOCK_INTERACT_OVERLAYS.listElements().forEach(holder ->
+                OVERLAYS.add(new BlockInteractOverlayWrapper(holder.key().identifier(), holder.value()))
+        );
     }
 
     private static void onResourceReload(@SuppressWarnings("unused") ResourceManager manager) {

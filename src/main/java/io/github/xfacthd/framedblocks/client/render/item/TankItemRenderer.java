@@ -3,13 +3,11 @@ package io.github.xfacthd.framedblocks.client.render.item;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
-import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.block.FramedTankRenderer;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import net.neoforged.neoforge.common.Tags;
@@ -35,9 +33,9 @@ public final class TankItemRenderer implements SpecialModelRenderer<SimpleFluidC
         FluidTintSource tintSource = fluidModel.fluidTintSource();
         FluidStack fluidStack = content.copy();
         int tint = tintSource != null ? tintSource.colorAsStack(fluidStack) : -1;
-        boolean lighterThanAir = content.getFluidType().isLighterThanAir();
+        boolean lighterThanAir = content.is(Tags.Fluids.LIGHTER_THAN_AIR);
         boolean gaseous = content.is(Tags.Fluids.GASEOUS);
-        int fluidLight = content.getFluid().getFluidType().getLightLevel(fluidStack);
+        int fluidLight = content.getFluid().getLightEmission();
         FramedTankRenderer.submitContents(poseStack, collector, fluidModel, content.getAmount(), lighterThanAir, gaseous, tint, light, fluidLight);
     }
 
@@ -52,7 +50,6 @@ public final class TankItemRenderer implements SpecialModelRenderer<SimpleFluidC
     }
 
     public static final class Unbaked implements SpecialModelRenderer.Unbaked<SimpleFluidContent> {
-        public static final Identifier ID = Utils.id("tank");
         public static final TankItemRenderer.Unbaked INSTANCE = new TankItemRenderer.Unbaked();
         public static final MapCodec<TankItemRenderer.Unbaked> CODEC = MapCodec.unit(INSTANCE);
 

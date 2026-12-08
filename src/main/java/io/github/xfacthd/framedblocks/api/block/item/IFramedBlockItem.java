@@ -11,9 +11,10 @@ import io.github.xfacthd.framedblocks.api.util.sound.SoundEventType;
 import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
 import io.github.xfacthd.framedblocks.api.util.text.I18nUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +23,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
@@ -31,6 +32,7 @@ import net.neoforged.neoforge.common.extensions.BlockItemExtension;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -117,12 +119,12 @@ public interface IFramedBlockItem extends BlockItemExtension {
             return;
         }
 
-        SoundType soundOne = resolveSound(be.getCamo().getContent());
+        BlockSoundSet soundOne = SoundUtils.resolve(level, resolveSound(be.getCamo().getContent()));
         SoundUtils.playPlaceSound(context, soundOne, false);
 
         if (be instanceof FramedDoubleBlockEntity dbe) {
-            SoundType soundTwo = resolveSound(dbe.getCamoTwo().getContent());
-            if (!SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.PLACE)) {
+            BlockSoundSet soundTwo = SoundUtils.resolve(level, resolveSound(dbe.getCamoTwo().getContent()));
+            if (soundTwo != null && !SoundUtils.isSameSound(soundOne, soundTwo, SoundEventType.PLACE)) {
                 SoundUtils.playPlaceSound(context, soundTwo, false);
             }
         }
@@ -134,11 +136,11 @@ public interface IFramedBlockItem extends BlockItemExtension {
     }
 
     @SuppressWarnings("deprecation")
-    private SoundType resolveSound(CamoContent<?> camo) {
+    private Optional<ResourceKey<BlockSoundSet>> resolveSound(CamoContent<?> camo) {
         if (useCustomEmptyPlaceSound() && camo.isEmpty()) {
-            return ((BlockItem) this).getBlock().defaultBlockState().getSoundType();
+            return ((BlockItem) this).getBlock().defaultBlockState().getSounds();
         }
-        return camo.getSoundType();
+        return camo.getSounds();
     }
 
     /// Override the block's default placement sound to latte replace it with the placement sound of one or more camos.
@@ -150,10 +152,10 @@ public interface IFramedBlockItem extends BlockItemExtension {
     /// @param superGetter A reference to the block item's [BlockItem#getPlaceSound(BlockState, Level, BlockPos, Player)] method
     /// @return the sound event to be played via vanilla code
     @ApiStatus.NonExtendable
-    default SoundEvent getCamoPlaceSound(BlockState state, Level level, BlockPos pos, Player player, PlaceSoundGetter superGetter) {
+    default @Nullable Holder<SoundEvent> getCamoPlaceSound(BlockState state, Level level, BlockPos pos, @Nullable Player player, PlaceSoundGetter superGetter) {
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity) {
             // Dummy out the automatically played place sound
-            return SoundEvents.EMPTY;
+            return null;
         }
         return superGetter.get(state, level, pos, player);
     }
@@ -184,6 +186,6 @@ public interface IFramedBlockItem extends BlockItemExtension {
         /// @param level  The level the state was placed in
         /// @param pos    The position the state was placed at
         /// @param player The player who placed the block
-        SoundEvent get(BlockState state, Level level, BlockPos pos, Player player);
+        @Nullable Holder<SoundEvent> get(BlockState state, Level level, BlockPos pos, @Nullable Player player);
     }
 }

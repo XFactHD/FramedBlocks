@@ -767,27 +767,6 @@ public final class FBContent {
     );
     // endregion
 
-    // region LootItemConditions
-    public static final DeferredMapCodec<RetainCamoLootCondition> NON_TRIVIAL_CAMO_LOOT_CONDITION = LOOT_CONDITIONS.registerCodec(
-            "retain_camo", RetainCamoLootCondition.MAP_CODEC
-    );
-    // endregion
-
-    // region LootItemFunctions
-    public static final DeferredMapCodec<SplitCamoLootFunction> SPLIT_CAMO_LOOT_FUNCTION = LOOT_FUNCTIONS.registerCodec(
-            "split_camo", SplitCamoLootFunction.MAP_CODEC
-    );
-    // endregion
-
-    // region LootNumberProviderTypes
-    public static final DeferredMapCodec<BoardAdditionalItemCountNumberProvider> BOARD_ADDITIONAL_ITEM_COUNT_NUMBER_PROVIDER = CONTEXT_INT_PROVIDERS.registerCodec(
-            "board", MapCodec.unit(BoardAdditionalItemCountNumberProvider::new)
-    );
-    public static final DeferredMapCodec<LayeredCubeAdditionalItemCountNumberProvider> LAYERED_CUBE_ADDITIONAL_ITEM_COUNT_NUMBER_PROVIDER = CONTEXT_INT_PROVIDERS.registerCodec(
-            "layered_cube", MapCodec.unit(LayeredCubeAdditionalItemCountNumberProvider::new)
-    );
-    // endregion
-
     // region AttachmentTypes
     public static final DeferredAttachmentType<PlacementStateCycleStorage> DA_TYPE_STATE_CYCLE_STORAGE = ATTACHMENT_TYPES.registerAttachmentType(
             "state_cycle_storage",
@@ -811,6 +790,21 @@ public final class FBContent {
     );
     // endregion
 
+    private static void register() {
+        // region LootItemConditions
+        LOOT_CONDITIONS.register("retain_camo", RetainCamoLootCondition.MAP_CODEC);
+        // endregion
+
+        // region LootItemFunctions
+        LOOT_FUNCTIONS.register("split_camo", SplitCamoLootFunction.MAP_CODEC);
+        // endregion
+
+        // region ContextIntProviders
+        CONTEXT_INT_PROVIDERS.register("board", BoardAdditionalItemCountNumberProvider.CODEC);
+        CONTEXT_INT_PROVIDERS.register("layered_cube", LayeredCubeAdditionalItemCountNumberProvider.CODEC);
+        // endregion
+    }
+
     public static void init(IEventBus modBus) {
         modBus.addListener(FramedRegistries::onRegisterNewRegistries);
 
@@ -831,6 +825,8 @@ public final class FBContent {
         CONTEXT_INT_PROVIDERS.register(modBus);
         CAMO_CONTAINER_FACTORIES.register(modBus);
         ATTACHMENT_TYPES.register(modBus);
+
+        register();
     }
 
     public static Collection<DeferredHolder<Block, ? extends Block>> getRegisteredBlocks() {

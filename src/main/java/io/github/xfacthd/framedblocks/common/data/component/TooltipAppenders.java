@@ -21,7 +21,7 @@ public final class TooltipAppenders {
         appender(event, FBContent.DC_TYPE_TANK_CONTENTS, ((value, _, appender, _, _) -> {
             Component name = EMPTY_FLUID;
             if (!value.isEmpty()) {
-                name = value.getFluid().getFluidType().getDescription().copy().withStyle(ChatFormatting.WHITE);
+                name = value.getFluid().getDescription().copy().withStyle(ChatFormatting.WHITE);
             }
             appender.accept(Component.translatable(TANK_CONTENTS, name).withStyle(ChatFormatting.GOLD));
         }));

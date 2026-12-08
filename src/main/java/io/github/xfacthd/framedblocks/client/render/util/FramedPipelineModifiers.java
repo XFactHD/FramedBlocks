@@ -1,24 +1,26 @@
 package io.github.xfacthd.framedblocks.client.render.util;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import io.github.xfacthd.framedblocks.api.util.Utils;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.pipeline.PipelineModifier;
-import net.neoforged.neoforge.client.pipeline.RegisterPipelineModifiersEvent;
 
 public final class FramedPipelineModifiers {
-    public static final ResourceKey<PipelineModifier> FORCE_ENTITY_SOLID = ResourceKey.create(PipelineModifier.MODIFIERS_KEY, Utils.id("force_solid"));
+    private static final RenderPipeline ENTITY_SOLID = RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariant.SOLID, null));
 
-    public static void onRegisterModifiers(RegisterPipelineModifiersEvent event) {
-        event.register(FORCE_ENTITY_SOLID, (pipeline, name) -> {
-            if (pipeline == RenderPipelines.ENTITY_SOLID || pipeline == RenderPipelines.ENTITY_SOLID_Z_OFFSET_FORWARD) {
+    public static final class ForceEntitySolid implements PipelineModifier {
+        @Override
+        public RenderPipeline apply(RenderPipeline pipeline, Identifier name) {
+            if (pipeline == ENTITY_SOLID) {
                 return pipeline.toBuilder()
                         .withLocation(name)
                         .withFragmentShader(Utils.id("core/entity_forced_solid"))
                         .build();
             }
             return pipeline;
-        });
+        }
     }
 
     private FramedPipelineModifiers() { }

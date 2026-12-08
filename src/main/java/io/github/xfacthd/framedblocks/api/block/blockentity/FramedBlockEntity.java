@@ -21,7 +21,7 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
@@ -736,11 +736,11 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
      */
 
     @Override
-    public final CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public final CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return appendUpdateTag(new CompoundTag(), registries);
     }
 
-    final CompoundTag appendUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+    final CompoundTag appendUpdateTag(CompoundTag tag, HolderGetter.Provider registries) {
         TagValueOutput valueOutput = new TagValueOutput(ProblemReporter.DISCARDING, registries.createSerializationContext(NbtOps.INSTANCE), tag);
         writeToDataPacket(valueOutput);
         return valueOutput.buildResult();

@@ -66,7 +66,7 @@ public class FramedLargeButtonBlock extends FramedButtonBlock {
         return new FramedLargeButtonBlock(
                 BlockType.FRAMED_LARGE_BUTTON,
                 props,
-                BlockSetType.OAK,
+                BlockSetType.DEFAULT_WOOD,
                 30
         );
     }

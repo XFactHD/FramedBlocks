@@ -42,10 +42,6 @@ public class FramedTargetBlockEntity extends FramedBlockEntity {
         return false;
     }
 
-    public int getOverlayColor() {
-        return overlayColor.getTextColor();
-    }
-
     @Override
     protected void attachAdditionalModelData(ModelData.Builder builder) {
         builder.with(COLOR_PROPERTY, overlayColor);

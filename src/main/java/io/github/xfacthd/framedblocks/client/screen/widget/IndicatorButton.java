@@ -4,9 +4,9 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -25,10 +25,14 @@ public final class IndicatorButton extends Button.Plain {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractContents(GuiGraphicsExtractor graphics) {
         extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
         Identifier tex = checked ? INDICATOR_CHECKED_TEXTURE : INDICATOR_TEXTURE;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, tex, getX(), getY(), INDICATOR_SIZE, INDICATOR_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, tex, getX(), getY(), INDICATOR_SIZE, INDICATOR_SIZE);
+
+        if (isHighlighted()) {
+            graphics.outline(getX(), getY(), getWidth(), getHeight(), 0xFFFFFFFF);
+        }
     }
 
     @Override

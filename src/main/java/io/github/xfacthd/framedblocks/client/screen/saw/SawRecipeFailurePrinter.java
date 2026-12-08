@@ -28,6 +28,7 @@ public final class SawRecipeFailurePrinter {
     public static final Component TOOLTIP_HAVE_ITEM_NONE = I18nUtils.translate("tooltip", "framing_saw.have_item_none").withStyle(ChatFormatting.GOLD);
     public static final String TOOLTIP_PRESS_TO_SHOW = I18nUtils.translationKey("tooltip", "framing_saw.press_to_show");
     public static final String TOOLTIP_USE_INTERMEDIATE = I18nUtils.translationKey("tooltip", "framing_saw.use_intermediate");
+    private static final InputConstants.Key SHIFT_KEY = InputConstants.getKey(new KeyEvent(InputConstants.KEY_LSHIFT, -1, 0, false));
 
     static List<Component> appendRecipeFailure(
             List<Component> components,
@@ -148,7 +149,7 @@ public final class SawRecipeFailurePrinter {
                 components.add(Component.literal("- ").append(name).withStyle(ChatFormatting.GOLD));
             }
         } else {
-            Component keyName = InputConstants.getKey(new KeyEvent(InputConstants.KEY_LSHIFT, -1, 0)).getDisplayName();
+            Component keyName = SHIFT_KEY.getDisplayName();
             components.add(Component.translatable(
                     TOOLTIP_PRESS_TO_SHOW,
                     Component.literal("").append(keyName).withStyle(ChatFormatting.GOLD)

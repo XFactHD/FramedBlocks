@@ -9,6 +9,7 @@ import io.github.xfacthd.framedblocks.api.block.item.placement.StateCycleSpec;
 import io.github.xfacthd.framedblocks.api.compat.jade.JadeDisplayConfig;
 import io.github.xfacthd.framedblocks.api.component.WrenchRotationMode;
 import io.github.xfacthd.framedblocks.api.util.RotationDirection;
+import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.block.FramedBlock;
 import io.github.xfacthd.framedblocks.common.blockentity.special.FramedItemFrameBlockEntity;
@@ -16,8 +17,9 @@ import io.github.xfacthd.framedblocks.common.data.BlockType;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -34,25 +36,21 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Optional;
+
 public class FramedItemFrameBlock extends FramedBlock {
-    @SuppressWarnings("deprecation")
-    private static final SoundType NORMAL_SOUND = new SoundType(
-            1F, 1F, SoundEvents.ITEM_FRAME_BREAK, SoundEvents.EMPTY, SoundEvents.ITEM_FRAME_PLACE, SoundEvents.SCAFFOLDING_HIT, SoundEvents.EMPTY
-    );
-    @SuppressWarnings("deprecation")
-    private static final SoundType GLOWING_SOUND = new SoundType(
-            1F, 1F, SoundEvents.GLOW_ITEM_FRAME_BREAK, SoundEvents.EMPTY, SoundEvents.GLOW_ITEM_FRAME_PLACE, SoundEvents.SCAFFOLDING_HIT, SoundEvents.EMPTY
-    );
+    public static final ResourceKey<BlockSoundSet> NORMAL_SOUND = ResourceKey.create(Registries.BLOCK_SOUND_SET, Utils.id("framed_item_frame"));
+    public static final ResourceKey<BlockSoundSet> GLOWING_SOUND = ResourceKey.create(Registries.BLOCK_SOUND_SET, Utils.id("framed_glow_item_frame"));
 
     public FramedItemFrameBlock(BlockType type, Properties props) {
         super(type, props, modProps -> modProps.instabreak()
@@ -135,9 +133,9 @@ public class FramedItemFrameBlock extends FramedBlock {
 
     @Override
     @SuppressWarnings("deprecation")
-    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-        //No camo sounds here
-        return getSoundType(state);
+    public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+        // No camo sounds here
+        return getSounds(state);
     }
 
     @Override
@@ -149,13 +147,13 @@ public class FramedItemFrameBlock extends FramedBlock {
             LivingEntity entity,
             int numberOfParticles
     ) {
-        //Suppress landing impact particles
+        // Suppress landing impact particles
         return true;
     }
 
     @Override
     public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity) {
-        //Suppress sprinting particles
+        // Suppress sprinting particles
         return true;
     }
 
@@ -169,7 +167,7 @@ public class FramedItemFrameBlock extends FramedBlock {
 
     @Override
     public BlockState rotate(BlockState state, RotationDirection direction, WrenchRotationMode mode) {
-        //Not rotatable by wrench
+        // Not rotatable by wrench
         return state;
     }
 

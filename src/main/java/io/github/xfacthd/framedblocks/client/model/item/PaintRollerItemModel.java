@@ -4,7 +4,6 @@ import com.mojang.math.Quadrant;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.block.overlay.BlockOverlay;
 import io.github.xfacthd.framedblocks.api.model.util.TintUtils;
-import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.data.component.PaintRollerContents;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -133,7 +132,6 @@ public final class PaintRollerItemModel implements ItemModel {
     private record OverlayQuads(ItemQuads quads, boolean animated) { }
 
     public record Unbaked(Identifier model) implements ItemModel.Unbaked {
-        public static final Identifier ID = Utils.id("paint_roller");
         public static final MapCodec<Unbaked> CODEC = Identifier.CODEC.fieldOf("base_model")
                 .xmap(Unbaked::new, Unbaked::model);
 

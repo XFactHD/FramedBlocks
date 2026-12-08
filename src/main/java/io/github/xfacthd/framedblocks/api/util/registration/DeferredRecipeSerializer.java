@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /// Specialized deferred holder for [RecipeSerializer]s.
 public final class DeferredRecipeSerializer<T extends Recipe<?>> extends DeferredHolder<RecipeSerializer<?>, RecipeSerializer<T>> {
     private DeferredRecipeSerializer(ResourceKey<RecipeSerializer<?>> key) {
-        super(key);
+        super(Registries.RECIPE_SERIALIZER, key);
     }
 
     /// {@return a deferred holder for the recipe serializer registered under the given name}

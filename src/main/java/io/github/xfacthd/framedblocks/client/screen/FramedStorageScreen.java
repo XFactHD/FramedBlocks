@@ -3,8 +3,8 @@ package io.github.xfacthd.framedblocks.client.screen;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.menu.FramedStorageMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -22,13 +22,13 @@ public class FramedStorageScreen extends AbstractContainerScreen<FramedStorageMe
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
-        super.extractBackground(graphics, x, y, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         int left = (this.width - this.imageWidth) / 2;
         int top = (this.height - this.imageHeight) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, CHEST_GUI_TEXTURE, left, top, 0, 0, imageWidth, invHeight, 256, 256);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, CHEST_GUI_TEXTURE, left, top + invHeight, 0, 126, imageWidth, 96, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, CHEST_GUI_TEXTURE, left, top, 0, 0, imageWidth, invHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, CHEST_GUI_TEXTURE, left, top + invHeight, 0, 126, imageWidth, 96, 256, 256);
     }
 }

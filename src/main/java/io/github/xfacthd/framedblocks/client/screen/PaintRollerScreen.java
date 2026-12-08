@@ -10,9 +10,9 @@ import io.github.xfacthd.framedblocks.common.data.dynreg.BlockOverlayCache;
 import io.github.xfacthd.framedblocks.common.menu.PaintRollerMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Holder;
@@ -76,25 +76,25 @@ public final class PaintRollerScreen extends AbstractContainerScreen<PaintRoller
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
 
         graphics.enableScissor(listContent.x0(), listContent.y0(), listContent.x1(), listContent.y1());
         int entryY = listContent.y0() - scrollOffset;
         for (Holder<BlockOverlay> overlay : overlayCache.getOverlays()) {
             if (entryY + ENTRY_HEIGHT > listContent.y0() && entryY <= listContent.y1()) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ENTRY_BACKGROUND, listContent.x0(), entryY, listContent.width(), ENTRY_HEIGHT);
+                graphics.blitSprite(GuiPipeline.TEXTURED, ENTRY_BACKGROUND, listContent.x0(), entryY, listContent.width(), ENTRY_HEIGHT);
 
                 TextureAtlasSprite sprite = blockAtlas.getSprite(overlay.value().solidTexture());
                 int tint = TintUtils.getOverlayDefaultTint(overlay.value());
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, listContent.x0() + ENTRY_PADDING, entryY + ENTRY_PADDING, ICON_SIZE, ICON_SIZE, tint);
+                graphics.blitSprite(GuiPipeline.TEXTURED, sprite, listContent.x0() + ENTRY_PADDING, entryY + ENTRY_PADDING, ICON_SIZE, ICON_SIZE, tint);
 
                 Component name = BlockOverlay.getName(overlay);
                 Component styledName = name.copy().withStyle(style -> style.withColor(CommonColors.DARK_GRAY).withoutShadow());
@@ -107,13 +107,13 @@ public final class PaintRollerScreen extends AbstractContainerScreen<PaintRoller
                 graphics.fakeItem(srcItem, 0, 0);
                 graphics.pose().popMatrix();
 
-                if (listContent.contains(mouseX, mouseY) && mouseY >= entryY && mouseY < entryY + ENTRY_HEIGHT) {
+                if (listContent.contains(graphics.mouseX(), graphics.mouseY()) && graphics.mouseY() >= entryY && graphics.mouseY() < entryY + ENTRY_HEIGHT) {
                     Component itemName = srcItem.getItemName().copy().withStyle(ChatFormatting.WHITE);
                     List<Component> lines = List.of(
                             name,
                             Component.translatable(LABEL_SOURCE_ITEM, itemName).withStyle(ChatFormatting.GOLD)
                     );
-                    graphics.setTooltipForNextFrame(font, lines, Optional.empty(), mouseX, mouseY);
+                    graphics.setTooltipForNextFrame(font, lines, Optional.empty(), graphics.mouseX(), graphics.mouseY());
                 }
             }
             entryY += ENTRY_HEIGHT;
@@ -124,7 +124,7 @@ public final class PaintRollerScreen extends AbstractContainerScreen<PaintRoller
             int scrollX = listContent.x1();
             float scrollFactor = scrollOffset / (float) (totalListHeight - LIST_INNER_HEIGHT);
             int scrollY = listContent.y0() + (int) ((LIST_INNER_HEIGHT - SCROLLER_HEIGHT) * scrollFactor);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Utils.id("minecraft", "container/villager/scroller"), scrollX, scrollY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, Utils.id("minecraft", "container/villager/scroller"), scrollX, scrollY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
         }
     }
 

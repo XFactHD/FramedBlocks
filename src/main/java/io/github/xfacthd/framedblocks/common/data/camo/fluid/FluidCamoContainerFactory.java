@@ -17,7 +17,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 
@@ -35,7 +35,7 @@ public final class FluidCamoContainerFactory extends ResourceCamoContainerFactor
     );
 
     public FluidCamoContainerFactory() {
-        super(Capabilities.Fluid.ITEM, FluidType.BUCKET_VOLUME, FramedConstants.Tags.CRAFTING_BLOCKED_FLUID_CONTAINERS);
+        super(Capabilities.Fluid.ITEM, FluidInstance.BUCKET_VOLUME, FramedConstants.Tags.CRAFTING_BLOCKED_FLUID_CONTAINERS);
     }
 
     @Override

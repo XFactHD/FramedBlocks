@@ -126,7 +126,7 @@ public final class PlacementStateCycleStorage {
                 Codec.BOOL.fieldOf("active").forGetter(cycleState -> cycleState.active)
         ).apply(inst, CycleState::new));
         private static final StreamCodec<RegistryFriendlyByteBuf, CycleState> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY),
+                Block.BLOCK_STATE_REGISTRY_STREAM_CODEC,
                 cycleState -> cycleState.state,
                 ByteBufCodecs.BOOL,
                 cycleState -> cycleState.active,

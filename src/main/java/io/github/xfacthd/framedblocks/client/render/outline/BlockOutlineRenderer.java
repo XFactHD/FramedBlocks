@@ -108,7 +108,7 @@ public final class BlockOutlineRenderer {
 
     private static void submitLineDraw(SubmitNodeCollector submitNodeCollector, PoseStack poseStack, boolean highContrast, boolean translucent, float lineWidth, boolean improvedTransparency, LineRenderer renderer) {
         if (highContrast) {
-            LineRenderer.submit(submitNodeCollector, poseStack, RenderTypes.secondaryBlockOutline(), CommonColors.BLACK, 7F, RenderPhaseKeys.SOLID, renderer);
+            LineRenderer.submit(submitNodeCollector, poseStack, RenderTypes.lines(), CommonColors.BLACK, 7F, RenderPhaseKeys.SOLID, renderer);
             LineRenderer.submit(submitNodeCollector, poseStack, RenderTypes.linesDepthBias(), CommonColors.HIGH_CONTRAST_DIAMOND, lineWidth, RenderPhaseKeys.SOLID, renderer);
         } else {
             RenderPhaseKey<SubmitNode> phase = translucent ? RenderPhaseKeys.AFTER_TERRAIN : RenderPhaseKeys.SHAPE_OUTLINES;

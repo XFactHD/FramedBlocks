@@ -1,10 +1,12 @@
 package io.github.xfacthd.framedblocks.api.camo;
 
 import io.github.xfacthd.framedblocks.api.camo.empty.EmptyCamoContent;
+import io.github.xfacthd.framedblocks.api.util.sound.SoundUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.TriState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockAndLightGetter;
@@ -12,13 +14,15 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.common.extensions.IBlockStateExtension;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Optional;
 
 /// Base class for camo contents, holding the primary object backing the camo (i.e. blockstate, fluid, etc.) as well as
 /// any additional metadata needed to determine the model of the camo. Additional data stored in this content must be
@@ -89,10 +93,17 @@ public abstract class CamoContent<C extends CamoContent<C>> {
     /// @see BlockBehaviour.BlockStateBase#emissiveRendering(BlockGetter, BlockPos)
     public abstract boolean isEmissive();
 
-    /// {@return the sound type of this camo}
+    /// {@return the sound set of this camo}
     ///
-    /// @see IBlockStateExtension#getSoundType(LevelReader, BlockPos, Entity)
-    public abstract SoundType getSoundType();
+    /// @see IBlockStateExtension#getSounds(LevelReader, BlockPos, Entity)
+    public final @Nullable BlockSoundSet getSounds(LevelReader level) {
+        return SoundUtils.resolve(level, getSounds());
+    }
+
+    /// {@return the sound set of this camo}
+    ///
+    /// @see IBlockStateExtension#getSoundsKey(LevelReader, BlockPos, Entity)
+    public abstract Optional<ResourceKey<BlockSoundSet>> getSounds();
 
     /// {@return whether fluids rendered next to this camo should display a fluid overlay}
     ///

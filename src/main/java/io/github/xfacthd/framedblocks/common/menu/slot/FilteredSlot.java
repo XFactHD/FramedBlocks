@@ -9,8 +9,8 @@ import java.util.function.Predicate;
 public final class FilteredSlot extends Slot {
     private final Predicate<ItemStack> filter;
 
-    public FilteredSlot(Container container, int slot, int x, int y, Predicate<ItemStack> filter) {
-        super(container, slot, x, y);
+    public FilteredSlot(Container container, int slot, int x, int y, Predicate<ItemStack> filter, Section section) {
+        super(container, slot, x, y, section);
         this.filter = filter;
     }
 

@@ -2,7 +2,7 @@ package io.github.xfacthd.framedblocks.api.util.serdes;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.world.level.storage.ValueInput;
 import net.neoforged.neoforge.common.util.ValueIOSerializable;
 
@@ -120,7 +120,7 @@ public abstract class DelegateValueInput implements ValueInput {
 
     @Override
     @Deprecated
-    public HolderLookup.Provider lookup() {
+    public HolderGetter.Provider lookup() {
         return delegate.lookup();
     }
 

@@ -18,7 +18,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeverBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -35,7 +35,7 @@ public class FramedLeverBlock extends LeverBlock implements IFramedBlockInternal
                 .noCollision()
                 .strength(.5F)
                 .noOcclusion()
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
         );
         BlockUtils.configureStandardProperties(this);
     }

@@ -21,6 +21,7 @@ import io.github.xfacthd.framedblocks.api.render.fakelevel.FreestandingBlockRend
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
+import io.github.xfacthd.framedblocks.client.data.FramedClientRegistries;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.ints.IntLists;
@@ -239,16 +240,15 @@ public final class FramedBlockItemModel implements ItemModel, CachingModel {
             boolean requiresData,
             Optional<ItemModelDataProvider> dataProvider
     ) implements ItemModel.Unbaked {
-        public static final Identifier ID = Utils.id("block");
         public static final MapCodec<FramedBlockItemModel.Unbaked> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
                 BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").validate(FramedBlockItemModel.Unbaked::validateBlock).forGetter(FramedBlockItemModel.Unbaked::block),
-                BlockItemModelProviders.CODEC.optionalFieldOf("model_provider", BlockItemModelProvider.DEFAULT).forGetter(FramedBlockItemModel.Unbaked::modelProvider),
+                FramedClientRegistries.BLOCK_ITEM_MODEL_PROVIDERS.byNameCodec().optionalFieldOf("model_provider", BlockItemModelProvider.DEFAULT).forGetter(FramedBlockItemModel.Unbaked::modelProvider),
                 Codec.mapEither(
                         Identifier.CODEC.fieldOf("base_model"),
                         ItemTransformsCodec.XFORMS_CODEC.fieldOf("transforms")
                 ).forGetter(Unbaked::modelOrXform),
                 Codec.BOOL.optionalFieldOf("requires_data", false).forGetter(Unbaked::requiresData),
-                ItemModelDataProviders.CODEC.optionalFieldOf("data_provider").forGetter(Unbaked::dataProvider)
+                FramedClientRegistries.ITEM_MODEL_DATA_PROVIDERS.byNameCodec().optionalFieldOf("data_provider").forGetter(Unbaked::dataProvider)
         ).apply(inst, FramedBlockItemModel.Unbaked::new));
         private static final ModelBaker.SharedOperationKey<ItemModel> ERROR_MODEL_KEY = ModelUtils.makeSharedOpsKey(baker -> {
             ResolvedModel model = baker.getModel(ERROR_MODEL_LOCATION);

@@ -138,7 +138,7 @@ public final class PaintRollerItem extends FramedToolItem {
     @Override
     public int getBarWidth(ItemStack stack) {
         float fillPercent = PaintRollerContents.getFillPercent(stack);
-        return Mth.clamp((int) Math.floor(13.0F * fillPercent), 0, 13);
+        return Math.clamp((int) Math.floor(13.0F * fillPercent), 0, 13);
     }
 
     @Override

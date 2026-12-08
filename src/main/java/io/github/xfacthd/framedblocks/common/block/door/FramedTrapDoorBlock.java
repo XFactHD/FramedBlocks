@@ -174,7 +174,7 @@ public class FramedTrapDoorBlock extends TrapDoorBlock implements IFramedBlockIn
     public static FramedTrapDoorBlock wood(Properties props) {
         return new FramedTrapDoorBlock(
                 BlockType.FRAMED_TRAPDOOR,
-                BlockSetType.OAK,
+                BlockSetType.DEFAULT_WOOD,
                 IFramedBlock.applyDefaultProperties(props, BlockType.FRAMED_TRAPDOOR)
         );
     }

@@ -5,5 +5,5 @@ import net.minecraft.world.inventory.Slot;
 
 @FunctionalInterface
 public interface SlotFactory {
-    Slot create(Container container, int slot, int x, int y);
+    Slot create(Container container, int slot, int x, int y, Slot.Section section);
 }

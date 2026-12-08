@@ -4,6 +4,7 @@ import io.github.xfacthd.framedblocks.api.block.item.IFramedBlockItem;
 import io.github.xfacthd.framedblocks.api.block.item.placement.StateCycleSpec;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionResult;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -34,7 +36,7 @@ public final class FramedHangingSignItem extends HangingSignItem implements IFra
     }
 
     @Override
-    protected SoundEvent getPlaceSound(BlockState state, Level level, BlockPos pos, Player entity) {
+    protected @Nullable Holder<SoundEvent> getPlaceSound(BlockState state, Level level, BlockPos pos, @Nullable Player entity) {
         return getCamoPlaceSound(state, level, pos, entity, super::getPlaceSound);
     }
 

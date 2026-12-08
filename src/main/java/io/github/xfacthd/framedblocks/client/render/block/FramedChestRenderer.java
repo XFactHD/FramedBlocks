@@ -121,7 +121,7 @@ public final class FramedChestRenderer implements BlockEntityRenderer<FramedChes
         factor = 1.0F - factor;
         factor = 1.0F - factor * factor * factor;
 
-        float angle = Mth.clamp(factor * 90F, 0F, 90F);
+        float angle = Math.clamp(factor * 90F, 0F, 90F);
         if (!DirUtils.isPositive(dir)) {
             angle *= -1F;
         }

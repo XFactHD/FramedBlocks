@@ -2,11 +2,9 @@ package io.github.xfacthd.framedblocks.api.camo.block;
 
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.util.text.I18nUtils;
-import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -26,7 +24,7 @@ public abstract class SimpleBlockCamoContainerFactory extends AbstractBlockCamoC
 
     private final MapCodec<SimpleBlockCamoContainer> codec = BlockState.CODEC
             .xmap(state -> new SimpleBlockCamoContainer(state, this), SimpleBlockCamoContainer::getState).fieldOf("state");
-    private final StreamCodec<ByteBuf, SimpleBlockCamoContainer> streamCodec = ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY)
+    private final StreamCodec<RegistryFriendlyByteBuf, SimpleBlockCamoContainer> streamCodec = Block.BLOCK_STATE_REGISTRY_STREAM_CODEC
             .map(state -> new SimpleBlockCamoContainer(state, this), SimpleBlockCamoContainer::getState);
     private final BlockCamoCraftingHandler craftingHandler = new BlockCamoCraftingHandler(this);
 

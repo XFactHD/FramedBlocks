@@ -83,7 +83,7 @@ public final class CamoApplicatorMenu extends AbstractContainerMenu {
             int y = CAMO_INV_Y + (i / CAMO_INV_ROWS_COLS) * SLOT_SIZE;
             addSlot(slotFactory.create(i, x, y));
         }
-        this.modInputSlot = addSlot(new FilteredSlot(new SimpleContainer(1), 0, MOD_INPUT_X, MOD_INPUT_Y, FrameModifier::matchesAny));
+        this.modInputSlot = addSlot(new FilteredSlot(new SimpleContainer(1), 0, MOD_INPUT_X, MOD_INPUT_Y, FrameModifier::matchesAny, Slot.Section.INPUT));
         FramedUtils.addPlayerInvSlots(this::addSlot, inventory, PLAYER_INV_X, PLAYER_INV_Y, this::makeInventorySlot);
         this.modeDataSlot = addDataSlot(DataSlot.standalone());
         this.selectedSlotDataSlot = addDataSlot(DataSlot.standalone());
@@ -91,8 +91,8 @@ public final class CamoApplicatorMenu extends AbstractContainerMenu {
         updateDataSlots();
     }
 
-    private Slot makeInventorySlot(Container container, int slot, int x, int y) {
-        return slot == hotbarSlot ? new LockedSlot(container, slot, x, y) : new Slot(container, slot, x, y);
+    private Slot makeInventorySlot(Container container, int slot, int x, int y, Slot.Section section) {
+        return slot == hotbarSlot ? new LockedSlot(container, slot, x, y, section) : new Slot(container, slot, x, y, section);
     }
 
     @Override
@@ -251,7 +251,7 @@ public final class CamoApplicatorMenu extends AbstractContainerMenu {
             }
 
             Container container = new SimpleContainer(CamoApplicatorContent.CAMO_COUNT);
-            return (slot, x, y) -> new Slot(container, slot, x, y) {
+            return (slot, x, y) -> new Slot(container, slot, x, y, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return CamoContainerHelper.findCamoFactory(stack) != null;
@@ -265,7 +265,7 @@ public final class CamoApplicatorMenu extends AbstractContainerMenu {
         private final ItemStack applicatorStack;
 
         public ServerSlot(int slot, int x, int y, ItemStack applicatorStack) {
-            super(slot, x, y);
+            super(slot, x, y, Section.CONTAINER);
             this.slot = slot;
             this.applicatorStack = applicatorStack;
         }

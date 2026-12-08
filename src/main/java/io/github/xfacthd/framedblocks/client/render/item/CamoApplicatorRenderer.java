@@ -116,7 +116,6 @@ public final class CamoApplicatorRenderer implements SpecialModelRenderer<CamoAp
     public record CamoIcon(Material.Baked material, int tint) { }
 
     public record Unbaked() implements SpecialModelRenderer.Unbaked<CamoIcon> {
-        public static final Identifier ID = Utils.id("camo_applicator");
         public static final MapCodec<CamoApplicatorRenderer.Unbaked> CODEC = MapCodec.unit(new Unbaked());
 
         @Override

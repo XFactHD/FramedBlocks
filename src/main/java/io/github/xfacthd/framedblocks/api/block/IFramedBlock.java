@@ -44,9 +44,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -97,7 +97,7 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
                 .ignitedByLava()
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2F)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 //.emissiveRendering(FramedBlockInternals::isEmissiveRendering) // FIXME: this predicate needs to have level context reintroduced
                 .isViewBlocking(FramedBlockInternals::isViewBlocking)
                 .isSuffocating(FramedBlockInternals::isSuffocating);
@@ -471,13 +471,13 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
     @Override
     default void playStepSound(BlockState state, Level level, BlockPos pos, Entity entity, float volumeMult, float pitchMult) {
         CamoContainer<?, ?> camo = level.getBlockEntity(pos) instanceof IFramedBlockEntity be ? be.getCamo() : EmptyCamoContainer.EMPTY;
-        SoundUtils.playStepSound(entity, camo.getContent().getSoundType(), volumeMult, pitchMult);
+        SoundUtils.playStepSound(entity, camo.getContent().getSounds(level), volumeMult, pitchMult);
     }
 
     @Override
     default void playFallSound(BlockState state, Level level, BlockPos pos, LivingEntity entity) {
         CamoContainer<?, ?> camo = level.getBlockEntity(pos) instanceof IFramedBlockEntity be ? be.getCamo() : EmptyCamoContainer.EMPTY;
-        SoundUtils.playFallSound(entity, camo.getContent().getSoundType());
+        SoundUtils.playFallSound(entity, camo.getContent().getSounds(level));
     }
 
     @Override

@@ -21,7 +21,6 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.TypedDataComponent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.Block;
@@ -90,7 +89,7 @@ public class FramedCollapsibleBlockEntity extends FramedBlockEntity implements C
     }
 
     private void applyDeformation(int vertex, int offset, Direction faceHit, @Nullable Direction oldFace) {
-        offset = Mth.clamp(offset, 0, 16);
+        offset = Math.clamp(offset, 0, 16);
 
         if (offset == getVertexOffset(vertex)) {
             return;

@@ -18,7 +18,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.MapColor;
@@ -38,7 +38,7 @@ public class FramedLanternBlock extends LanternBlock implements IFramedBlockInte
                 .mapColor(MapColor.METAL)
                 .forceSolidOn()
                 .strength(3.5F)
-                .sound(SoundType.LANTERN)
+                .sound(BlockSoundSets.LANTERN)
                 .lightLevel(type == BlockType.FRAMED_SOUL_LANTERN ? (_ -> 10) : (_ -> 15))
                 .pushReaction(PushReaction.POPPED)
         );

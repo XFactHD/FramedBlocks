@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 /// Specialized deferred holder for [AttachmentType]s.
 public final class DeferredAttachmentType<T> extends DeferredHolder<AttachmentType<?>, AttachmentType<T>> {
     private DeferredAttachmentType(ResourceKey<AttachmentType<?>> key) {
-        super(key);
+        super(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, key);
     }
 
     /// {@return a deferred holder for the attachment type registered under the given name}

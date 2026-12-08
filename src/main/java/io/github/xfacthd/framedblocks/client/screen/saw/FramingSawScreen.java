@@ -19,13 +19,15 @@ import io.github.xfacthd.framedblocks.common.menu.FramingSawMenu;
 import io.github.xfacthd.framedblocks.common.net.payload.serverbound.ServerboundSelectFramingSawRecipePayload;
 import io.github.xfacthd.framedblocks.common.util.CachingIngredientResolver;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.item.TrackingItemStackRenderState;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
@@ -33,8 +35,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -54,6 +56,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+// TODO: implement tab/cursor key navigation on the recipe grid and on the encoder-mode ghost slots
 public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> implements IFramingSawScreen {
     public static final String TOOLTIP_MATERIAL = I18nUtils.translationKey("tooltip", "framing_saw.material");
     public static final Component TOOLTIP_LOOSE_ADDITIVE = I18nUtils.translate("tooltip", "framing_saw.loose_additive");
@@ -138,17 +141,20 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, getBackground(), leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, getBackground(), leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
         int offset = (int) ((SCROLL_BAR_HEIGHT - SCROLL_BTN_HEIGHT) * scrollOffset);
         Identifier scroller = isScrollBarActive() ? SPRITE_SCROLLER : SPRITE_SCROLLER_DISABLED;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, scroller, leftPos + SCROLL_BAR_X, topPos + SCROLL_BAR_Y + offset, SCROLL_BTN_WIDTH, SCROLL_BTN_HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, scroller, leftPos + SCROLL_BAR_X, topPos + SCROLL_BAR_Y + offset, SCROLL_BTN_WIDTH, SCROLL_BTN_HEIGHT);
 
         ItemStack input = getInputStack();
         if (!input.isEmpty() && cache.containsAdditive(input.getItem())) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, WARNING_ICON, leftPos + WARNING_X, topPos + WARNING_Y, 8, 8, 24, 24, 32, 32);
+            graphics.blit(GuiPipeline.TEXTURED, WARNING_ICON, leftPos + WARNING_X, topPos + WARNING_Y, 8, 8, 24, 24, 32, 32);
+            if (isHovering(WARNING_X, WARNING_Y, 16, 16, graphics.mouseX(), graphics.mouseY())) {
+                graphics.setTooltipForNextFrame(font, TOOLTIP_LOOSE_ADDITIVE, graphics.mouseX(), graphics.mouseY());
+            }
         }
 
         int idx = menu.getSelectedRecipeIndex();
@@ -159,7 +165,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         int recX = leftPos + RECIPES_X;
         int recY = topPos + RECIPES_Y;
         int lastIndex = firstIndex + RECIPE_COUNT;
-        renderButtons(graphics, mouseX, mouseY, recX, recY, lastIndex);
+        renderButtons(graphics, recX, recY, lastIndex);
         renderRecipes(graphics, recX, recY, lastIndex);
 
         List<RecipeHolder<FramingSawRecipe>> recipes = cache.getRecipes();
@@ -178,7 +184,23 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         int toggleX = leftPos + CAMO_MODE_X;
         int toggleY = topPos + CAMO_MODE_Y;
         Identifier camoToggleSprite = showResultsWithCamo ? Utils.id("minecraft", "widget/cross_button") : Identifier.withDefaultNamespace("widget/button");
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, camoToggleSprite, toggleX, toggleY, 18, 18);
+        graphics.blitSprite(GuiPipeline.TEXTURED, camoToggleSprite, toggleX, toggleY, 18, 18);
+
+        int minX = leftPos + RECIPES_X;
+        int maxX = minX + (RECIPE_COLS * RECIPE_WIDTH);
+        int minY = topPos + RECIPES_Y;
+        int maxY = minY + (RECIPE_ROWS * RECIPE_HEIGHT);
+
+        if (graphics.mouseX() >= minX && graphics.mouseX() < maxX && graphics.mouseY() >= minY && graphics.mouseY() < maxY) {
+            int col = (graphics.mouseX() - minX) / RECIPE_WIDTH;
+            int row = (graphics.mouseY() - minY) / RECIPE_HEIGHT;
+            int btnIdx = firstIndex + row * RECIPE_COLS + col;
+
+            if (btnIdx >= 0 && btnIdx < filteredRecipes.size()) {
+                FramingSawMenu.FramedRecipeHolder recipe = filteredRecipes.get(btnIdx);
+                renderItemTooltip(graphics, recipe.getRecipe().getResultStack(), recipe);
+            }
+        }
     }
 
     protected Identifier getBackground() {
@@ -235,7 +257,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             int row = (idx / RECIPE_COLS) - 2; // Center the selected recipe if possible
             int hidden = getHiddenRows();
             scrollOffset = (float) row / (float) hidden;
-            scrollOffset = Mth.clamp(scrollOffset, 0, 1);
+            scrollOffset = Math.clamp(scrollOffset, 0, 1);
             firstIndex = calculateFirstIndex(hidden);
         } else if (idx == -1) {
             scrollOffset = 0;
@@ -244,37 +266,26 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem()) {
-            renderItemTooltip(graphics, mouseX, mouseY, hoveredSlot.getItem(), null);
-            return;
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : menu.slots) {
+            widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, this::createItemTooltip));
         }
-
-        ItemStack input = getInputStack();
-        if (!input.isEmpty() && isHovering(WARNING_X, WARNING_Y, 16, 16, mouseX, mouseY) && cache.containsAdditive(input.getItem())) {
-            graphics.setTooltipForNextFrame(font, TOOLTIP_LOOSE_ADDITIVE, mouseX, mouseY);
-            return;
-        }
-
-        int minX = leftPos + RECIPES_X;
-        int maxX = minX + (RECIPE_COLS * RECIPE_WIDTH);
-        int minY = topPos + RECIPES_Y;
-        int maxY = minY + (RECIPE_ROWS * RECIPE_HEIGHT);
-
-        if (mouseX >= minX && mouseX < maxX && mouseY >= minY && mouseY < maxY) {
-            int col = (mouseX - minX) / RECIPE_WIDTH;
-            int row = (mouseY - minY) / RECIPE_HEIGHT;
-            int idx = firstIndex + row * RECIPE_COLS + col;
-
-            if (idx >= 0 && idx < filteredRecipes.size()) {
-                FramingSawMenu.FramedRecipeHolder recipe = filteredRecipes.get(idx);
-                ItemStack result = recipe.getRecipe().getResultStack();
-                renderItemTooltip(graphics, mouseX, mouseY, result, recipe);
-            }
-        }
+        setSlotWidgets(widgets);
     }
 
-    protected void renderItemTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, ItemStack stack, FramingSawMenu.@Nullable FramedRecipeHolder recipeHolder) {
+    protected void renderItemTooltip(GuiGraphicsExtractor graphics, ItemStack stack, FramingSawMenu.@Nullable FramedRecipeHolder recipeHolder) {
+        createItemTooltip(stack, recipeHolder, (components, tooltipStack, image) -> {
+            graphics.setTooltipForNextFrame(font, components, image, tooltipStack, graphics.mouseX(), graphics.mouseY());
+            return components;
+        });
+    }
+
+    protected Tooltip createItemTooltip(Slot slot, ItemStack stack) {
+        return createItemTooltip(stack, null, Tooltip::createForItem);
+    }
+
+    protected <T> T createItemTooltip(ItemStack stack, FramingSawMenu.@Nullable FramedRecipeHolder recipeHolder, TooltipHandler<T> handler) {
         List<Component> components = new ArrayList<>(getTooltipFromItem(minecraft, stack));
         Optional<TooltipComponent> tooltip = stack.getTooltipImage();
 
@@ -294,14 +305,14 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             }
         }
 
-        graphics.setTooltipForNextFrame(font, components, tooltip, stack, mouseX, mouseY);
+        return handler.accept(components, stack, tooltip);
     }
 
     private void appendRecipeFailure(List<Component> components, FramingSawMenu.FramedRecipeHolder recipeHolder) {
         SawRecipeFailurePrinter.appendRecipeFailure(components, cache, additiveResolver, recipeHolder.getRecipe(), recipeHolder.getMatchResult(), this);
     }
 
-    private void renderButtons(GuiGraphicsExtractor graphics, int mouseX, int mouseY, int x, int y, int lastIdx) {
+    private void renderButtons(GuiGraphicsExtractor graphics, int x, int y, int lastIdx) {
         int selIdx = menu.getSelectedRecipeIndex();
         // Only need to convert the index into filtered space when a query is present which shrinks the displayed count
         if (selIdx != -1 && hasEffectiveSearchQuery) {
@@ -318,7 +329,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             boolean hovered = false;
             if (idx == selIdx) {
                 sprite = SPRITE_RECIPE_SELECTED;
-            } else if (mouseX >= recX && mouseY >= recY && mouseX < recX + RECIPE_WIDTH && mouseY < recY + RECIPE_HEIGHT) {
+            } else if (graphics.mouseX() >= recX && graphics.mouseY() >= recY && graphics.mouseX() < recX + RECIPE_WIDTH && graphics.mouseY() < recY + RECIPE_HEIGHT) {
                 sprite = SPRITE_RECIPE_HOVERED;
                 hovered = true;
             }
@@ -327,7 +338,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             if (!hovered && displayRecipeErrors() && !filteredRecipes.get(idx).getMatchResult().success()) {
                 color = 0xFFE54C4C;
             }
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, recX, recY, RECIPE_WIDTH, RECIPE_HEIGHT, color);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, recX, recY, RECIPE_WIDTH, RECIPE_HEIGHT, color);
         }
     }
 
@@ -384,7 +395,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
                 }
                 //noinspection ConstantConditions
                 if (menu.clickMenuButton(minecraft.player, idx)) {
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE));
                     ClientPacketDistributor.sendToServer(new ServerboundSelectFramingSawRecipePayload(menu.containerId, idx));
                     return true;
                 }
@@ -411,7 +422,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
             float freeScrollHeight = botY - topY - SCROLL_BTN_HEIGHT;
 
             scrollOffset = ((float) event.y() - topY - (SCROLL_BTN_HEIGHT / 2F)) / freeScrollHeight;
-            scrollOffset = Mth.clamp(scrollOffset, 0F, 1F);
+            scrollOffset = Math.clamp(scrollOffset, 0F, 1F);
             firstIndex = calculateFirstIndex(getHiddenRows());
 
             return true;
@@ -425,7 +436,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         if (isScrollBarActive()) {
             int hiddenRows = getHiddenRows();
             float offset = (float) deltaY / (float) hiddenRows;
-            scrollOffset = Mth.clamp(scrollOffset - offset, 0F, 1F);
+            scrollOffset = Math.clamp(scrollOffset - offset, 0F, 1F);
             firstIndex = calculateFirstIndex(hiddenRows);
         }
 
@@ -502,7 +513,7 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
 
     private int calculateFirstIndex(int hiddenRows) {
         int idx = (int) ((double) (scrollOffset * (float) hiddenRows) + .5D) * RECIPE_COLS;
-        return Mth.clamp(idx, 0, filteredRecipes.size() - 1);
+        return Math.clamp(idx, 0, filteredRecipes.size() - 1);
     }
 
     public static FramingSawScreen create(FramingSawMenu menu, Inventory inv, Component title) {
@@ -516,5 +527,10 @@ public class FramingSawScreen extends AbstractContainerScreen<FramingSawMenu> im
         private PointedRecipe(RecipeHolder<FramingSawRecipe> recipe, int x, int y) {
             this(recipe.id(), recipe.value(), new Rect2i(x, y, RECIPE_WIDTH, RECIPE_HEIGHT));
         }
+    }
+
+    @FunctionalInterface
+    protected interface TooltipHandler<T> {
+        T accept(List<Component> components, ItemStack stack, Optional<TooltipComponent> image);
     }
 }

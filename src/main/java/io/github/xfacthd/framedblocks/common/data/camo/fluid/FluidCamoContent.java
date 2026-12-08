@@ -7,6 +7,7 @@ import io.github.xfacthd.framedblocks.api.camo.resource.ResourceCamoContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.TriState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockAndLightGetter;
@@ -15,7 +16,8 @@ import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -23,7 +25,11 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Optional;
+
 public final class FluidCamoContent extends ResourceCamoContent<FluidResource, FluidCamoContent> {
+    private static final Optional<ResourceKey<BlockSoundSet>> SOUND_SET = Optional.of(BlockSoundSets.WET_GRASS);
+
     private final Direction flowDirection;
 
     public FluidCamoContent(FluidResource fluid, Direction flowDirection) {
@@ -46,7 +52,7 @@ public final class FluidCamoContent extends ResourceCamoContent<FluidResource, F
 
     @Override
     public float getExplosionResistance(BlockGetter level, BlockPos pos, Explosion explosion) {
-        return getFluid().getExplosionResistance(getFluid().defaultFluidState(), level, pos, explosion);
+        return getFluid().defaultFluidState().getExplosionResistance();
     }
 
     @Override
@@ -76,7 +82,7 @@ public final class FluidCamoContent extends ResourceCamoContent<FluidResource, F
 
     @Override
     public int getLightEmission() {
-        return resource.getFluidType().getLightLevel();
+        return resource.getFluid().getLightEmission();
     }
 
     @Override
@@ -85,13 +91,13 @@ public final class FluidCamoContent extends ResourceCamoContent<FluidResource, F
     }
 
     @Override
-    public SoundType getSoundType() {
-        return SoundType.WET_GRASS;
+    public Optional<ResourceKey<BlockSoundSet>> getSounds() {
+        return SOUND_SET;
     }
 
     @Override
     public boolean shouldDisplayFluidOverlay(BlockAndLightGetter level, BlockPos pos, FluidState fluidState) {
-        return fluidState.getFluidType() != resource.getFluidType();
+        return fluidState.getType() != resource.getFluid();
     }
 
     @Override
@@ -168,7 +174,7 @@ public final class FluidCamoContent extends ResourceCamoContent<FluidResource, F
 
     @Override
     public MutableComponent getCamoName() {
-        return (MutableComponent) resource.getFluidType().getDescription();
+        return (MutableComponent) resource.getFluid().getDescription();
     }
 
     @Override

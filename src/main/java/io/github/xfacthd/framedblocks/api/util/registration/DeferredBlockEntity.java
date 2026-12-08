@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /// Specialized deffered holder for [BlockEntityType]s.
 public final class DeferredBlockEntity<T extends BlockEntity> extends DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> {
     private DeferredBlockEntity(ResourceKey<BlockEntityType<?>> key) {
-        super(key);
+        super(Registries.BLOCK_ENTITY_TYPE, key);
     }
 
     /// {@return a deferred holder for the block entity type registered under the given name}

@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.client.screen.overlay;
 
 import io.github.xfacthd.framedblocks.api.block.item.IFramedBlockItem;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -18,7 +17,7 @@ public final class PlacementStateCycleOverlay implements GuiLayer {
     private static final int PADDING = 9;
 
     @Override
-    public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphicsExtractor graphics) {
         Player player = Minecraft.getInstance().player;
         if (player == null || (!(player.getMainHandItem().getItem() instanceof IFramedBlockItem blockItem)) || !blockItem.isStateCyclingActive(player)) {
             return;

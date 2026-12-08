@@ -1,41 +1,44 @@
 package io.github.xfacthd.framedblocks.api.util.sound;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
+import java.util.Optional;
 import java.util.function.Function;
 
 /// Represents the different types of sound events which can be played for a block.
 public enum SoundEventType implements StringRepresentable {
     /// The sound played when a block is broken.
-    BREAK(SoundType::getBreakSound),
+    BREAK(BlockSoundSet::breakSound),
     /// The sound played when an entity walks over a block.
-    STEP(SoundType::getStepSound),
+    STEP(BlockSoundSet::stepSound),
     /// The sound played when a block is placed.
-    PLACE(SoundType::getPlaceSound),
+    PLACE(BlockSoundSet::placeSound),
     /// The sound played when a block is punched.
-    HIT(SoundType::getHitSound),
+    HIT(BlockSoundSet::hitSound),
     /// The sound played when an entity falls onto a block.
-    FALL(SoundType::getFallSound),
+    FALL(BlockSoundSet::fallSound),
     ;
 
     public static final Codec<SoundEventType> CODEC = StringRepresentable.fromEnum(SoundEventType::values);
 
     private final String name = toString().toLowerCase(Locale.ROOT);
-    private final Function<SoundType, SoundEvent> eventResolver;
+    private final Function<BlockSoundSet, Optional<Holder<SoundEvent>>> eventResolver;
 
-    SoundEventType(Function<SoundType, SoundEvent> eventResolver) {
+    SoundEventType(Function<BlockSoundSet, Optional<Holder<SoundEvent>>> eventResolver) {
         this.eventResolver = eventResolver;
     }
 
     /// {@return the sound event of this event type from the given sound type}
     ///
     /// @param type The sound type to resolve the event from
-    public SoundEvent resolve(SoundType type) {
-        return eventResolver.apply(type);
+    public @Nullable Holder<SoundEvent> resolve(BlockSoundSet type) {
+        return eventResolver.apply(type).orElse(null);
     }
 
     @Override

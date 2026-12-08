@@ -1,0 +1,5 @@
+{
+  "break_sound": "minecraft:entity.item_frame.break",
+  "hit_sound": "minecraft:block.scaffolding.hit",
+  "place_sound": "minecraft:entity.item_frame.place"
+}

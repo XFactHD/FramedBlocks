@@ -5,13 +5,11 @@ import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
 import io.github.xfacthd.framedblocks.api.camo.CamoList;
 import io.github.xfacthd.framedblocks.api.camo.empty.EmptyCamoContainer;
-import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.block.FramedBannerRenderer;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.model.SpecialBlockModelWrapper;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.util.Lazy;
@@ -56,8 +54,7 @@ public class BannerItemRenderer implements SpecialModelRenderer<CamoContainer<?,
     }
 
     public record Unbaked(BlockState state) implements SpecialModelRenderer.Unbaked<CamoContainer<?, ?>> {
-        public static final Identifier ID = Utils.id("banner");
-        public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new Unbaked());
+        public static final MapCodec<Unbaked> CODEC = MapCodec.unit(Unbaked::new);
 
         public Unbaked() {
             this(FBContent.BLOCK_FRAMED_BANNER.value().defaultBlockState());

@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /// Specialized deferred holder for [DataComponentType]s.
 public final class DeferredDataComponentType<T> extends DeferredHolder<DataComponentType<?>, DataComponentType<T>> {
     private DeferredDataComponentType(ResourceKey<DataComponentType<?>> key) {
-        super(key);
+        super(Registries.DATA_COMPONENT_TYPE, key);
     }
 
     /// {@return a deferred holder for the data component type registered under the given name}

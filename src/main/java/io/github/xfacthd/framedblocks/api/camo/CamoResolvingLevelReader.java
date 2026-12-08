@@ -13,7 +13,6 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -108,13 +107,8 @@ final class CamoResolvingLevelReader implements LevelReader {
     }
 
     @Override
-    public BiomeManager getBiomeManager() {
-        return wrapped.getBiomeManager();
-    }
-
-    @Override
-    public Holder<Biome> getUncachedNoiseBiome(int x, int y, int z) {
-        return wrapped.getUncachedNoiseBiome(x, y, z);
+    public Holder<Biome> getUncachedBiome(int x, int y, int z) {
+        return wrapped.getUncachedBiome(x, y, z);
     }
 
     @Override

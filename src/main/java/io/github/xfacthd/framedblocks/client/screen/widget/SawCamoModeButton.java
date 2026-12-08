@@ -4,9 +4,9 @@ import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.api.util.text.I18nUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
@@ -36,13 +36,13 @@ public final class SawCamoModeButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         extractDefaultSprite(graphics);
         if (stateSupplier.getAsBoolean()) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, graniteSprite, getX() + 3, getY() + 3, getWidth() - 6, getHeight() - 6);
+            graphics.blitSprite(GuiPipeline.TEXTURED, graniteSprite, getX() + 3, getY() + 3, getWidth() - 6, getHeight() - 6);
             setTooltip(BUILT_TOOLTIP_CAMO);
         } else {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, frameSprite, getX() + 3, getY() + 3, getWidth() - 6, getHeight() - 6);
+            graphics.blitSprite(GuiPipeline.TEXTURED, frameSprite, getX() + 3, getY() + 3, getWidth() - 6, getHeight() - 6);
             setTooltip(BUILT_TOOLTIP_RAW);
         }
     }

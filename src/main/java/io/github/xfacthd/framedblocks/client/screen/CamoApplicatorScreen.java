@@ -12,15 +12,18 @@ import io.github.xfacthd.framedblocks.common.net.payload.serverbound.Serverbound
 import io.github.xfacthd.framedblocks.common.net.payload.serverbound.ServerboundCamoApplicatorSetModePayload;
 import io.github.xfacthd.framedblocks.common.net.payload.serverbound.ServerboundCamoApplicatorSetSlotPayload;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.AbstractCycleButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
@@ -28,10 +31,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.util.Lazy;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
 import java.util.ArrayList;
@@ -39,6 +43,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+// TODO: move config open/close to a proper button for tab navigation support
 public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoApplicatorMenu> {
     private static final Identifier BACKGROUND = Utils.id("textures/gui/camo_applicator.png");
     private static final Identifier SLOT_SELECTION = Utils.id("camo_applicator/selection");
@@ -87,7 +92,7 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
     });
     @InputConstants.Value
     private static final int KEYCODE_SELECT_SLOT = InputConstants.KEY_S;
-    private static final InputConstants.Key KEY_SELECT_SLOT = InputConstants.getKey(new KeyEvent(KEYCODE_SELECT_SLOT, -1, 0));
+    private static final InputConstants.Key KEY_SELECT_SLOT = InputConstants.getKey(new KeyEvent(KEYCODE_SELECT_SLOT, -1, 0, false));
 
     @UnknownNullability
     private CycleButton<CamoApplicatorConfig.Mode> modeCycleButton;
@@ -110,7 +115,7 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
                         .displayOnlyValue()
                         .create(leftPos + CFG_CONTENT_X, topPos + MODE_BTN_Y, MODE_BTN_WIDTH, Button.DEFAULT_HEIGHT, MODE_BTN_TITLE, this::setMode)
         );
-        modeCycleButton.visible = configOpen;
+        modeCycleButton.setVisible(configOpen);
         for (FrameModifier modifier : MODIFIERS) {
             int i = modifier.ordinal();
             modCheckboxes[i] = addRenderableWidget(
@@ -122,7 +127,7 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
                             state -> configureModifier(modifier, state)
                     )
             );
-            modCheckboxes[i].visible = configOpen;
+            modCheckboxes[i].setVisible(configOpen);
         }
     }
 
@@ -138,10 +143,10 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
         for (FrameModifier modifier : MODIFIERS) {
             float value = menu.getModifierStack(modifier);
@@ -150,7 +155,7 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
             int botY = topPos + MOD_BAR_Y + MOD_BAR_HEIGHT;
             ModifierSpec spec = MODIFIER_SPECS[modifier.ordinal()];
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, spec.barTexture, MOD_BAR_WIDTH, MOD_BAR_HEIGHT, 0, MOD_BAR_HEIGHT - height, x, botY - height, MOD_BAR_WIDTH, height);
+            graphics.blitSprite(GuiPipeline.TEXTURED, spec.barTexture, MOD_BAR_WIDTH, MOD_BAR_HEIGHT, 0, MOD_BAR_HEIGHT - height, x, botY - height, MOD_BAR_WIDTH, height);
 
             graphics.pose().pushMatrix();
             graphics.pose().translate(x - 1, botY + 1);
@@ -161,31 +166,12 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
 
         int configWidth = configOpen ? CFG_TAB_WIDTH_OPEN : CFG_TAB_WIDTH_CLOSED;
         int configHeight = configOpen ? CFG_TAB_HEIGHT_OPEN : CFG_TAB_HEIGHT_CLOSED;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CONFIG_TAB, leftPos + CFG_TAB_X, topPos + CFG_TAB_Y, configWidth, configHeight);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CONFIG_BUTTON, leftPos + CFG_BTN_X, topPos + CFG_BTN_Y, CFG_BTN_SIZE, CFG_BTN_SIZE);
-    }
+        graphics.blitSprite(GuiPipeline.TEXTURED, CONFIG_TAB, leftPos + CFG_TAB_X, topPos + CFG_TAB_Y, configWidth, configHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, CONFIG_BUTTON, leftPos + CFG_BTN_X, topPos + CFG_BTN_Y, CFG_BTN_SIZE, CFG_BTN_SIZE);
 
-    @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractLabels(graphics, mouseX, mouseY);
-
-        int slot = menu.getSelectedSlot();
-        int x = CamoApplicatorMenu.CAMO_INV_X + (slot % CamoApplicatorMenu.CAMO_INV_ROWS_COLS) * AbstractContainerMenu.SLOT_SIZE;
-        int y = CamoApplicatorMenu.CAMO_INV_Y + (slot / CamoApplicatorMenu.CAMO_INV_ROWS_COLS) * AbstractContainerMenu.SLOT_SIZE;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SELECTION, x - 2, y - 2, 20, 20, 0xFFFF6666);
-
-        if (configOpen) {
-            graphics.text(font, LABEL_CFG_HEADER, CFG_LABEL_X, CFG_LABEL_Y, 0xFF404040, false);
-            graphics.text(font, LABEL_CFG_MODE, CFG_CONTENT_X, MODE_LABEL_Y, 0xFF404040, false);
-            graphics.text(font, LABEL_CFG_MODIFIERS, CFG_CONTENT_X, MOD_LABEL_Y, 0xFF404040, false);
-        }
-    }
-
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         int barTop = topPos + MOD_BAR_Y;
-        if (mouseY >= barTop && mouseY < barTop + MOD_BAR_HEIGHT) {
-            int relX = mouseX - (leftPos + MOD_BAR_X);
+        if (graphics.mouseY() >= barTop && graphics.mouseY() < barTop + MOD_BAR_HEIGHT) {
+            int relX = graphics.mouseX() - (leftPos + MOD_BAR_X);
             int barIdx = relX / MOD_BAR_DIST;
             if (relX >= 0 && barIdx >= 0 && barIdx < MODIFIERS.length && relX % MOD_BAR_DIST < MOD_BAR_WIDTH) {
                 FrameModifier modifier = MODIFIERS[barIdx];
@@ -197,48 +183,38 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
                         Component.translatable(TOOLTIP_MODIFIER_AMOUNT, amount, CamoApplicatorContent.MODIFIER_MAX_STACK_SIZE),
                         Component.translatable(TOOLTIP_MODIFIER_ACTIVE, active ? CamoApplicatorConfig.TRUE : CamoApplicatorConfig.FALSE)
                 );
-                graphics.setTooltipForNextFrame(font, lines, Optional.empty(), mouseX, mouseY);
+                graphics.setTooltipForNextFrame(font, lines, Optional.empty(), graphics.mouseX(), graphics.mouseY());
             }
         }
+    }
 
-        if (hoveredSlot == null) {
-            return;
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        super.extractLabels(graphics);
+
+        int slot = menu.getSelectedSlot();
+        int x = CamoApplicatorMenu.CAMO_INV_X + (slot % CamoApplicatorMenu.CAMO_INV_ROWS_COLS) * AbstractContainerMenu.SLOT_SIZE;
+        int y = CamoApplicatorMenu.CAMO_INV_Y + (slot / CamoApplicatorMenu.CAMO_INV_ROWS_COLS) * AbstractContainerMenu.SLOT_SIZE;
+        graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SELECTION, x - 2, y - 2, 20, 20, 0xFFFF6666);
+
+        if (configOpen) {
+            graphics.text(font, LABEL_CFG_HEADER, CFG_LABEL_X, CFG_LABEL_Y, 0xFF404040, false);
+            graphics.text(font, LABEL_CFG_MODE, CFG_CONTENT_X, MODE_LABEL_Y, 0xFF404040, false);
+            graphics.text(font, LABEL_CFG_MODIFIERS, CFG_CONTENT_X, MOD_LABEL_Y, 0xFF404040, false);
         }
+    }
 
-        List<Component> tooltip = List.of();
-        Optional<TooltipComponent> tooltipImage = Optional.empty();
-        ItemStack tooltipStack = ItemStack.EMPTY;
-        Identifier tooltipStyle = null;
-        if (hoveredSlot.hasItem()) {
-            ItemStack stack = hoveredSlot.getItem();
-            if (!menu.getCarried().isEmpty() && !showTooltipWithItemInHand(stack)) {
-                return;
+    @Override
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : menu.slots) {
+            if (slot.index < CamoApplicatorContent.CAMO_COUNT) {
+                widgets.add(new CamoSlotWidget(slot, minecraft, imageWidth, leftPos, topPos));
+            } else {
+                widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, SlotWidget.defaultTooltip(minecraft)));
             }
-
-            tooltip = getTooltipFromContainerItem(stack);
-            tooltipImage = stack.getTooltipImage();
-            tooltipStack = stack;
-            tooltipStyle = stack.get(DataComponents.TOOLTIP_STYLE);
-        } else if (!menu.getCarried().isEmpty()) {
-            return;
         }
-
-        if (hoveredSlot.index < CamoApplicatorContent.CAMO_COUNT && hoveredSlot.index != menu.getSelectedSlot()) {
-            tooltip = new ArrayList<>(tooltip);
-            if (!tooltip.isEmpty()) {
-                tooltip.add(Component.empty());
-            }
-
-            Component keyName = KEY_SELECT_SLOT.getDisplayName();
-            tooltip.add(Component.translatable(
-                    TOOLTIP_SELECT_SLOT,
-                    Component.literal("").append(keyName).withStyle(ChatFormatting.GOLD)
-            ).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
-        }
-
-        if (!tooltip.isEmpty()) {
-            graphics.setTooltipForNextFrame(font, tooltip, tooltipImage, tooltipStack, mouseX, mouseY, tooltipStyle);
-        }
+        setSlotWidgets(widgets);
     }
 
     @Override
@@ -253,15 +229,6 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
         return super.mouseClicked(event, isDoubleClick);
     }
 
-    @Override
-    public boolean keyPressed(KeyEvent event) {
-        if (hoveredSlot != null && hoveredSlot.index < CamoApplicatorContent.CAMO_COUNT && event.key() == KEYCODE_SELECT_SLOT) {
-            setSelectedSlot(hoveredSlot.index);
-            return true;
-        }
-        return super.keyPressed(event);
-    }
-
     public boolean isConfigOpen() {
         return configOpen;
     }
@@ -272,13 +239,13 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
 
     private void toggleConfigTab() {
         configOpen = !configOpen;
-        modeCycleButton.visible = configOpen;
+        modeCycleButton.setVisible(configOpen);
         for (int i = 0; i < MODIFIERS.length; i++) {
-            modCheckboxes[i].visible = configOpen;
+            modCheckboxes[i].setVisible(configOpen);
         }
     }
 
-    private void setMode(CycleButton<CamoApplicatorConfig.Mode> button, CamoApplicatorConfig.Mode mode) {
+    private void setMode(AbstractCycleButton<CamoApplicatorConfig.Mode> button, CamoApplicatorConfig.Mode mode) {
         ClientPacketDistributor.sendToServer(new ServerboundCamoApplicatorSetModePayload(menu.containerId, mode));
     }
 
@@ -300,6 +267,49 @@ public final class CamoApplicatorScreen extends AbstractContainerScreen<CamoAppl
 
         public ItemStack dummyStack() {
             return lazyDummyStack.get();
+        }
+    }
+
+    private  final class CamoSlotWidget extends SlotWidget {
+        CamoSlotWidget(Slot slot, Minecraft minecraft, int containerWidth, int leftPos, int topPos) {
+            super(slot, minecraft, containerWidth, leftPos, topPos, defaultTooltip(minecraft));
+        }
+
+        @Override
+        protected void updateTooltip() {
+            setTooltip(createTooltip());
+        }
+
+        private @Nullable Tooltip createTooltip() {
+            List<Component> lines = new ArrayList<>();
+            if (slot().hasItem()) {
+                lines.addAll(getTooltipFromItem(minecraft, slot().getItem()));
+            }
+            if (slot().index != menu.getSelectedSlot()) {
+                if (!lines.isEmpty()) {
+                    lines.add(Component.empty());
+                }
+                Component keyName = Component.literal("").append(KEY_SELECT_SLOT.getDisplayName()).withStyle(ChatFormatting.GOLD);
+                lines.add(Component.translatable(TOOLTIP_SELECT_SLOT, keyName).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            }
+            return lines.isEmpty() ? null : Tooltip.createForItem(lines, slot().getItem());
+        }
+
+        @Override
+        protected void updateTooltipNarration(NarrationElementOutput output) {
+            Tooltip tooltip = createTooltip();
+            if (tooltip != null) {
+                tooltip.updateNarration(output);
+            }
+        }
+
+        @Override
+        public boolean keyPressed(KeyEvent event) {
+            if ((isHovered() || isFocused()) && event.key() == KEYCODE_SELECT_SLOT) {
+                setSelectedSlot(slot().index);
+                return true;
+            }
+            return super.keyPressed(event);
         }
     }
 }

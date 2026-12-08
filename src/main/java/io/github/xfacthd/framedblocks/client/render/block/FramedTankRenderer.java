@@ -23,13 +23,11 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import org.jspecify.annotations.Nullable;
 
 public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEntity, FramedTankRenderState> {
@@ -80,16 +78,15 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
         }
 
         FluidState fluidState = fluid.getFluid().defaultFluidState();
-        FluidType fluidType = fluid.getFluidType();
 
         FluidModel fluidModel = fluidModels.get(fluidState);
         renderState.fluidModel = fluidModel;
         renderState.fluidAmount = fluid.getAmount();
-        renderState.lighterThanAir = fluidType.isLighterThanAir();
+        renderState.lighterThanAir = fluid.is(Tags.Fluids.LIGHTER_THAN_AIR);
         renderState.gaseous = fluid.is(Tags.Fluids.GASEOUS);
         FluidTintSource tintSource = fluidModel.fluidTintSource();
         renderState.tint = tintSource != null ? tintSource.colorAsStack(fluid) : -1;
-        renderState.fluidLightEmission = fluidType.getLightLevel(fluid);
+        renderState.fluidLightEmission = fluid.getFluid().getLightEmission();
     }
 
     public static void submitContents(
@@ -112,7 +109,7 @@ public class FramedTankRenderer implements BlockEntityRenderer<FramedTankBlockEn
             height = 1F - OFFSET;
             finalTint = ARGB.multiplyAlpha(tint, fillState);
         } else {
-            height = Mth.clamp(fillState, OFFSET, 1F - OFFSET);
+            height = Math.clamp(fillState, OFFSET, 1F - OFFSET);
             finalTint = tint;
         }
         int finalLight = LightCoordsUtil.lightCoordsWithEmission(light, fluidLight);

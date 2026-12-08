@@ -5,15 +5,10 @@ import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.IFramedDoubleBlock;
 import io.github.xfacthd.framedblocks.api.block.render.FramedClientBlockExtensions;
 import io.github.xfacthd.framedblocks.api.block.render.FramedClientDoubleBlockExtensions;
-import io.github.xfacthd.framedblocks.api.model.item.ItemModelDataProvider;
-import io.github.xfacthd.framedblocks.api.model.item.RegisterItemModelDataProvidersEvent;
-import io.github.xfacthd.framedblocks.api.model.item.block.BlockItemModelProvider;
-import io.github.xfacthd.framedblocks.api.model.item.block.RegisterBlockItemModelProvidersEvent;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import io.github.xfacthd.framedblocks.api.model.wrapping.RegisterModelWrappersEvent;
 import io.github.xfacthd.framedblocks.api.model.wrapping.statemerger.StateMergers;
 import io.github.xfacthd.framedblocks.api.render.debug.AttachDebugRenderersEvent;
-import io.github.xfacthd.framedblocks.api.screen.overlay.RegisterBlockInteractOverlaysEvent;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.data.BlockOutlineRenderers;
@@ -36,53 +31,28 @@ import io.github.xfacthd.framedblocks.client.model.geometry.slopeslab.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.stairs.*;
 import io.github.xfacthd.framedblocks.client.model.geometry.templated.TemplateSpecs;
 import io.github.xfacthd.framedblocks.client.model.geometry.torch.*;
-import io.github.xfacthd.framedblocks.client.model.item.BlockItemModelProviders;
-import io.github.xfacthd.framedblocks.client.model.item.FramedBlockItemModel;
-import io.github.xfacthd.framedblocks.client.model.item.ItemModelDataProviders;
-import io.github.xfacthd.framedblocks.client.model.item.PaintRollerItemModel;
-import io.github.xfacthd.framedblocks.client.model.item.TankItemModel;
-import io.github.xfacthd.framedblocks.client.model.item.dataprovider.AdjustableDoubleBlockItemModelDataProvider;
-import io.github.xfacthd.framedblocks.client.model.item.modelprovider.FenceItemGeometry;
-import io.github.xfacthd.framedblocks.client.model.item.property.BlueprintProperty;
 import io.github.xfacthd.framedblocks.client.model.special.FramedBannerFlagModel;
 import io.github.xfacthd.framedblocks.client.model.special.FramedChestLidModel;
 import io.github.xfacthd.framedblocks.client.model.template.GeometryTemplateManager;
-import io.github.xfacthd.framedblocks.client.model.unbaked.FramedBlockModelDefinition;
 import io.github.xfacthd.framedblocks.client.model.wrapping.ModelWrappingManager;
 import io.github.xfacthd.framedblocks.client.net.ClientNetworkHandler;
 import io.github.xfacthd.framedblocks.client.render.block.FramedBannerRenderer;
 import io.github.xfacthd.framedblocks.client.render.block.FramedChestRenderer;
-import io.github.xfacthd.framedblocks.client.render.block.FramedItemFrameRenderer;
-import io.github.xfacthd.framedblocks.client.render.block.FramedStandingSignRenderer;
-import io.github.xfacthd.framedblocks.client.render.block.FramedTankRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.FramedBlockDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.CollapsibleBlockDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.ConnectionPredicateDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadOutlineDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.debug.impl.QuadWindingDebugRenderer;
 import io.github.xfacthd.framedblocks.client.render.item.BannerItemRenderer;
-import io.github.xfacthd.framedblocks.client.render.item.CamoApplicatorRenderer;
-import io.github.xfacthd.framedblocks.client.render.item.TankItemRenderer;
 import io.github.xfacthd.framedblocks.client.render.outline.BlockOutlineRenderer;
-import io.github.xfacthd.framedblocks.client.render.particle.BlockOverlayParticleProvider;
-import io.github.xfacthd.framedblocks.client.render.particle.CamoParticleProvider;
 import io.github.xfacthd.framedblocks.client.render.special.CollapsibleBlockIndicatorRenderer;
 import io.github.xfacthd.framedblocks.client.render.special.DoubleBlockPartIndicatorRenderer;
 import io.github.xfacthd.framedblocks.client.render.special.GhostBlockFeatureRenderer;
 import io.github.xfacthd.framedblocks.client.render.special.GhostBlockRenderer;
-import io.github.xfacthd.framedblocks.client.render.util.AnimationSplitterSource;
-import io.github.xfacthd.framedblocks.client.render.util.AreaMaskSource;
-import io.github.xfacthd.framedblocks.client.render.util.FramedPipelineModifiers;
 import io.github.xfacthd.framedblocks.client.render.util.FramedRenderPipelines;
-import io.github.xfacthd.framedblocks.client.screen.CamoApplicatorScreen;
-import io.github.xfacthd.framedblocks.client.screen.FramedStorageScreen;
-import io.github.xfacthd.framedblocks.client.screen.PaintRollerScreen;
 import io.github.xfacthd.framedblocks.client.screen.overlay.*;
-import io.github.xfacthd.framedblocks.client.screen.overlay.impl.*;
 import io.github.xfacthd.framedblocks.client.screen.pip.BlockPictureInPictureRenderer;
 import io.github.xfacthd.framedblocks.client.screen.pip.SpinningItemPictureInPictureRenderer;
-import io.github.xfacthd.framedblocks.client.screen.saw.FramingSawScreen;
-import io.github.xfacthd.framedblocks.client.screen.saw.PoweredFramingSawScreen;
 import io.github.xfacthd.framedblocks.client.screen.widget.BlockPreviewTooltipComponent;
 import io.github.xfacthd.framedblocks.client.screen.widget.PaintRollerClientTooltipComponent;
 import io.github.xfacthd.framedblocks.client.util.CacheCleaner;
@@ -95,8 +65,6 @@ import io.github.xfacthd.framedblocks.common.block.cube.FramedTargetBlock;
 import io.github.xfacthd.framedblocks.common.block.interactive.FramedFlowerPotBlock;
 import io.github.xfacthd.framedblocks.common.block.interactive.FramedItemFrameBlock;
 import io.github.xfacthd.framedblocks.common.data.component.PaintRollerContents;
-import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
-import net.minecraft.client.renderer.blockentity.ShelfRenderer;
 import net.minecraft.core.Holder;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -114,25 +82,16 @@ import java.util.function.Function;
 @Mod(value = FramedConstants.MOD_ID, dist = Dist.CLIENT)
 public final class FBClient {
     public FBClient(IEventBus modBus, ModContainer container) {
-        modBus.addListener(FBClient::onRegisterConditionalItemModelProperties);
+        FBClientContent.init(modBus);
+
         modBus.addListener(FBClient::onRegisterBlockModels);
-        modBus.addListener(FBClient::onRegisterItemModels);
-        modBus.addListener(FBClient::onRegisterSpecialModelRenderers);
-        modBus.addListener(FBClient::onRegisterMenuScreens);
         modBus.addListener(FBClient::onAttachDebugRenderers);
-        modBus.addListener(FBClient::onRegisterRenderers);
-        modBus.addListener(FBClient::onRegisterBlockItemModelProviders);
-        modBus.addListener(FBClient::onRegisterItemModelDataProviders);
         modBus.addListener(FBClient::onRegisterGuiLayers);
-        modBus.addListener(FBClient::onRegisterBlockInteractOverlays);
         modBus.addListener(FBClient::onRegisterModelWrappers);
-        modBus.addListener(FBClient::onBlockStateModelRegister);
         modBus.addListener(FBClient::onRegisterStandaloneModels);
         modBus.addListener(FBClient::onModelsLoaded);
         modBus.addListener(FBClient::onRegisterReloadListener);
         modBus.addListener(FBClient::onInitClientRegistries);
-        modBus.addListener(FBClient::onRegisterSpriteSources);
-        modBus.addListener(FBClient::onRegisterParticleProviders);
         modBus.addListener(FBClient::onRegisterClientExtensions);
         modBus.addListener(FBClient::onRegisterClientTooltipComponentFactories);
         modBus.addListener(FBClient::onRegisterPictureInPictureRenderers);
@@ -142,7 +101,6 @@ public final class FBClient {
         modBus.addListener(FramedRenderPipelines::onRegisterRenderPipelines);
         modBus.addListener(ClientNetworkHandler::onRegisterPayloadHandlers);
         modBus.addListener(ModelWrappingManager::onRegisterStandaloneModels);
-        modBus.addListener(FramedPipelineModifiers::onRegisterModifiers);
 
         NeoForge.EVENT_BUS.addListener(FBClient::onRegisterFeatureRenderers);
         NeoForge.EVENT_BUS.addListener(ClientTaskQueue::onClientTick);
@@ -157,33 +115,8 @@ public final class FBClient {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
 
-    private static void onRegisterConditionalItemModelProperties(RegisterConditionalItemModelPropertyEvent event) {
-        event.register(BlueprintProperty.HAS_DATA, BlueprintProperty.TYPE);
-    }
-
     private static void onRegisterBlockModels(RegisterBlockModelsEvent event) {
         ModelWrappingManager.onRegisterBlockModels(event);
-    }
-
-    private static void onRegisterItemModels(RegisterItemModelsEvent event) {
-        event.register(FramedBlockItemModel.Unbaked.ID, FramedBlockItemModel.Unbaked.CODEC);
-        event.register(TankItemModel.Unbaked.ID, TankItemModel.Unbaked.CODEC);
-        event.register(PaintRollerItemModel.Unbaked.ID, PaintRollerItemModel.Unbaked.CODEC);
-    }
-
-    private static void onRegisterSpecialModelRenderers(RegisterSpecialModelRendererEvent event) {
-        event.register(TankItemRenderer.Unbaked.ID, TankItemRenderer.Unbaked.CODEC);
-        event.register(BannerItemRenderer.Unbaked.ID, BannerItemRenderer.Unbaked.CODEC);
-        event.register(CamoApplicatorRenderer.Unbaked.ID, CamoApplicatorRenderer.Unbaked.CODEC);
-    }
-
-    private static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(FBContent.MENU_TYPE_FRAMED_STORAGE.value(), FramedStorageScreen::new);
-        event.register(FBContent.MENU_TYPE_FRAMED_DOUBLE_CHEST.value(), FramedStorageScreen::new);
-        event.register(FBContent.MENU_TYPE_FRAMING_SAW.value(), FramingSawScreen::create);
-        event.register(FBContent.MENU_TYPE_POWERED_FRAMING_SAW.value(), PoweredFramingSawScreen::new);
-        event.register(FBContent.MENU_TYPE_CAMO_APPLICATOR.value(), CamoApplicatorScreen::new);
-        event.register(FBContent.MENU_TYPE_PAINT_ROLLER.value(), PaintRollerScreen::new);
     }
 
     private static void onAttachDebugRenderers(AttachDebugRenderersEvent event) {
@@ -194,47 +127,11 @@ public final class FBClient {
         event.attach(FBContent.BE_TYPE_FRAMED_COLLAPSIBLE_BLOCK.value(), CollapsibleBlockDebugRenderer.INSTANCE);
     }
 
-    private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(FBContent.BE_TYPE_FRAMED_SIGN.value(), FramedStandingSignRenderer::new);
-        event.registerBlockEntityRenderer(FBContent.BE_TYPE_FRAMED_HANGING_SIGN.value(), HangingSignRenderer::new);
-        event.registerBlockEntityRenderer(FBContent.BE_TYPE_FRAMED_CHEST.value(), FramedChestRenderer::new);
-        event.registerBlockEntityRenderer(FBContent.BE_TYPE_FRAMED_ITEM_FRAME.value(), FramedItemFrameRenderer::new);
-        event.registerBlockEntityRenderer(FBContent.BE_TYPE_FRAMED_TANK.value(), FramedTankRenderer::new);
-        event.registerBlockEntityRenderer(FBContent.BE_TYPE_FRAMED_SHELF.value(), ShelfRenderer::new);
-        event.registerBlockEntityRenderer(FBContent.BE_TYPE_FRAMED_BANNER.value(), FramedBannerRenderer::new);
-    }
-
-    private static void onRegisterBlockItemModelProviders(RegisterBlockItemModelProvidersEvent event) {
-        event.register(Utils.id("default"), BlockItemModelProvider.DEFAULT);
-        event.register(Utils.id("fence"), FenceItemGeometry.PROVIDER);
-    }
-
-    private static void onRegisterItemModelDataProviders(RegisterItemModelDataProvidersEvent event) {
-        event.register(Utils.id("default"), ItemModelDataProvider.DEFAULT);
-        event.register(Utils.id("double_block"), ItemModelDataProvider.DOUBLE_BLOCK);
-        event.register(Utils.id("target"), FramedTargetGeometry.ITEM_MODEL_DATA_PROVIDER);
-        event.register(Utils.id("adjustable_double_block"), AdjustableDoubleBlockItemModelDataProvider.INSTANCE);
-    }
-
     private static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
         BlockInteractOverlayLayer.init();
 
         event.registerAboveAll(Utils.id("block_interact"), new BlockInteractOverlayLayer());
         event.registerAboveAll(Utils.id("placement_state"), new PlacementStateCycleOverlay());
-    }
-
-    private static void onRegisterBlockInteractOverlays(RegisterBlockInteractOverlaysEvent event) {
-        event.register(Utils.id("state_lock"), new StateLockOverlay());
-        event.register(Utils.id("toggle_waterloggable"), new ToggleWaterloggableOverlay());
-        event.register(Utils.id("toggle_alt_slope"), new ToggleAltSlopeOverlay());
-        event.register(Utils.id("reinforcement"), new ReinforcementOverlay());
-        event.register(Utils.id("prism_offset"), new PrismOffsetOverlay());
-        event.register(Utils.id("split_line"), new SplitLineOverlay());
-        event.register(Utils.id("one_way_window"), new OneWayWindowOverlay());
-        event.register(Utils.id("frame_background"), new FrameBackgroundOverlay());
-        event.register(Utils.id("camo_rotation"), new CamoRotationOverlay());
-        event.register(Utils.id("trapdoor_texture_rotation"), new TrapdoorTextureRotationOverlay());
-        event.register(Utils.id("copycat_style"), new CopycatStyleOverlay());
     }
 
     private static void onRegisterModelWrappers(RegisterModelWrappersEvent event) {
@@ -498,10 +395,6 @@ public final class FBClient {
         event.overrideBlockModelFactory(FBContent.BLOCK_FRAMED_WALL_BANNER, BannerItemRenderer::createBlockModel);
     }
 
-    private static void onBlockStateModelRegister(RegisterBlockStateModels event) {
-        event.registerDefinition(Utils.id("wrapper"), FramedBlockModelDefinition.CODEC);
-    }
-
     private static void onRegisterStandaloneModels(ModelEvent.RegisterStandalone event) {
         ModelUtils.registerStandaloneForLoading(event, ResourceCubeModel.MODEL_BARE);
         ModelUtils.registerStandaloneForLoading(event, ResourceCubeModel.MODEL_BARE_TINTED);
@@ -527,18 +420,6 @@ public final class FBClient {
         FramedBlockDebugRenderer.init();
         BlockOutlineRenderer.init();
         GhostBlockRenderer.init();
-        BlockItemModelProviders.init();
-        ItemModelDataProviders.init();
-    }
-
-    private static void onRegisterSpriteSources(RegisterSpriteSourcesEvent event) {
-        event.register(Utils.id("anim_splitter"), AnimationSplitterSource.CODEC);
-        event.register(Utils.id("area_mask"), AreaMaskSource.CODEC);
-    }
-
-    private static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
-        event.registerSpecial(FBContent.CAMO_PARTICLE.value(), new CamoParticleProvider());
-        event.registerSpecial(FBContent.BLOCK_OVERLAY_PARTICLE.value(), new BlockOverlayParticleProvider());
     }
 
     private static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {

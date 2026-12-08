@@ -1,8 +1,6 @@
 package io.github.xfacthd.framedblocks.cmdtests;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.logging.LogUtils;
 import io.github.xfacthd.framedblocks.cmdtests.tests.*;
@@ -10,6 +8,8 @@ import io.github.xfacthd.framedblocks.common.data.shapes.ShapeReloader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -50,8 +50,8 @@ public final class SpecialTestCommand {
                         )
                 )
                 .then(Commands.literal("chunkban")
-                        .then(Commands.argument("confirm", StringArgumentType.string())
-                                .then(Commands.argument("state", BlockStateArgument.block(event.getBuildContext()))
+                        .then(Commands.argument("confirm", StringArgument.string())
+                                .then(Commands.argument("state", BlockStateArgument.block())
                                         .executes(ctx -> ChunkBanTest.startChunkBanTest(ctx, true))
                                 )
                                 .executes(ctx -> ChunkBanTest.startChunkBanTest(ctx, false))
@@ -64,8 +64,8 @@ public final class SpecialTestCommand {
                         .executes(async(ModelPerformanceTest.NAME, ModelPerformanceTest::testModelPerformance))
                 )
                 .then(Commands.literal("benchmark_cube")
-                        .then(Commands.argument("overlays", BoolArgumentType.bool())
-                                .then(Commands.argument("confirm", StringArgumentType.string())
+                        .then(Commands.argument("overlays", BooleanArgument.bool())
+                                .then(Commands.argument("confirm", StringArgument.string())
                                         .executes(ModelBenchmarkCube::buildBenchmarkCube)
                                 )
                         )

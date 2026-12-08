@@ -5,8 +5,10 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import org.jspecify.annotations.Nullable;
 
 /// Loot condition determining whether the camo is retained on the dropped framed block.
 public final class RetainCamoLootCondition implements LootItemCondition {
@@ -27,6 +29,14 @@ public final class RetainCamoLootCondition implements LootItemCondition {
         }
         return false;
     }
+
+    @Override
+    public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null;
+    }
+
+    @Override
+    public void validate(ValidationContext context) { }
 
     @Override
     public MapCodec<RetainCamoLootCondition> codec() {

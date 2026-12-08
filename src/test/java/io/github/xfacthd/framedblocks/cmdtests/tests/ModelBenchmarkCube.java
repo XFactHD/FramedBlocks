@@ -10,6 +10,8 @@ import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -37,7 +39,7 @@ public final class ModelBenchmarkCube {
     private static final ResourceKey<BlockOverlay> OVERLAY_KEY = ResourceKey.create(FramedConstants.Registries.BLOCK_OVERLAY, Utils.id("grass"));
 
     public static int buildBenchmarkCube(CommandContext<CommandSourceStack> ctx) {
-        String confirmation = ctx.getArgument("confirm", String.class);
+        String confirmation = StringArgument.getString(ctx, "confirm");
         if (!confirmation.equals(CONFIRMATION_KEY)) {
             ctx.getSource().sendFailure(MSG_NO_CONFIRM);
             return 0;
@@ -60,7 +62,7 @@ public final class ModelBenchmarkCube {
         }
 
         Holder<BlockOverlay> blockOverlay = null;
-        if (ctx.getArgument("overlays", Boolean.class)) {
+        if (BooleanArgument.getBool(ctx, "overlays")) {
             Optional<Holder.Reference<BlockOverlay>> optional = level.registryAccess().get(OVERLAY_KEY);
             if (optional.isEmpty()) {
                 ctx.getSource().sendFailure(MSG_OVERLAY_FAILED);

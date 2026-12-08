@@ -7,6 +7,7 @@ import io.github.xfacthd.framedblocks.common.datagen.providers.model.*;
 import io.github.xfacthd.framedblocks.common.datagen.providers.recipe.*;
 import io.github.xfacthd.framedblocks.common.datagen.providers.registry.*;
 import io.github.xfacthd.framedblocks.common.datagen.providers.tag.*;
+import net.minecraft.core.registries.Registries;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -26,6 +27,7 @@ public final class GeneratorHandler {
 
     private static void onGatherRegistries(GatherDataRegistryEntriesEvent event) {
         event.add(FramedConstants.Registries.BLOCK_OVERLAY, FramedBlockOverlayProvider::buildBlockOverlayEntries)
+                .add(Registries.BLOCK_SOUND_SET, FramedBlockSoundSetProvider::buildBlockSoundSets)
                 .lootTable(FramedBlockLoot.create())
                 .recipe(FramedRecipeProvider::new)
                 .recipe(FramingSawRecipeProvider::new);

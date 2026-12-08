@@ -12,10 +12,12 @@ import io.github.xfacthd.framedblocks.common.blockentity.special.FramedTargetBlo
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.model.data.ModelData;
@@ -56,7 +58,8 @@ public class FramedTargetGeometry extends Geometry {
 
         @Override
         public void appendTintValues(ItemStack stack, IntList tints) {
-            tints.add(stack.getOrDefault(FBContent.DC_TYPE_TARGET_COLOR, FramedTargetBlockEntity.DEFAULT_COLOR).getTextColor());
+            DyeColor dyeColor = stack.getOrDefault(FBContent.DC_TYPE_TARGET_COLOR, FramedTargetBlockEntity.DEFAULT_COLOR);
+            tints.add(AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(dyeColor).intValue());
         }
     }
 }

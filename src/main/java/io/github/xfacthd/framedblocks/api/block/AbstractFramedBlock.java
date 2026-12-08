@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -117,13 +116,13 @@ public abstract class AbstractFramedBlock extends Block implements IFramedBlock,
     @Override
     protected FluidState getFluidState(BlockState state) {
         if (isWaterLoggable() && state.getValue(BlockStateProperties.WATERLOGGED)) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
         return Fluids.EMPTY.defaultFluidState();
     }
 
     @Override
-    public boolean canPlaceLiquid(@Nullable LivingEntity entity, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canPlaceLiquid(@Nullable LivingEntity entity, BlockGetter level, BlockPos pos, BlockState state, FluidState fluid) {
         return isWaterLoggable() && SimpleWaterloggedBlock.super.canPlaceLiquid(entity, level, pos, state, fluid);
     }
 

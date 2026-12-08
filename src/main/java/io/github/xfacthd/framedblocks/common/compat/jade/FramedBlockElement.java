@@ -50,8 +50,14 @@ final class FramedBlockElement extends Element {
         );
     }
 
+    // TODO: remove when Jade is ported
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        extractRenderState(graphics);
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (!state.isAir()) {
             ScreenRectangle bounds = new ScreenRectangle(getX(), getY(), SIZE, SIZE).transformMaxBounds(graphics.pose());
             graphics.submitPictureInPictureRenderState(BlockPictureInPictureRenderer.RenderState.create(

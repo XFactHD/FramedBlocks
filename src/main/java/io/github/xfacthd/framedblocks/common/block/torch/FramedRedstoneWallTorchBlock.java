@@ -19,7 +19,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RedstoneWallTorchBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -35,7 +35,7 @@ public class FramedRedstoneWallTorchBlock extends RedstoneWallTorchBlock impleme
         super(props.pushReaction(PushReaction.POPPED)
                 .noCollision()
                 .instabreak()
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 7 : 0)
         );
         BlockUtils.configureStandardProperties(this);

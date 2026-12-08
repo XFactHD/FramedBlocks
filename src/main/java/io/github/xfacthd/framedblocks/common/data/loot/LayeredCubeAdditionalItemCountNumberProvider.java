@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.common.data.loot;
 
 import com.mojang.serialization.MapCodec;
-import io.github.xfacthd.framedblocks.common.FBContent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -10,6 +9,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 
 public final class LayeredCubeAdditionalItemCountNumberProvider implements ContextIntProvider {
+    public static final MapCodec<LayeredCubeAdditionalItemCountNumberProvider> CODEC = MapCodec.unit(LayeredCubeAdditionalItemCountNumberProvider::new);
+
     @Override
     public int getIntUnsafe(LootContext ctx) {
         BlockState state = ctx.getOptional(LootContextParams.BLOCK_STATE);
@@ -24,6 +25,6 @@ public final class LayeredCubeAdditionalItemCountNumberProvider implements Conte
 
     @Override
     public MapCodec<LayeredCubeAdditionalItemCountNumberProvider> codec() {
-        return FBContent.LAYERED_CUBE_ADDITIONAL_ITEM_COUNT_NUMBER_PROVIDER.value();
+        return CODEC;
     }
 }

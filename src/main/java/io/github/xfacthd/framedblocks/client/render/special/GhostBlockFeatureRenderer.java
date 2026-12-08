@@ -1,15 +1,18 @@
 package io.github.xfacthd.framedblocks.client.render.special;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
 import io.github.xfacthd.framedblocks.client.render.util.GhostVertexConsumer;
 import io.github.xfacthd.framedblocks.common.config.ClientConfig;
+import net.minecraft.Optionull;
 import net.minecraft.client.color.block.BlockColors;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.block.BlockQuadOutput;
 import net.minecraft.client.renderer.block.ModelBlockRenderer;
@@ -85,7 +88,8 @@ public final class GhostBlockFeatureRenderer implements FeatureRenderer<GhostBlo
             return;
         }
 
-        renderPass.setPipeline(RenderSystem.getCompiledPipeline(config.getPipeline(oitStage)));
+        RenderPassLayout.Subpass subpass = Optionull.mapOrElse(oitStage, OitStage::subpass, () -> RenderPassLayouts.COLOR_DEPTH.subpass(0));
+        renderPass.setPipeline(RenderSystem.getCompiledPipeline(config.getPipeline(oitStage), subpass));
         RenderSystem.bindDefaultUniforms(renderPass);
         renderPass.setUniform("DynamicTransforms", Objects.requireNonNull(dynamicTransforms));
         renderPass.setVertexBuffer(0, executeInfo.vertexBuffer().slice());

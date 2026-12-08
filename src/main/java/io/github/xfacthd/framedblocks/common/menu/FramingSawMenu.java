@@ -65,11 +65,11 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
 
         this.level = inv.player.level();
         this.levelAccess = levelAccess;
-        this.inputSlot = addSlot(new CraftingSlot(this, inputContainer, SLOT_INPUT, 20, 22));
+        this.inputSlot = addSlot(new CraftingSlot(this, inputContainer, SLOT_INPUT, 20, 22, Slot.Section.INPUT));
         this.additiveSlots = new CraftingSlot[FramingSawRecipe.MAX_ADDITIVE_COUNT];
         for (int i = 0; i < additiveSlots.length; i++) {
             int y = 58 + (i * 18);
-            additiveSlots[i] = addSlot(new CraftingSlot(this, inputContainer, SLOT_ADDITIVE_FIRST + i, 20, y));
+            additiveSlots[i] = addSlot(new CraftingSlot(this, inputContainer, SLOT_ADDITIVE_FIRST + i, 20, y, Slot.Section.SECOND_INPUT));
         }
         this.resultSlot = addSlot(new ResultSlot(this, resultContainer, 0, 223, 64));
 
@@ -270,8 +270,8 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
     private static class CraftingSlot extends Slot {
         private final FramingSawMenu menu;
 
-        public CraftingSlot(FramingSawMenu menu, Container pContainer, int pSlot, int pX, int pY) {
-            super(pContainer, pSlot, pX, pY);
+        public CraftingSlot(FramingSawMenu menu, Container pContainer, int pSlot, int pX, int pY, Slot.Section section) {
+            super(pContainer, pSlot, pX, pY, section);
             this.menu = menu;
         }
 
@@ -285,7 +285,7 @@ public class FramingSawMenu extends AbstractContainerMenu implements IFramingSaw
         private final FramingSawMenu menu;
 
         ResultSlot(FramingSawMenu menu, Container container, int index, int x, int y) {
-            super(menu, container, index, x, y);
+            super(menu, container, index, x, y, Section.RESULT);
             this.menu = menu;
         }
 

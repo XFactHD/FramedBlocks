@@ -14,6 +14,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -83,7 +84,10 @@ public abstract class FramedSpecialBlockItem extends FramedBlockItem {
                 camo = camos.getCamo(0);
                 be.setCamo(camo, !writeToCamoTwo);
             }
-            SoundUtils.playPlaceSound(ctx, camo.getContent().getSoundType(), true);
+            BlockSoundSet soundSet = camo.getContent().getSounds(level);
+            if (soundSet != null) {
+                SoundUtils.playPlaceSound(ctx, soundSet, true);
+            }
         }
         return ReplaceResult.SUCCESS;
     }

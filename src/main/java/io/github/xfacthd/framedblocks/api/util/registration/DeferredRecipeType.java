@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /// Specialized deferred holder for [RecipeType]s.
 public final class DeferredRecipeType<T extends Recipe<?>> extends DeferredHolder<RecipeType<?>, RecipeType<T>> {
     private DeferredRecipeType(ResourceKey<RecipeType<?>> key) {
-        super(key);
+        super(Registries.RECIPE_TYPE, key);
     }
 
     /// {@return a deferred holder for the recipe type registered under the given name}

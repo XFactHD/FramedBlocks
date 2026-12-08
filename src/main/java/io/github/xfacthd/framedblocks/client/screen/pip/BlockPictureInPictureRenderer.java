@@ -8,8 +8,8 @@ import io.github.xfacthd.framedblocks.api.model.block.FramedBlockDisplayContext;
 import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
 import io.github.xfacthd.framedblocks.api.model.data.FramedBlockData;
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
+import io.github.xfacthd.framedblocks.client.FBClientContent;
 import io.github.xfacthd.framedblocks.client.model.block.AdvancedBlockModelRenderState;
-import io.github.xfacthd.framedblocks.client.render.util.FramedPipelineModifiers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
@@ -51,7 +51,7 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
 
     @Override
     public void prepare(RenderState renderState, GuiRenderState guiRenderState, FeatureRenderDispatcher featureRenderDispatcher, int guiScale) {
-        RenderSystem.pushPipelineModifier(FramedPipelineModifiers.FORCE_ENTITY_SOLID);
+        RenderSystem.pushPipelineModifier(FBClientContent.PIPELINE_MODIFIER_FORCE_ENTITY_SOLID);
         super.prepare(renderState, guiRenderState, featureRenderDispatcher, guiScale);
         RenderSystem.popPipelineModifier();
     }

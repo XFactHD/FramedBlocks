@@ -121,10 +121,10 @@ public final class ParticleHelper {
         double x = entity.getRandomX(0.5D);
         double z = entity.getRandomZ(0.5D);
         if (enityPos.getX() != pos.getX()) {
-            x = Mth.clamp(x, pos.getX(), pos.getX() + 1D);
+            x = Math.clamp(x, pos.getX(), pos.getX() + 1D);
         }
         if (enityPos.getZ() != pos.getZ()) {
-            z = Mth.clamp(z, pos.getZ(), pos.getZ() + 1D);
+            z = Math.clamp(z, pos.getZ(), pos.getZ() + 1D);
         }
 
         level.addParticle(options, x, entity.getY() + 0.1D, z, delta.x * -4D, 1.5D, delta.z * -4D);

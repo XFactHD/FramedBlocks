@@ -14,17 +14,18 @@ import io.github.xfacthd.framedblocks.common.net.payload.serverbound.Serverbound
 import io.github.xfacthd.framedblocks.common.util.CachingIngredientResolver;
 import net.minecraft.Optionull;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -37,6 +38,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+// TODO: implement tab navigation on the recipe ghost slot
 public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFramingSawMenu> implements IFramingSawScreen {
     private static final Identifier BACKGROUND = Utils.id("textures/gui/powered_framing_saw.png");
     public static final Component TITLE_TARGETBLOCK = I18nUtils.translate("title", "powered_saw.target_block");
@@ -70,15 +72,12 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     private static final int CROSS_SIZE = 16;
     private static final int CROSS_U = 176;
     private static final int CROSS_V = 64;
-    private static final Rect2i EMPTY = new Rect2i(0, 0, 0, 0);
 
     private final FramingSawRecipeCache cache = FramingSawRecipeCache.get(true);
     private final ItemStack cubeStack = new ItemStack(FBContent.BLOCK_FRAMED_CUBE.value());
     private final CachingIngredientResolver.Multi additiveResolver;
     private int targetStackX;
     private int targetStackY;
-    private Rect2i statusTooltipArea = EMPTY;
-    private List<Component> statusTooltip = List.of();
 
     public PoweredFramingSawScreen(PoweredFramingSawMenu menu, Inventory inv, Component title) {
         super(menu, inv, title, DEFAULT_IMAGE_WIDTH, 182);
@@ -96,10 +95,10 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
         int tx = leftPos + TITLE_TARGETBLOCK_X - font.width(TITLE_TARGETBLOCK);
         int ty = topPos + TITLE_TARGETBLOCK_Y;
@@ -110,7 +109,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
         drawRecipeInfo(graphics, recipe, match);
         drawStatus(graphics, recipe, match);
 
-        drawEnergyBar(graphics, mouseX, mouseY);
+        drawEnergyBar(graphics);
     }
 
     private void drawRecipeInfo(GuiGraphicsExtractor graphics, @Nullable FramingSawRecipe recipe, @Nullable FramingSawRecipeMatchResult match) {
@@ -131,7 +130,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
                 if (i >= additives.size()) {
                     int ax = leftPos + additiveSlot.x;
                     int ay = topPos + additiveSlot.y;
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, ax, ay, CROSS_U, CROSS_V, CROSS_SIZE, CROSS_SIZE, 256, 256);
+                    graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, ax, ay, CROSS_U, CROSS_V, CROSS_SIZE, CROSS_SIZE, 256, 256);
                 } else if (!additiveSlot.hasItem()) {
                     List<ItemStack> items = additiveResolver.getStacks(i, additives.get(i).ingredient());
                     int t = (int) (System.currentTimeMillis() / 1700) % items.size();
@@ -145,7 +144,7 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
                 float progress = (float) menu.getProgress() / (float) menu.getCraftingDuration();
                 if (progress > 0F) {
                     int width = Math.round(PROGRESS_WIDTH * progress);
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos + PROGRESS_X, topPos + PROGRESS_Y, PROGRESS_U, PROGRESS_V, width, PROGRESS_HEIGHT, 256, 256);
+                    graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos + PROGRESS_X, topPos + PROGRESS_Y, PROGRESS_U, PROGRESS_V, width, PROGRESS_HEIGHT, 256, 256);
                 }
             }
         }
@@ -153,36 +152,44 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
 
     private void drawStatus(GuiGraphicsExtractor graphics, @Nullable FramingSawRecipe recipe, @Nullable FramingSawRecipeMatchResult match) {
         MutableComponent status = MSG_STATUS.copy();
-        int width = -1;
+        List<Component> statusTooltip = null;
+        int sx = leftPos + STATUS_X;
+        int sy = topPos + STATUS_Y + font.lineHeight;
         if (recipe == null) {
             status.append(MSG_STATUS_NO_RECIPE);
-            statusTooltip = List.of(TOOLTIP_STATUS_NO_RECIPE);
-            width = font.width(MSG_STATUS_NO_RECIPE);
+            if (isMouseOver(graphics, sx + font.width(MSG_STATUS), sy, font.width(MSG_STATUS_NO_RECIPE), font.lineHeight)) {
+                statusTooltip = List.of(TOOLTIP_STATUS_NO_RECIPE);
+            }
         } else if (match != null && !match.success()) {
             status.append(MSG_STATUS_NO_MATCH);
-            statusTooltip = SawRecipeFailurePrinter.appendRecipeFailure(new ArrayList<>(), cache, additiveResolver, recipe, match, this);
-            width = font.width(MSG_STATUS_NO_MATCH);
+            if (isMouseOver(graphics, sx + font.width(MSG_STATUS), sy, font.width(MSG_STATUS_NO_MATCH), font.lineHeight)) {
+                statusTooltip = SawRecipeFailurePrinter.appendRecipeFailure(new ArrayList<>(), cache, additiveResolver, recipe, match, this);
+            }
         } else {
             status.append(MSG_STATUS_READY);
         }
-        int sx = leftPos + STATUS_X;
-        int sy = topPos + STATUS_Y + font.lineHeight;
         graphics.text(font, status, sx, sy, 0xFF404040, false);
-        statusTooltipArea = width == -1 ? EMPTY : new Rect2i(sx + font.width(MSG_STATUS), sy, width, font.lineHeight);
+        if (statusTooltip != null) {
+            graphics.setTooltipForNextFrame(font, statusTooltip, Optional.empty(), ItemStack.EMPTY, graphics.mouseX(), graphics.mouseY());
+        }
     }
 
-    private void drawEnergyBar(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private static boolean isMouseOver(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
+        return graphics.mouseX() >= x && graphics.mouseX() < x + width && graphics.mouseY() >= y && graphics.mouseY() < y + height;
+    }
+
+    private void drawEnergyBar(GuiGraphicsExtractor graphics) {
         float energy = (float) menu.getEnergy() / (float) menu.getEnergyCapacity();
         int height = (int) (energy * ENERGY_HEIGHT);
         int y = topPos + ENERGY_Y + (ENERGY_HEIGHT - height);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos + ENERGY_X, y, ENERGY_U, ENERGY_V + (ENERGY_HEIGHT - height), ENERGY_WIDTH, height, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos + ENERGY_X, y, ENERGY_U, ENERGY_V + (ENERGY_HEIGHT - height), ENERGY_WIDTH, height, 256, 256);
 
         int minX = leftPos + ENERGY_X;
         int minY = topPos + ENERGY_Y;
-        if (mouseX >= minX && mouseX < minX + ENERGY_WIDTH && mouseY >= minY && mouseY < minY + ENERGY_HEIGHT) {
+        if (graphics.mouseX() >= minX && graphics.mouseX() < minX + ENERGY_WIDTH && graphics.mouseY() >= minY && graphics.mouseY() < minY + ENERGY_HEIGHT) {
             graphics.setTooltipForNextFrame(Component.translatable(
                     TOOLTIP_ENERGY, menu.getEnergy(), menu.getEnergyCapacity()
-            ), mouseX, mouseY);
+            ), graphics.mouseX(), graphics.mouseY());
         }
     }
 
@@ -202,29 +209,23 @@ public class PoweredFramingSawScreen extends AbstractContainerScreen<PoweredFram
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem()) {
-            renderHoveredItemTooltip(graphics, mouseX, mouseY, hoveredSlot.getItem());
-            return;
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : menu.slots) {
+            widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, this::createHoveredItemTooltip));
         }
-
-        if (statusTooltipArea.contains(mouseX, mouseY)) {
-            graphics.setTooltipForNextFrame(font, statusTooltip, Optional.empty(), ItemStack.EMPTY, mouseX, mouseY);
-            statusTooltipArea = EMPTY;
-            statusTooltip = List.of();
-        }
+        setSlotWidgets(widgets);
     }
 
-    private void renderHoveredItemTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, ItemStack stack) {
+    private Tooltip createHoveredItemTooltip(Slot slot, ItemStack stack) {
         List<Component> components = new ArrayList<>(getTooltipFromItem(minecraft, stack));
-        Optional<TooltipComponent> tooltip = stack.getTooltipImage();
 
         int material = cache.getMaterialValue(stack.getItem());
         if (material > 0) {
             components.add(Component.translatable(FramingSawScreen.TOOLTIP_MATERIAL, material));
         }
 
-        graphics.setTooltipForNextFrame(font, components, tooltip, stack, mouseX, mouseY);
+        return Tooltip.createForItem(components, stack);
     }
 
     @Override

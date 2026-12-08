@@ -22,7 +22,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -46,7 +46,7 @@ public class FramedButtonBlock extends ButtonBlock implements IFramedBlockIntern
                 .pushReaction(PushReaction.POPPED)
                 .noCollision()
                 .strength(0.5F)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .noOcclusion()
         );
         this.jadeScale = (type == BlockType.FRAMED_BUTTON || type == BlockType.FRAMED_STONE_BUTTON) ? 1.75F : 1F;
@@ -129,7 +129,7 @@ public class FramedButtonBlock extends ButtonBlock implements IFramedBlockIntern
         return new FramedButtonBlock(
                 BlockType.FRAMED_BUTTON,
                 props,
-                BlockSetType.OAK,
+                BlockSetType.DEFAULT_WOOD,
                 30
         );
     }

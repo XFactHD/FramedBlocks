@@ -7,7 +7,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemDisplayContext;
 import org.joml.Vector3f;
@@ -51,9 +50,9 @@ public final class ItemTransformsCodec {
         Vector3f result = new Vector3f(vec);
         result.mul(1F/16F);
         result.set(
-                Mth.clamp(result.x, -ItemTransform.Deserializer.MAX_TRANSLATION, ItemTransform.Deserializer.MAX_TRANSLATION),
-                Mth.clamp(result.y, -ItemTransform.Deserializer.MAX_TRANSLATION, ItemTransform.Deserializer.MAX_TRANSLATION),
-                Mth.clamp(result.z, -ItemTransform.Deserializer.MAX_TRANSLATION, ItemTransform.Deserializer.MAX_TRANSLATION)
+                Math.clamp(result.x, -ItemTransform.Deserializer.MAX_TRANSLATION, ItemTransform.Deserializer.MAX_TRANSLATION),
+                Math.clamp(result.y, -ItemTransform.Deserializer.MAX_TRANSLATION, ItemTransform.Deserializer.MAX_TRANSLATION),
+                Math.clamp(result.z, -ItemTransform.Deserializer.MAX_TRANSLATION, ItemTransform.Deserializer.MAX_TRANSLATION)
         );
         return result;
     }
@@ -61,9 +60,9 @@ public final class ItemTransformsCodec {
     private static Vector3fc scaleAndClampTranslationEncode(Vector3fc vec) {
         Vector3f result = new Vector3f(vec);
         result.set(
-                Mth.clamp(result.x, -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE),
-                Mth.clamp(result.y, -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE),
-                Mth.clamp(result.z, -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE)
+                Math.clamp(result.x, -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE),
+                Math.clamp(result.y, -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE),
+                Math.clamp(result.z, -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE)
         );
         result.mul(16F);
         return result;
@@ -71,9 +70,9 @@ public final class ItemTransformsCodec {
 
     private static Vector3fc clampScale(Vector3fc vec) {
         return new Vector3f(
-                Mth.clamp(vec.x(), -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE),
-                Mth.clamp(vec.y(), -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE),
-                Mth.clamp(vec.z(), -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE)
+                Math.clamp(vec.x(), -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE),
+                Math.clamp(vec.y(), -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE),
+                Math.clamp(vec.z(), -ItemTransform.Deserializer.MAX_SCALE, ItemTransform.Deserializer.MAX_SCALE)
         );
     }
 

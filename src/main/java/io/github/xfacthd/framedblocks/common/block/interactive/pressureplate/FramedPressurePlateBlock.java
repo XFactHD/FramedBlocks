@@ -6,7 +6,6 @@ import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.api.block.item.placement.StateCycleSpec;
 import io.github.xfacthd.framedblocks.api.compat.jade.JadeDisplayConfig;
-import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.block.IFramedBlockInternal;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
@@ -21,7 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -40,13 +39,12 @@ public class FramedPressurePlateBlock extends PressurePlateBlock implements IFra
             BlockType.FRAMED_OBSIDIAN_PRESSURE_PLATE, BlockType.FRAMED_WATERLOGGABLE_OBSIDIAN_PRESSURE_PLATE,
             BlockType.FRAMED_WATERLOGGABLE_OBSIDIAN_PRESSURE_PLATE, BlockType.FRAMED_OBSIDIAN_PRESSURE_PLATE
     );
-    private static final BlockSetType OBSIDIAN = BlockSetType.register(new BlockSetType(
-            FramedConstants.MOD_ID + ":obsidian",
+    private static final BlockSetType OBSIDIAN = new BlockSetType(
             true,
             true,
             false,
             BlockSetType.PressurePlateSensitivity.MOBS,
-            SoundType.STONE,
+            BlockSoundSets.STONE,
             SoundEvents.IRON_DOOR_CLOSE,
             SoundEvents.IRON_DOOR_OPEN,
             SoundEvents.IRON_TRAPDOOR_CLOSE,
@@ -55,7 +53,7 @@ public class FramedPressurePlateBlock extends PressurePlateBlock implements IFra
             SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON,
             SoundEvents.STONE_BUTTON_CLICK_OFF,
             SoundEvents.STONE_BUTTON_CLICK_ON
-    ));
+    );
 
     private final BlockType blockType;
 
@@ -146,7 +144,7 @@ public class FramedPressurePlateBlock extends PressurePlateBlock implements IFra
     public static FramedPressurePlateBlock wood(Properties props) {
         return new FramedPressurePlateBlock(
                 BlockType.FRAMED_PRESSURE_PLATE,
-                BlockSetType.OAK,
+                BlockSetType.DEFAULT_WOOD,
                 IFramedBlock.applyDefaultProperties(props, BlockType.FRAMED_PRESSURE_PLATE)
                         .noCollision()
                         .strength(0.5F)
@@ -156,7 +154,7 @@ public class FramedPressurePlateBlock extends PressurePlateBlock implements IFra
     public static FramedPressurePlateBlock woodWaterloggable(Properties props) {
         return new FramedWaterloggablePressurePlateBlock(
                 BlockType.FRAMED_WATERLOGGABLE_PRESSURE_PLATE,
-                BlockSetType.OAK,
+                BlockSetType.DEFAULT_WOOD,
                 IFramedBlock.applyDefaultProperties(props, BlockType.FRAMED_WATERLOGGABLE_PRESSURE_PLATE)
                         .noCollision()
                         .strength(0.5F)
