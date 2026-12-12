@@ -60,13 +60,13 @@ public final class BlockCamoContent extends CamoContent<BlockCamoContent> implem
     }
 
     @Override
-    public int getFlammability(BlockGetter level, BlockPos pos, Direction face) {
-        return state.getFlammability(level, pos, face);
+    public int getIgniteOdds(BlockGetter level, BlockPos pos, Direction face) {
+        return state.getIgniteOdds(level, pos, face);
     }
 
     @Override
-    public int getFireSpreadSpeed(BlockGetter level, BlockPos pos, Direction face) {
-        return state.getFireSpreadSpeed(level, pos, face);
+    public int getBurnOdds(BlockGetter level, BlockPos pos, Direction face) {
+        return state.getBurnOdds(level, pos, face);
     }
 
     @Override

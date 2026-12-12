@@ -222,25 +222,25 @@ public class FramedDoubleBlockEntity extends FramedBlockEntity {
     }
 
     @Override
-    public int getCamoFlammability(Direction face) {
+    public int getCamoIgniteOdds(Direction face) {
         if (isReinforced()) {
             return 0;
         }
 
-        int flammabilityOne = super.getCamoFlammability(face);
-        int flammabilityTwo = camoContainer.getContent().getFlammability(level(), worldPosition, face);
-        return FLAMMABILITY_MERGER.apply(flammabilityOne, flammabilityTwo);
+        int spreadSpeedOne = super.getCamoIgniteOdds(face);
+        int spreadSpeedTwo = camoContainer.getContent().getIgniteOdds(level(), worldPosition, face);
+        return FLAMMABILITY_MERGER.apply(spreadSpeedOne, spreadSpeedTwo);
     }
 
     @Override
-    public int getCamoFireSpreadSpeed(Direction face) {
+    public int getCamoBurnOdds(Direction face) {
         if (isReinforced()) {
             return 0;
         }
 
-        int spreadSpeedOne = super.getCamoFireSpreadSpeed(face);
-        int spreadSpeedTwo = camoContainer.getContent().getFireSpreadSpeed(level(), worldPosition, face);
-        return FLAMMABILITY_MERGER.apply(spreadSpeedOne, spreadSpeedTwo);
+        int flammabilityOne = super.getCamoBurnOdds(face);
+        int flammabilityTwo = camoContainer.getContent().getBurnOdds(level(), worldPosition, face);
+        return FLAMMABILITY_MERGER.apply(flammabilityOne, flammabilityTwo);
     }
 
     @Override

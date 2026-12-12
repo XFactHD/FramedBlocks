@@ -6,7 +6,9 @@ import io.github.xfacthd.framedblocks.api.util.text.I18nUtils;
 import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import io.github.xfacthd.framedblocks.common.menu.FramingSawMenu;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -65,7 +67,12 @@ public class FramingSawBlock extends Block {
                 public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
                     return createSawMenu(containerId, inventory, level, pos);
                 }
-            }, pos);
+
+                @Override
+                public void writeClientSideData(ServerPlayer player, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                    buffer.writeBlockPos(pos);
+                }
+            });
         }
         return InteractionResult.SUCCESS;
     }

@@ -8,12 +8,12 @@ import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public final class PlacementStateCycleOverlay implements GuiLayer {
+public final class PlacementStateCycleOverlay implements HudLayer {
     private static final int PADDING = 9;
 
     @Override

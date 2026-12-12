@@ -61,12 +61,12 @@ public final class FluidCamoContent extends ResourceCamoContent<FluidResource, F
     }
 
     @Override
-    public int getFlammability(BlockGetter level, BlockPos pos, Direction face) {
+    public int getIgniteOdds(BlockGetter level, BlockPos pos, Direction face) {
         return 0;
     }
 
     @Override
-    public int getFireSpreadSpeed(BlockGetter level, BlockPos pos, Direction face) {
+    public int getBurnOdds(BlockGetter level, BlockPos pos, Direction face) {
         return 0;
     }
 

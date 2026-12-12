@@ -18,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class FramedItemTagProvider extends ItemTagsProvider {
     public FramedItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, FramedConstants.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

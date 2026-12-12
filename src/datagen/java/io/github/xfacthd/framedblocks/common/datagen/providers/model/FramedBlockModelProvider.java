@@ -4,7 +4,6 @@ import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.datagen.models.AbstractFramedBlockModelProvider;
 import io.github.xfacthd.framedblocks.api.datagen.models.ItemTransformsBuilder;
 import io.github.xfacthd.framedblocks.api.util.ClientUtils;
-import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.model.geometry.cube.FramedCollapsibleBlockGeometry;
 import io.github.xfacthd.framedblocks.client.model.geometry.cube.FramedCollapsibleCubeGeometry;
@@ -74,7 +73,7 @@ public final class FramedBlockModelProvider extends AbstractFramedBlockModelProv
     private static final Identifier SHELF_TEMPLATE_LOC = Identifier.withDefaultNamespace("block/template_shelf_inventory");
 
     public FramedBlockModelProvider(PackOutput output) {
-        super(output, FramedConstants.MOD_ID);
+        super(output);
     }
 
     @Override

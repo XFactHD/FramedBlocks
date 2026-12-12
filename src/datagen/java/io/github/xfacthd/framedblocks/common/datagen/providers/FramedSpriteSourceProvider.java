@@ -1,6 +1,5 @@
 package io.github.xfacthd.framedblocks.common.datagen.providers;
 
-import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.render.util.AnimationSplitterSource;
 import io.github.xfacthd.framedblocks.client.render.util.AreaMaskSource;
@@ -18,7 +17,7 @@ public final class FramedSpriteSourceProvider extends SpriteSourceProvider {
     public static final Identifier SPRITE_SAW_STILL = Utils.id("block/stonecutter_saw_still");
 
     public FramedSpriteSourceProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
-        super(output, lookup, FramedConstants.MOD_ID);
+        super(output, lookup);
     }
 
     @Override

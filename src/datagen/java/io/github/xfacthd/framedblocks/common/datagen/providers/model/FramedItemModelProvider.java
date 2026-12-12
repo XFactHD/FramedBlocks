@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.common.datagen.providers.model;
 
 import io.github.xfacthd.framedblocks.api.datagen.models.AbstractFramedItemModelProvider;
-import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.client.model.item.PaintRollerItemModel;
 import io.github.xfacthd.framedblocks.client.model.item.property.BlueprintProperty;
@@ -27,7 +26,7 @@ import java.util.stream.Stream;
 
 public final class FramedItemModelProvider extends AbstractFramedItemModelProvider {
     public FramedItemModelProvider(PackOutput output) {
-        super(output, FramedConstants.MOD_ID);
+        super(output);
     }
 
     @Override

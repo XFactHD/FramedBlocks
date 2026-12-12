@@ -73,9 +73,8 @@ public abstract class AbstractFramedBlockModelProvider extends ModelProvider {
     private final Map<StandaloneWrapperKey<?>, FramedBlockModelDefinitionGenerator> standaloneDefinitions = new IdentityHashMap<>();
 
     /// @param output The output to generate the models into
-    /// @param modId  The mod ID to generate the models for
-    protected AbstractFramedBlockModelProvider(PackOutput output, String modId) {
-        super(output, modId);
+    protected AbstractFramedBlockModelProvider(PackOutput output) {
+        super(output);
         this.standalonePathProvider = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, StandaloneWrapperKey.STANDALONE_DEFINITION_FOLDER);
     }
 
@@ -484,6 +483,6 @@ public abstract class AbstractFramedBlockModelProvider extends ModelProvider {
 
     @Override
     public String getName() {
-        return "Block Models - " + modId;
+        return "Block Models";
     }
 }

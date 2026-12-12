@@ -9,8 +9,8 @@ import java.util.stream.Stream;
 
 /// Base item model provider implementation.
 public abstract class AbstractFramedItemModelProvider extends ModelProvider {
-    protected AbstractFramedItemModelProvider(PackOutput output, String modId) {
-        super(output, modId);
+    protected AbstractFramedItemModelProvider(PackOutput output) {
+        super(output);
     }
 
     @Override
@@ -20,6 +20,6 @@ public abstract class AbstractFramedItemModelProvider extends ModelProvider {
 
     @Override
     public final String getName() {
-        return "Item Models - " + modId;
+        return "Item Models";
     }
 }

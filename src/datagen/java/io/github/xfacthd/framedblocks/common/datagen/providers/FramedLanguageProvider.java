@@ -90,7 +90,7 @@ public final class FramedLanguageProvider extends LanguageProvider {
     private HolderLookup.@Nullable Provider lookup;
 
     public FramedLanguageProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, FramedConstants.MOD_ID, "en_us");
+        super(output, "en_us");
         this.registries = registries;
     }
 

@@ -34,15 +34,15 @@ public final class GeneratorHandler {
     }
 
     private static void onGatherData(GatherDataEvent.Client event) {
-        event.createProvider(FramedSpriteSourceProvider::new);
-        event.createProvider(FramedBlockModelProvider::new);
-        event.createProvider(FramedItemModelProvider::new);
-        event.createProvider(FramedLanguageProvider::new);
-        event.createProvider(FramedTemplateProvider::new);
+        event.addProvider(FramedSpriteSourceProvider::new);
+        event.addProvider(FramedBlockModelProvider::new);
+        event.addProvider(FramedItemModelProvider::new);
+        event.addProvider(FramedLanguageProvider::new);
+        event.addProvider(FramedTemplateProvider::new);
 
-        event.createProvider(FramedBlockTagProvider::new);
-        event.createProvider(FramedItemTagProvider::new);
-        event.createProvider(FramedDataMapProvider::new);
-        event.createProvider(FramedOverlayTagProvider::new);
+        event.addProvider(FramedBlockTagProvider::new);
+        event.addProvider(FramedItemTagProvider::new);
+        event.addProvider(FramedDataMapProvider::new);
+        event.addProvider(FramedOverlayTagProvider::new);
     }
 }

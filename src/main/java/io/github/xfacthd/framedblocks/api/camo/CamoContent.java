@@ -50,21 +50,21 @@ public abstract class CamoContent<C extends CamoContent<C>> {
     /// @see IBlockStateExtension#isFlammable(BlockGetter, BlockPos, Direction)
     public abstract boolean isFlammable(BlockGetter level, BlockPos pos, Direction face);
 
-    /// {@return how likely this camo is to catch fire on the given side}
-    ///
-    /// @param level The level the owning framed block is in
-    /// @param pos   The position of the owning framed block
-    /// @param face  The side of the owning framed block being checked
-    /// @see IBlockStateExtension#getFlammability(BlockGetter, BlockPos, Direction)
-    public abstract int getFlammability(BlockGetter level, BlockPos pos, Direction face);
-
     /// {@return how fast fire should spread when this camo is burning on the given side}
     ///
     /// @param level The level the owning framed block is in
     /// @param pos   The position of the owning framed block
     /// @param face  The side of the owning framed block being checked
-    /// @see IBlockStateExtension#getFireSpreadSpeed(BlockGetter, BlockPos, Direction)
-    public abstract int getFireSpreadSpeed(BlockGetter level, BlockPos pos, Direction face);
+    /// @see IBlockStateExtension#getIgniteOdds(BlockGetter, BlockPos, Direction)
+    public abstract int getIgniteOdds(BlockGetter level, BlockPos pos, Direction face);
+
+    /// {@return how likely this camo is to catch fire on the given side}
+    ///
+    /// @param level The level the owning framed block is in
+    /// @param pos   The position of the owning framed block
+    /// @param face  The side of the owning framed block being checked
+    /// @see IBlockStateExtension#getBurnOdds(BlockGetter, BlockPos, Direction)
+    public abstract int getBurnOdds(BlockGetter level, BlockPos pos, Direction face);
 
     /// {@return whether the given side of this camo can catch fire from lava}
     ///

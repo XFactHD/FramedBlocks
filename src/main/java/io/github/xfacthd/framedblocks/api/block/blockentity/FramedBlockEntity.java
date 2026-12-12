@@ -394,25 +394,25 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
     }
 
     @Override
-    public int getCamoFlammability(Direction face) {
+    public int getCamoIgniteOdds(Direction face) {
         if (reinforced) {
             return 0;
         }
         if (camoContainer.isEmpty()) {
             return -1;
         }
-        return camoContainer.getContent().getFlammability(level(), worldPosition, face);
+        return camoContainer.getContent().getIgniteOdds(level(), worldPosition, face);
     }
 
     @Override
-    public int getCamoFireSpreadSpeed(Direction face) {
+    public int getCamoBurnOdds(Direction face) {
         if (reinforced) {
             return 0;
         }
         if (camoContainer.isEmpty()) {
             return -1;
         }
-        return camoContainer.getContent().getFireSpreadSpeed(level(), worldPosition, face);
+        return camoContainer.getContent().getBurnOdds(level(), worldPosition, face);
     }
 
     @Override

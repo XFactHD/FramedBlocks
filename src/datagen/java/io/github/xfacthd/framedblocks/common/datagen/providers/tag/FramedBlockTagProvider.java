@@ -26,7 +26,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class FramedBlockTagProvider extends BlockTagsProvider {
     public FramedBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, FramedConstants.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

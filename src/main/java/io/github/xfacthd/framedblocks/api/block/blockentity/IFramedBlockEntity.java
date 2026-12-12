@@ -161,15 +161,15 @@ public sealed interface IFramedBlockEntity extends IBlockEntityExtension permits
     /// @param face The side to check for flammability
     boolean isCamoFlammable(Direction face);
 
-    /// {@return how likely this block is to be consumed by fire on the given side}
-    ///
-    /// @param face The side to query
-    int getCamoFlammability(Direction face);
-
     /// {@return how likely fire is to spread to the given side of this block}
     ///
     /// @param face The side to query
-    int getCamoFireSpreadSpeed(Direction face);
+    int getCamoIgniteOdds(Direction face);
+
+    /// {@return how likely this block is to be consumed by fire on the given side}
+    ///
+    /// @param face The side to query
+    int getCamoBurnOdds(Direction face);
 
     /// {@return whether this block can be ignited by lava on the given side}
     ///

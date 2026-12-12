@@ -8,7 +8,7 @@ import io.github.xfacthd.framedblocks.api.camo.CamoContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.network.Connection;
@@ -53,7 +53,7 @@ import java.util.function.Function;
 /// - [BlockEntity#clearRemoved()]
 /// - [BlockEntity#setLevel(Level)]
 /// - [BlockEntity#setBlockState(BlockState)]
-/// - [BlockEntity#getUpdateTag(HolderLookup.Provider)] via [WrappedFramedBlockEntity#getUpdateTag(HolderLookup.Provider, Function)]
+/// - [BlockEntity#getUpdateTag(HolderGetter.Provider)] via [WrappedFramedBlockEntity#getUpdateTag(HolderGetter.Provider, Function)]
 /// - [IBlockEntityExtension#handleUpdateTag(ValueInput)] via [WrappedFramedBlockEntity#handleUpdateTag(ValueInput, Consumer)]
 /// - [IBlockEntityExtension#onDataPacket(Connection, ValueInput)] via [WrappedFramedBlockEntity#onDataPacket(Connection, ValueInput, BiConsumer)]
 /// - [IBlockEntityExtension#getModelData()]
@@ -221,14 +221,14 @@ public non-sealed interface DelegatingFramedBlockEntity extends IFramedBlockEnti
 
     @Override
     @ApiStatus.NonExtendable
-    default int getCamoFlammability(Direction face) {
-        return unwrap().getCamoFlammability(face);
+    default int getCamoIgniteOdds(Direction face) {
+        return unwrap().getCamoIgniteOdds(face);
     }
 
     @Override
     @ApiStatus.NonExtendable
-    default int getCamoFireSpreadSpeed(Direction face) {
-        return unwrap().getCamoFireSpreadSpeed(face);
+    default int getCamoBurnOdds(Direction face) {
+        return unwrap().getCamoBurnOdds(face);
     }
 
     @Override

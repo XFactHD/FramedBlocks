@@ -113,7 +113,7 @@ public final class FBClient {
         ModelWrappingManager.onRegisterBlockModels(event);
     }
 
-    private static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
+    private static void onRegisterGuiLayers(RegisterHudLayersEvent event) {
         BlockInteractOverlayLayer.init();
 
         event.registerAboveAll(Utils.id("block_interact"), new BlockInteractOverlayLayer());

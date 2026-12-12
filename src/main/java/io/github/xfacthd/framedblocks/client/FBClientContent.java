@@ -61,7 +61,7 @@ import net.minecraft.resources.ResourceKey;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.model.block.CustomBlockModelDefinition;
 import net.neoforged.neoforge.client.pipeline.PipelineModifier;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -69,10 +69,10 @@ public final class FBClientContent {
     private static final DeferredMapCodecRegister<ItemModel.Unbaked> ITEM_MODELS = mapCodecRegister(net.minecraft.client.core.registries.ClientRegistries.ITEM_MODEL_TYPE);
     private static final DeferredMapCodecRegister<SpecialModelRenderer.Unbaked<?>> SPECIAL_MODEL_RENDERERS = mapCodecRegister(net.minecraft.client.core.registries.ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE);
     private static final DeferredMapCodecRegister<ConditionalItemModelProperty> CONDITIONAL_ITEM_PROPERTIES = mapCodecRegister(net.minecraft.client.core.registries.ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE);
-    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(FramedConstants.MOD_ID);
-    private static final DeferredClientRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = new DeferredClientRegister.BlockEntityRenderers(FramedConstants.MOD_ID);
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(FramedConstants.MOD_ID);
+    private static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = DependentDeferredRegister.createBlockEntityRenderers(FramedConstants.MOD_ID);
     private static final DeferredMapCodecRegister<SpriteSource> SPRITE_SOURCES = mapCodecRegister(net.minecraft.client.core.registries.ClientRegistries.SPRITE_SOURCE_TYPE);
-    private static final DeferredClientRegister.ParticleProviders PARTICLE_PROVIDERS = new DeferredClientRegister.ParticleProviders(FramedConstants.MOD_ID);
+    private static final DependentDeferredRegister.ParticleProviders PARTICLE_PROVIDERS = DependentDeferredRegister.createParticleProviders(FramedConstants.MOD_ID);
     private static final DeferredMapCodecRegister<CustomBlockModelDefinition> BLOCK_STATE_MODEL_DISPATCHERS = mapCodecRegister(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_DISPATCHER_TYPE);
     private static final DeferredRegister<PipelineModifier> RENDER_PIPELINE_MODIFIERS = register(NeoForgeClientRegistries.Keys.RENDER_PIPELINE_MODIFIER);
     private static final DeferredRegister<BlockItemModelProvider> BLOCK_ITEM_MODEL_PROVIDERS = register(FramedConstants.ClientRegistries.BLOCK_ITEM_MODEL_PROVIDERS);

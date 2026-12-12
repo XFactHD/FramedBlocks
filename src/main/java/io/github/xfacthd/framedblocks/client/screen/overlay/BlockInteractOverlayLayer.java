@@ -10,13 +10,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public final class BlockInteractOverlayLayer implements GuiLayer {
+public final class BlockInteractOverlayLayer implements HudLayer {
     public static final Identifier LISTENER_ID = Utils.id("block_interact_overlay");
     public static final ResourceManagerReloadListener RELOAD_LISTENER = BlockInteractOverlayLayer::onResourceReload;
     private static final List<BlockInteractOverlayWrapper> OVERLAYS = new ArrayList<>();

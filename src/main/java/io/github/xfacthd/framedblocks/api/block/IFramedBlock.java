@@ -322,33 +322,33 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
     }
 
     @Override
-    default int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+    default int getIgniteOdds(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
         if (ConfigView.Synced.INSTANCE.areBlocksFireproof()) {
             return 0;
         }
 
         if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be) {
-            int flammability = be.getCamoFlammability(face);
-            if (flammability > -1) {
-                return flammability;
-            }
-        }
-        return 20;
-    }
-
-    @Override
-    default int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        if (ConfigView.Synced.INSTANCE.areBlocksFireproof()) {
-            return 0;
-        }
-
-        if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be) {
-            int spreadSpeed = be.getCamoFireSpreadSpeed(face);
-            if (spreadSpeed > -1) {
-                return spreadSpeed;
+            int igniteOdds = be.getCamoIgniteOdds(face);
+            if (igniteOdds > -1) {
+                return igniteOdds;
             }
         }
         return 5;
+    }
+
+    @Override
+    default int getBurnOdds(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+        if (ConfigView.Synced.INSTANCE.areBlocksFireproof()) {
+            return 0;
+        }
+
+        if (level.getBlockEntity(pos) instanceof IFramedBlockEntity be) {
+            int burnOdds = be.getCamoBurnOdds(face);
+            if (burnOdds > -1) {
+                return burnOdds;
+            }
+        }
+        return 20;
     }
 
     @Override
