@@ -3,7 +3,9 @@ package io.github.xfacthd.framedblocks.client.screen.pip;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.xfacthd.framedblocks.api.block.IFramedDoubleBlock;
 import io.github.xfacthd.framedblocks.api.block.blockentity.IFramedBlockEntity;
+import io.github.xfacthd.framedblocks.api.block.doubleblock.DoubleBlockParts;
 import io.github.xfacthd.framedblocks.api.model.block.FramedBlockDisplayContext;
 import io.github.xfacthd.framedblocks.api.model.data.AbstractFramedBlockData;
 import io.github.xfacthd.framedblocks.api.model.data.FramedBlockData;
@@ -26,14 +28,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 public final class BlockPictureInPictureRenderer extends PictureInPictureRenderer<BlockPictureInPictureRenderer.RenderState> {
     private RenderConfig lastConfig = RenderConfig.DEFAULT;
     @Nullable
-    private BlockState lastSignState;
-    private BlockPos lastSignPos = BlockPos.ZERO;
-    private FramedBlockData lastBlockData = FramedBlockData.EMPTY;
+    private BlockState lastBlockState;
+    private BlockPos lastBlockPos = BlockPos.ZERO;
+    private AbstractFramedBlockData lastBlockData = FramedBlockData.EMPTY;
 
     @Override
     protected void renderToTexture(RenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
@@ -41,11 +45,13 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
         config.poseTransform.accept(poseStack);
 
         Minecraft.getInstance().gameRenderer.lighting().setupFor(config.lighting);
-        renderState.modelRenderState.submitMultiLayer(poseStack, submitNodeCollector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+        for (AdvancedBlockModelRenderState model : renderState.modelRenderStates) {
+            model.submitMultiLayer(poseStack, submitNodeCollector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+        }
 
         lastConfig = config;
-        lastSignState = renderState.state;
-        lastSignPos = renderState.pos;
+        lastBlockState = renderState.state;
+        lastBlockPos = renderState.pos;
         lastBlockData = renderState.blockData;
     }
 
@@ -58,16 +64,18 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
 
     @Override
     protected boolean textureIsReadyToBlit(RenderState renderState) {
-        if (renderState.modelRenderState.isAnimated()) {
-            return false;
+        for (AdvancedBlockModelRenderState model : renderState.modelRenderStates) {
+            if (model.isAnimated()) {
+                return false;
+            }
         }
         if (lastConfig != renderState.config) {
             return false;
         }
-        if (lastSignState != renderState.state) {
+        if (lastBlockState != renderState.state) {
             return false;
         }
-        if (!lastSignPos.equals(renderState.pos)) {
+        if (!lastBlockPos.equals(renderState.pos)) {
             return false;
         }
         return lastBlockData.equals(renderState.blockData);
@@ -89,10 +97,10 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
     }
 
     public record RenderState(
-            AdvancedBlockModelRenderState modelRenderState,
+            List<AdvancedBlockModelRenderState> modelRenderStates,
             BlockState state,
             BlockPos pos,
-            FramedBlockData blockData,
+            AbstractFramedBlockData blockData,
             RenderConfig config,
             int x0,
             int y0,
@@ -126,16 +134,13 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
                 float scale,
                 @Nullable ScreenRectangle scissorArea
         ) {
-            AdvancedBlockModelRenderState modelRenderState = new AdvancedBlockModelRenderState();
             ModelData modelData = config.useModelData ? be.getModelData(false, state) : ModelData.EMPTY;
             BlockAndTintGetter level = ClientUtils.asTintGetter(be.getLevel());
-            BlockDisplayContext context = new FramedBlockDisplayContext(level, be.getBlockPos(), state, modelData);
-            Minecraft.getInstance().getBlockModelResolver().update(modelRenderState, state, context);
             return new RenderState(
-                    modelRenderState,
+                    extractModelRenderStates(level, be.getBlockPos(), state, modelData),
                     state,
                     be.getBlockPos(),
-                    unpackData(modelData),
+                    Objects.requireNonNullElse(modelData.get(AbstractFramedBlockData.PROPERTY), FramedBlockData.EMPTY),
                     config,
                     x0,
                     y0,
@@ -147,9 +152,20 @@ public final class BlockPictureInPictureRenderer extends PictureInPictureRendere
             );
         }
 
-        private static FramedBlockData unpackData(ModelData modelData) {
-            AbstractFramedBlockData data = modelData.get(AbstractFramedBlockData.PROPERTY);
-            return data != null ? data.unwrap(false) : FramedBlockData.EMPTY;
+        private static List<AdvancedBlockModelRenderState> extractModelRenderStates(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData modelData) {
+            BlockDisplayContext context = new FramedBlockDisplayContext(level, pos, state, modelData);
+            if (state.getBlock() instanceof IFramedDoubleBlock doubleBlock) {
+                DoubleBlockParts parts = doubleBlock.getCache(state).getParts();
+                return List.of(extractModelRenderState(parts.stateOne(), context), extractModelRenderState(parts.stateTwo(), context));
+            } else {
+                return List.of(extractModelRenderState(state, context));
+            }
+        }
+
+        private static AdvancedBlockModelRenderState extractModelRenderState(BlockState state, BlockDisplayContext context) {
+            AdvancedBlockModelRenderState modelRenderState = new AdvancedBlockModelRenderState();
+            Minecraft.getInstance().getBlockModelResolver().update(modelRenderState, state, context);
+            return modelRenderState;
         }
     }
 
