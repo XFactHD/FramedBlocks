@@ -59,8 +59,8 @@ public final class CornerSlopePanelWallShapes {
                     case DOWN, RIGHT -> shapeOneDownRight;
                 };
                 VoxelShape shapeTwo = switch (rot) {
-                    case UP, RIGHT -> slabCache.get(SlopeSlabShape.TOP_TOP_HALF);
-                    case DOWN, LEFT -> slabCache.get(SlopeSlabShape.BOTTOM_BOTTOM_HALF);
+                    case UP, RIGHT -> slabCache.get(SlopeSlabShape.TOP_UPSIDE_DOWN);
+                    case DOWN, LEFT -> slabCache.get(SlopeSlabShape.BOTTOM_RIGHT_SIDE_UP);
                 };
                 VoxelShape preShape = ShapeUtils.andUnoptimized(shapeOne, shapeTwo);
                 ShapeUtils.makeHorizontalRotations(preShape, Direction.NORTH, shapes, rot.ordinal() << 2);
@@ -171,8 +171,8 @@ public final class CornerSlopePanelWallShapes {
                     case DOWN, RIGHT -> shapeOneDownRight;
                 };
                 VoxelShape shapeTwo = switch (rot) {
-                    case UP, RIGHT -> slabCache.get(SlopeSlabShape.BOTTOM_BOTTOM_HALF);
-                    case DOWN, LEFT -> slabCache.get(SlopeSlabShape.TOP_TOP_HALF);
+                    case UP, RIGHT -> slabCache.get(SlopeSlabShape.BOTTOM_RIGHT_SIDE_UP);
+                    case DOWN, LEFT -> slabCache.get(SlopeSlabShape.TOP_UPSIDE_DOWN);
                 };
                 VoxelShape preShape = ShapeUtils.orUnoptimized(shapeOne, shapeTwo);
                 ShapeUtils.makeHorizontalRotations(preShape, Direction.NORTH, shapes, rot.ordinal() << 2);

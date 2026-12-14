@@ -15,42 +15,42 @@ import org.jspecify.annotations.Nullable;
 public class FramedFlatSlopeSlabCornerGeometry extends Geometry {
     private final Direction facing;
     private final boolean top;
-    private final boolean topHalf;
+    private final boolean upsideDown;
     private final boolean altSlope;
 
     public FramedFlatSlopeSlabCornerGeometry(GeometryFactory.Context ctx) {
         this.facing = ctx.state().getValue(FramedProperties.FACING_HOR);
         this.top = ctx.state().getValue(FramedProperties.TOP);
-        this.topHalf = ctx.state().getValue(PropertyHolder.TOP_HALF);
+        this.upsideDown = ctx.state().getValue(PropertyHolder.UPSIDE_DOWN);
         this.altSlope = ctx.state().getValue(FramedProperties.ALT_SLOPE);
     }
 
     @Override
     public void transformQuad(QuadMapBuilder quadMap, BakedQuad quad, FramedBlockData blockData, @Nullable Object modelData) {
         Direction face = quad.direction();
-        boolean offset = top != topHalf;
+        boolean offset = upsideDown != top;
 
         if (!altSlope && (face == facing.getOpposite() || face == facing.getClockWise())) {
             Direction cutDir = face == facing.getClockWise() ? face.getClockWise() : face.getCounterClockWise();
-            float lenTop = top ? 1F : 0F;
-            float lenBot = top ? 0F : 1F;
+            float lenTop = upsideDown ? 1F : 0F;
+            float lenBot = upsideDown ? 0F : 1F;
 
             QuadModifier.of(quad)
                     .apply(Modifiers.cut(cutDir, lenTop, lenBot))
-                    .apply(Modifiers.makeVerticalSlope(!top, FramedSlopeSlabGeometry.SLOPE_ANGLE))
-                    .applyIf(Modifiers.offset(top ? Direction.DOWN : Direction.UP, .5F), offset)
+                    .apply(Modifiers.makeVerticalSlope(!upsideDown, FramedSlopeSlabGeometry.SLOPE_ANGLE))
+                    .applyIf(Modifiers.offset(upsideDown ? Direction.DOWN : Direction.UP, .5F), offset)
                     .export(quadMap, null);
-        } else if (altSlope && ((!top && face == Direction.UP) || (top && face == Direction.DOWN))) {
+        } else if (altSlope && ((!upsideDown && face == Direction.UP) || (upsideDown && face == Direction.DOWN))) {
             QuadModifier.of(quad)
                     .apply(Modifiers.cut(facing.getClockWise(), 1, 0))
                     .apply(Modifiers.makeVerticalSlope(facing.getOpposite(), FramedSlopeSlabGeometry.SLOPE_ANGLE_VERT))
-                    .applyIf(Modifiers.offset(top ? Direction.UP : Direction.DOWN, .5F), !offset)
+                    .applyIf(Modifiers.offset(upsideDown ? Direction.UP : Direction.DOWN, .5F), !offset)
                     .export(quadMap, null);
 
             QuadModifier.of(quad)
                     .apply(Modifiers.cut(facing.getOpposite(), 0, 1))
                     .apply(Modifiers.makeVerticalSlope(facing.getClockWise(), FramedSlopeSlabGeometry.SLOPE_ANGLE_VERT))
-                    .applyIf(Modifiers.offset(top ? Direction.UP : Direction.DOWN, .5F), !offset)
+                    .applyIf(Modifiers.offset(upsideDown ? Direction.UP : Direction.DOWN, .5F), !offset)
                     .export(quadMap, null);
         } else if (face == facing || face == facing.getCounterClockWise()) {
             boolean rightFace = face == facing;
@@ -58,10 +58,10 @@ public class FramedFlatSlopeSlabCornerGeometry extends Geometry {
             float left =  rightFace ? (offset ? 1 : .5F) : (offset ? .5F : 0);
 
             QuadModifier.of(quad)
-                    .apply(Modifiers.cut(top ? Direction.DOWN : Direction.UP, right, left))
-                    .applyIf(Modifiers.cut(top ? Direction.UP : Direction.DOWN, .5F), offset)
+                    .apply(Modifiers.cut(upsideDown ? Direction.DOWN : Direction.UP, right, left))
+                    .applyIf(Modifiers.cut(upsideDown ? Direction.UP : Direction.DOWN, .5F), offset)
                     .export(quadMap, face);
-        } else if ((top && !topHalf && face == Direction.UP) || (!top && topHalf && face == Direction.DOWN)) {
+        } else if ((upsideDown && !top && face == Direction.UP) || (!upsideDown && top && face == Direction.DOWN)) {
             QuadModifier.of(quad)
                     .apply(Modifiers.setPosition(.5F))
                     .export(quadMap, null);

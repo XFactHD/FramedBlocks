@@ -101,7 +101,7 @@ public class FramedFlatElevatedDoubleSlopeSlabCornerBlock extends FramedDoubleBl
                         .setValue(FramedProperties.ALT_SLOPE, altSlope),
                 defStateTwo.setValue(FramedProperties.FACING_HOR, facing.getOpposite())
                         .setValue(FramedProperties.TOP, !top)
-                        .setValue(PropertyHolder.TOP_HALF, !top)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, !top)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope)
         );
     }

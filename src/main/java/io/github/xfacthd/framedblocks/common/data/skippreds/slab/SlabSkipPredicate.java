@@ -164,10 +164,10 @@ public final class SlabSkipPredicate implements SideSkipPredicate {
             boolean top, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTopHalf = adjState.getValue(PropertyHolder.TOP_HALF);
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
+        boolean adjUpsideDown = adjState.getValue(PropertyHolder.UPSIDE_DOWN);
 
-        return SlabDirs.Slab.getHalfDir(top, side).isEqualTo(SlopeEdgeDirs.SlopeEdgeSlab.getHalfDir(adjDir, adjTopHalf, adjTop, side.getOpposite()));
+        return SlabDirs.Slab.getHalfDir(top, side).isEqualTo(SlopeEdgeDirs.SlopeEdgeSlab.getHalfDir(adjDir, adjTop, adjUpsideDown, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_SLAB_EDGE)
@@ -232,9 +232,9 @@ public final class SlabSkipPredicate implements SideSkipPredicate {
             boolean top, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTopHalf = adjState.getValue(PropertyHolder.TOP_HALF);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
 
-        return SlabDirs.Slab.getHalfDir(top, side).isEqualTo(SlopeSlabDirs.SlopeSlab.getHalfDir(adjDir, adjTopHalf, side.getOpposite()));
+        return SlabDirs.Slab.getHalfDir(top, side).isEqualTo(SlopeSlabDirs.SlopeSlab.getHalfDir(adjDir, adjTop, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_ELEVATED_SLOPE_SLAB)
@@ -260,9 +260,9 @@ public final class SlabSkipPredicate implements SideSkipPredicate {
             boolean top, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTopHalf = adjState.getValue(PropertyHolder.TOP_HALF);
+        boolean adjTop = adjState.getValue(FramedProperties.TOP);
 
-        return SlabDirs.Slab.getHalfDir(top, side).isEqualTo(SlopeSlabDirs.FlatInnerSlopeSlabCorner.getHalfDir(adjDir, adjTopHalf, side.getOpposite()));
+        return SlabDirs.Slab.getHalfDir(top, side).isEqualTo(SlopeSlabDirs.FlatInnerSlopeSlabCorner.getHalfDir(adjDir, adjTop, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_FLAT_ELEV_SLOPE_SLAB_CORNER)

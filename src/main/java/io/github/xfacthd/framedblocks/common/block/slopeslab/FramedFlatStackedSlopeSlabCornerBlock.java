@@ -96,8 +96,8 @@ public class FramedFlatStackedSlopeSlabCornerBlock extends FramedDoubleBlock imp
                         .setValue(FramedProperties.TOP, top),
                 topBlock.defaultBlockState()
                         .setValue(FramedProperties.FACING_HOR, dir)
-                        .setValue(FramedProperties.TOP, top)
-                        .setValue(PropertyHolder.TOP_HALF, !top)
+                        .setValue(FramedProperties.TOP, !top)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, top)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope)
         );
     }

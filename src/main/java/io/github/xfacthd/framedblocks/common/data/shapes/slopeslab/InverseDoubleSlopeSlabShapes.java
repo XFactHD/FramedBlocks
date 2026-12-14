@@ -45,9 +45,9 @@ public final class InverseDoubleSlopeSlabShapes implements ShapeGenerator {
     private static ShapeCache<Direction> makeCache(ShapeCache<SlopeSlabShape> cache) {
         return ShapeCache.createEnum(Direction.class, map -> {
             VoxelShape shape = ShapeUtils.orUnoptimized(
-                    cache.get(SlopeSlabShape.BOTTOM_TOP_HALF),
+                    cache.get(SlopeSlabShape.TOP_RIGHT_SIDE_UP),
                     ShapeUtils.rotateShapeUnoptimizedAroundY(
-                            Direction.NORTH, Direction.SOUTH, cache.get(SlopeSlabShape.TOP_BOTTOM_HALF)
+                            Direction.NORTH, Direction.SOUTH, cache.get(SlopeSlabShape.BOTTOM_UPSIDE_DOWN)
                     )
             );
             ShapeUtils.makeHorizontalRotations(shape, Direction.NORTH, map);

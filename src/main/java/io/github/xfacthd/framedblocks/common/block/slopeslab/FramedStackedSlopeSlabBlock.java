@@ -87,8 +87,8 @@ public class FramedStackedSlopeSlabBlock extends FramedDoubleBlock implements Sl
                 FBContent.BLOCK_FRAMED_SLOPE_SLAB.value()
                         .defaultBlockState()
                         .setValue(FramedProperties.FACING_HOR, dir)
-                        .setValue(FramedProperties.TOP, top)
-                        .setValue(PropertyHolder.TOP_HALF, !top)
+                        .setValue(FramedProperties.TOP, !top)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, top)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope)
         );
     }

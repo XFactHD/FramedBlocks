@@ -163,8 +163,8 @@ final class SkipPredicateGeneratorData {
             entry("FRAMED_SLOPE_EDGE_SLAB", "slopeedge")
                     .props(
                             Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
-                            Property.internal("boolean", "topHalf", "TOP_HALF", PropType.PRIMITIVE),
-                            Property.api("boolean", "top", "TOP", PropType.PRIMITIVE)
+                            Property.api("boolean", "top", "TOP", PropType.PRIMITIVE),
+                            Property.internal("boolean", "upsideDown", "UPSIDE_DOWN", PropType.PRIMITIVE)
                     )
                     .dirs(
                             new TestDir("HalfDir", "Half", null, TestDirIds.HALF_XZ_HOR, TestDirIds.HALF_Y),
@@ -450,11 +450,11 @@ final class SkipPredicateGeneratorData {
                     .props(
                             Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
                             Property.api("boolean", "top", "TOP", PropType.PRIMITIVE),
-                            Property.internal("boolean", "topHalf", "TOP_HALF", PropType.PRIMITIVE)
+                            Property.internal("boolean", "upsideDown", "UPSIDE_DOWN", PropType.PRIMITIVE)
                     )
                     .dirs(
                             new TestDir("HalfTriangleDir", "Tri", null, TestDirIds.SLOPE_SLAB_TRI_BOT, TestDirIds.SLOPE_SLAB_TRI_TOP),
-                            new TestDir("HalfDir", "Half", List.of("dir", "topHalf"), TestDirIds.HALF_XZ_HOR)
+                            new TestDir("HalfDir", "Half", List.of("dir", "top"), TestDirIds.HALF_XZ_HOR)
                     ),
             entry("FRAMED_ELEVATED_SLOPE_SLAB", "slopeslab")
                     .props(
@@ -475,18 +475,18 @@ final class SkipPredicateGeneratorData {
                     .props(
                             Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
                             Property.api("boolean", "top", "TOP", PropType.PRIMITIVE),
-                            Property.internal("boolean", "topHalf", "TOP_HALF", PropType.PRIMITIVE)
+                            Property.internal("boolean", "upsideDown", "UPSIDE_DOWN", PropType.PRIMITIVE)
                     )
                     .dirs(new TestDir("HalfTriangleDir", "Tri", null, TestDirIds.SLOPE_SLAB_TRI_BOT, TestDirIds.SLOPE_SLAB_TRI_TOP)),
             entry("FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER", "slopeslab")
                     .props(
                             Property.api("Direction", "dir", "FACING_HOR", PropType.PRIMITIVE),
                             Property.api("boolean", "top", "TOP", PropType.PRIMITIVE),
-                            Property.internal("boolean", "topHalf", "TOP_HALF", PropType.PRIMITIVE)
+                            Property.internal("boolean", "upsideDown", "UPSIDE_DOWN", PropType.PRIMITIVE)
                     )
                     .dirs(
                             new TestDir("HalfTriangleDir", "Tri", null, TestDirIds.SLOPE_SLAB_TRI_BOT, TestDirIds.SLOPE_SLAB_TRI_TOP),
-                            new TestDir("HalfDir", "Half", List.of("dir", "topHalf"), TestDirIds.HALF_XZ_HOR)
+                            new TestDir("HalfDir", "Half", List.of("dir", "top"), TestDirIds.HALF_XZ_HOR)
                     ),
             entry("FRAMED_FLAT_ELEV_SLOPE_SLAB_CORNER", "slopeslab")
                     .props(

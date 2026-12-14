@@ -57,8 +57,8 @@ public final class FlatElevatedSlopeSlabCornerShapes implements ShapeGenerator {
 
     private static ShapeCache<ShapeKey> makeCache(ShapeCache<SlopeSlabShape> cache, BooleanOp joinOp) {
         return ShapeCache.create(map -> {
-            VoxelShape shapeSlopeBottom = cache.get(SlopeSlabShape.BOTTOM_TOP_HALF);
-            VoxelShape shapeSlopeTop = cache.get(SlopeSlabShape.TOP_BOTTOM_HALF);
+            VoxelShape shapeSlopeBottom = cache.get(SlopeSlabShape.TOP_RIGHT_SIDE_UP);
+            VoxelShape shapeSlopeTop = cache.get(SlopeSlabShape.BOTTOM_UPSIDE_DOWN);
 
             VoxelShape shapeBottom = ShapeUtils.orUnoptimized(
                     Shapes.joinUnoptimized(

@@ -7,19 +7,19 @@ import net.minecraft.core.Direction;
 @SuppressWarnings("JavaExistingMethodCanBeUsed")
 public final class SlopeSlabDirs {
     public static final class SlopeSlab {
-        public static HalfTriangleDir getTriDir(Direction dir, boolean topHalf, boolean top, Direction side) {
+        public static HalfTriangleDir getTriDir(Direction dir, boolean top, boolean upsideDown, Direction side) {
             if (side.getAxis() == dir.getClockWise().getAxis()) {
-                Direction longEdge = top ? Direction.UP : Direction.DOWN;
-                return HalfTriangleDir.fromDirections(longEdge, dir, topHalf == top);
+                Direction longEdge = upsideDown ? Direction.UP : Direction.DOWN;
+                return HalfTriangleDir.fromDirections(longEdge, dir, top == upsideDown);
             }
             return HalfTriangleDir.NULL;
         }
 
-        public static HalfDir getHalfDir(Direction dir, boolean topHalf, Direction side) {
+        public static HalfDir getHalfDir(Direction dir, boolean top, Direction side) {
             if (side == dir) {
                 return HalfDir.fromDirections(
                         side,
-                        topHalf ? Direction.UP : Direction.DOWN
+                        top ? Direction.UP : Direction.DOWN
                 );
             }
             return HalfDir.NULL;
@@ -72,11 +72,11 @@ public final class SlopeSlabDirs {
     }
 
     public static final class FlatSlopeSlabCorner {
-        public static HalfTriangleDir getTriDir(Direction dir, boolean topHalf, boolean top, Direction side) {
+        public static HalfTriangleDir getTriDir(Direction dir, boolean top, boolean upsideDown, Direction side) {
             if (side == dir || side == dir.getCounterClockWise()) {
-                Direction longEdge = top ? Direction.UP : Direction.DOWN;
+                Direction longEdge = upsideDown ? Direction.UP : Direction.DOWN;
                 Direction shortEdge = side == dir ? dir.getCounterClockWise() : dir;
-                return HalfTriangleDir.fromDirections(longEdge, shortEdge, topHalf == top);
+                return HalfTriangleDir.fromDirections(longEdge, shortEdge, top == upsideDown);
             }
             return HalfTriangleDir.NULL;
         }
@@ -85,20 +85,20 @@ public final class SlopeSlabDirs {
     }
 
     public static final class FlatInnerSlopeSlabCorner {
-        public static HalfTriangleDir getTriDir(Direction dir, boolean topHalf, boolean top, Direction side) {
+        public static HalfTriangleDir getTriDir(Direction dir, boolean top, boolean upsideDown, Direction side) {
             if (side == dir.getOpposite() || side == dir.getClockWise()) {
-                Direction longEdge = top ? Direction.UP : Direction.DOWN;
+                Direction longEdge = upsideDown ? Direction.UP : Direction.DOWN;
                 Direction shortEdge = side == dir.getOpposite() ? dir.getCounterClockWise() : dir;
-                return HalfTriangleDir.fromDirections(longEdge, shortEdge, topHalf == top);
+                return HalfTriangleDir.fromDirections(longEdge, shortEdge, top == upsideDown);
             }
             return HalfTriangleDir.NULL;
         }
 
-        public static HalfDir getHalfDir(Direction dir, boolean topHalf, Direction side) {
+        public static HalfDir getHalfDir(Direction dir, boolean top, Direction side) {
             if (side == dir || side == dir.getCounterClockWise()) {
                 return HalfDir.fromDirections(
                         side,
-                        topHalf ? Direction.UP : Direction.DOWN
+                        top ? Direction.UP : Direction.DOWN
                 );
             }
             return HalfDir.NULL;

@@ -14,26 +14,26 @@ import org.jspecify.annotations.Nullable;
 
 public class FramedSlopeEdgeSlabGeometry extends Geometry {
     private final Direction dir;
-    private final boolean topHalf;
     private final boolean top;
+    private final boolean upsideDown;
     private final boolean altSlope;
     private final boolean backfaceAligned;
 
     public FramedSlopeEdgeSlabGeometry(GeometryFactory.Context ctx) {
         this.dir = ctx.state().getValue(FramedProperties.FACING_HOR);
-        this.topHalf = ctx.state().getValue(PropertyHolder.TOP_HALF);
         this.top = ctx.state().getValue(FramedProperties.TOP);
+        this.upsideDown = ctx.state().getValue(PropertyHolder.UPSIDE_DOWN);
         this.altSlope = ctx.state().getValue(FramedProperties.ALT_SLOPE);
-        this.backfaceAligned = top == topHalf;
+        this.backfaceAligned = upsideDown == top;
     }
 
     @Override
     public void transformQuad(QuadMapBuilder quadMap, BakedQuad quad, FramedBlockData blockData, @Nullable Object cacheKeyUserData) {
         Direction quadDir = quad.direction();
-        Direction backFace = top ? Direction.UP : Direction.DOWN;
+        Direction backFace = upsideDown ? Direction.UP : Direction.DOWN;
         if (quadDir == dir) {
             QuadModifier.of(quad)
-                    .apply(Modifiers.cut(topHalf ? Direction.DOWN : Direction.UP, .5F))
+                    .apply(Modifiers.cut(top ? Direction.DOWN : Direction.UP, .5F))
                     .export(quadMap, dir);
         } else if (quadDir == backFace) {
             if (!backfaceAligned) {
@@ -58,16 +58,16 @@ public class FramedSlopeEdgeSlabGeometry extends Geometry {
             if (!altSlope) {
                 QuadModifier.of(quad)
                         .apply(Modifiers.cut(backFace.getOpposite(), .5F))
-                        .apply(Modifiers.makeVerticalSlope(top, -45))
+                        .apply(Modifiers.makeVerticalSlope(upsideDown, -45))
                         .apply(Modifiers.offset(dir, 1F))
                         .applyIf(Modifiers.offset(backFace.getOpposite(), .5F), !backfaceAligned)
                         .export(quadMap, null);
             }
         } else {
-            float lenTop = (top ? 1F : 0F) + (backfaceAligned ? 0F : .5F);
-            float lenBot = (top ? 0F : 1F) + (backfaceAligned ? 0F : .5F);
+            float lenTop = (upsideDown ? 1F : 0F) + (backfaceAligned ? 0F : .5F);
+            float lenBot = (upsideDown ? 0F : 1F) + (backfaceAligned ? 0F : .5F);
             QuadModifier.of(quad)
-                    .apply(Modifiers.cut(topHalf ? Direction.DOWN : Direction.UP, .5F))
+                    .apply(Modifiers.cut(top ? Direction.DOWN : Direction.UP, .5F))
                     .apply(Modifiers.cut(dir.getOpposite(), lenTop, lenBot))
                     .export(quadMap, quadDir);
         }

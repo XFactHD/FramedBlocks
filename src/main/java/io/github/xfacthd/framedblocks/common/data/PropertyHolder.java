@@ -25,7 +25,7 @@ public final class PropertyHolder {
     public static final EnumProperty<PillarConnection> PILLAR_CONNECTION = EnumProperty.create("pillar", PillarConnection.class);
 
     public static final BooleanProperty RIGHT = BooleanProperty.create("right");
-    public static final BooleanProperty TOP_HALF = BooleanProperty.create("top_half");
+    public static final BooleanProperty UPSIDE_DOWN = BooleanProperty.create("upside_down");
     public static final BooleanProperty FRONT = BooleanProperty.create("front");
     public static final BooleanProperty HANGING = BooleanProperty.create("hanging");
     public static final BooleanProperty LEATHER = BooleanProperty.create("leather");

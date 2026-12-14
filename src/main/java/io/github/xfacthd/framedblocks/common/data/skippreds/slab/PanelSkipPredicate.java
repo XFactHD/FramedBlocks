@@ -179,10 +179,10 @@ public final class PanelSkipPredicate implements SideSkipPredicate {
             Direction dir, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTopHalf = adjState.getValue(PropertyHolder.TOP_HALF);
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
+        boolean adjUpsideDown = adjState.getValue(PropertyHolder.UPSIDE_DOWN);
 
-        return SlabDirs.Panel.getHalfDir(dir, side).isEqualTo(SlopeEdgeDirs.SlopeEdgeSlab.getHalfDir(adjDir, adjTopHalf, adjTop, side.getOpposite()));
+        return SlabDirs.Panel.getHalfDir(dir, side).isEqualTo(SlopeEdgeDirs.SlopeEdgeSlab.getHalfDir(adjDir, adjTop, adjUpsideDown, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_SLOPE_EDGE_PANEL)

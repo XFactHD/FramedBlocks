@@ -13,9 +13,9 @@ public final class FlatInnerSlopeSlabCornerConnectionPredicate implements Connec
     public boolean canConnectFullEdge(BlockState state, Direction side, @Nullable Direction edge) {
         Direction facing = state.getValue(FramedProperties.FACING_HOR);
         boolean top = state.getValue(FramedProperties.TOP);
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
-        boolean fullEdge = top == topHalf;
-        Direction dirTwo = top ? Direction.UP : Direction.DOWN;
+        boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
+        boolean fullEdge = upsideDown == top;
+        Direction dirTwo = upsideDown ? Direction.UP : Direction.DOWN;
 
         if (fullEdge && side == dirTwo) {
             return true;
@@ -33,13 +33,13 @@ public final class FlatInnerSlopeSlabCornerConnectionPredicate implements Connec
     public boolean canConnectDetailed(BlockState state, Direction side, Direction edge) {
         Direction facing = state.getValue(FramedProperties.FACING_HOR);
         boolean top = state.getValue(FramedProperties.TOP);
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
-        Direction dirTwo = top ? Direction.DOWN : Direction.UP;
+        boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
+        Direction dirTwo = upsideDown ? Direction.DOWN : Direction.UP;
 
         if (side == facing || side == facing.getCounterClockWise()) {
             return !DirUtils.isY(edge);
         }
-        if (top != topHalf && side == dirTwo.getOpposite()) {
+        if (upsideDown != top && side == dirTwo.getOpposite()) {
             return true;
         }
         if (side == facing.getOpposite()) {
@@ -49,7 +49,7 @@ public final class FlatInnerSlopeSlabCornerConnectionPredicate implements Connec
             return edge.getAxis() == facing.getAxis();
         }
         if (side == dirTwo) {
-            if (top == topHalf && (edge == facing || edge == facing.getCounterClockWise())) {
+            if (upsideDown == top && (edge == facing || edge == facing.getCounterClockWise())) {
                 return true;
             }
             return edge == facing.getClockWise() || edge == facing.getOpposite();

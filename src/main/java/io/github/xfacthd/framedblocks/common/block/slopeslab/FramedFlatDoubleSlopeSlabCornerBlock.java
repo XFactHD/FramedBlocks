@@ -32,15 +32,15 @@ import org.jspecify.annotations.Nullable;
 
 public class FramedFlatDoubleSlopeSlabCornerBlock extends FramedDoubleBlock implements SlopeToggleBlock {
     public static final NullCullPredicate NULL_CULL_PREDICATE = new NullCullPredicate(
-            state -> state.getValue(PropertyHolder.TOP_HALF) == state.getValue(FramedProperties.TOP),
-            state -> state.getValue(PropertyHolder.TOP_HALF) != state.getValue(FramedProperties.TOP)
+            state -> state.getValue(PropertyHolder.UPSIDE_DOWN) == state.getValue(FramedProperties.TOP),
+            state -> state.getValue(PropertyHolder.UPSIDE_DOWN) != state.getValue(FramedProperties.TOP)
     );
 
     public FramedFlatDoubleSlopeSlabCornerBlock(Properties props) {
         super(BlockType.FRAMED_FLAT_DOUBLE_SLOPE_SLAB_CORNER, props);
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.TOP, false)
-                .setValue(PropertyHolder.TOP_HALF, false)
+                .setValue(PropertyHolder.UPSIDE_DOWN, false)
                 .setValue(FramedProperties.ALT_SLOPE, true)
         );
     }
@@ -48,16 +48,16 @@ public class FramedFlatDoubleSlopeSlabCornerBlock extends FramedDoubleBlock impl
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FramedProperties.FACING_HOR, FramedProperties.TOP, PropertyHolder.TOP_HALF);
+        builder.add(FramedProperties.FACING_HOR, FramedProperties.TOP, PropertyHolder.UPSIDE_DOWN);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return PlacementStateBuilder.of(this, ctx)
                 .withHalfFacing()
-                .withTop(PropertyHolder.TOP_HALF)
+                .withTop()
                 .withCustom((state, modCtx) ->
-                        state.setValue(FramedProperties.TOP, modCtx.getPlayer() != null && modCtx.getPlayer().isShiftKeyDown())
+                        state.setValue(PropertyHolder.UPSIDE_DOWN, modCtx.getPlayer() != null && modCtx.getPlayer().isShiftKeyDown())
                 )
                 .withWater()
                 .build();
@@ -86,22 +86,22 @@ public class FramedFlatDoubleSlopeSlabCornerBlock extends FramedDoubleBlock impl
     @Override
     public DoubleBlockParts calculateParts(BlockState state) {
         Direction facing = state.getValue(FramedProperties.FACING_HOR);
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
         boolean top = state.getValue(FramedProperties.TOP);
+        boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
         boolean altSlope = state.getValue(FramedProperties.ALT_SLOPE);
 
         return new DoubleBlockParts(
                 FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER.value()
                         .defaultBlockState()
                         .setValue(FramedProperties.FACING_HOR, facing)
-                        .setValue(PropertyHolder.TOP_HALF, topHalf)
                         .setValue(FramedProperties.TOP, top)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, upsideDown)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope),
                 FBContent.BLOCK_FRAMED_FLAT_SLOPE_SLAB_CORNER.value()
                         .defaultBlockState()
                         .setValue(FramedProperties.FACING_HOR, facing.getOpposite())
-                        .setValue(PropertyHolder.TOP_HALF, topHalf)
-                        .setValue(FramedProperties.TOP, !top)
+                        .setValue(FramedProperties.TOP, top)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, !upsideDown)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope)
         );
     }
@@ -118,21 +118,21 @@ public class FramedFlatDoubleSlopeSlabCornerBlock extends FramedDoubleBlock impl
     public CamoGetter calculateCamoGetter(BlockState state, Direction side, @Nullable Direction edge) {
         Direction facing = state.getValue(FramedProperties.FACING_HOR);
         boolean top = state.getValue(FramedProperties.TOP);
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
+        boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
 
-        if (side == Direction.UP && topHalf) {
-            return top ? CamoGetter.FIRST : CamoGetter.SECOND;
-        } else if (side == Direction.DOWN && !topHalf) {
-            return top ? CamoGetter.SECOND : CamoGetter.FIRST;
+        if (side == Direction.UP && top) {
+            return upsideDown ? CamoGetter.FIRST : CamoGetter.SECOND;
+        } else if (side == Direction.DOWN && !top) {
+            return upsideDown ? CamoGetter.SECOND : CamoGetter.FIRST;
         }
 
         if (side == facing || side == facing.getCounterClockWise()) {
-            if ((!topHalf && edge == Direction.DOWN) || (topHalf && edge == Direction.UP)) {
+            if ((!top && edge == Direction.DOWN) || (top && edge == Direction.UP)) {
                 return CamoGetter.FIRST;
             }
         } else if (side == facing.getOpposite() || side == facing.getClockWise()) {
-            if ((!topHalf && edge == Direction.DOWN) || (topHalf && edge == Direction.UP)) {
-                return top == topHalf ? CamoGetter.FIRST : CamoGetter.SECOND;
+            if ((!top && edge == Direction.DOWN) || (top && edge == Direction.UP)) {
+                return upsideDown == top ? CamoGetter.FIRST : CamoGetter.SECOND;
             }
         }
 
@@ -142,11 +142,11 @@ public class FramedFlatDoubleSlopeSlabCornerBlock extends FramedDoubleBlock impl
     @Override
     public SolidityCheck calculateSolidityCheck(BlockState state, Direction side) {
         boolean top = state.getValue(FramedProperties.TOP);
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
-        if (topHalf && side == Direction.UP) {
-            return top ? SolidityCheck.FIRST : SolidityCheck.SECOND;
-        } else if (!topHalf && side == Direction.DOWN) {
-            return top ? SolidityCheck.SECOND : SolidityCheck.FIRST;
+        boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
+        if (top && side == Direction.UP) {
+            return upsideDown ? SolidityCheck.FIRST : SolidityCheck.SECOND;
+        } else if (!top && side == Direction.DOWN) {
+            return upsideDown ? SolidityCheck.SECOND : SolidityCheck.FIRST;
         }
         return SolidityCheck.NONE;
     }

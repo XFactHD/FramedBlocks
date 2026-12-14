@@ -83,14 +83,14 @@ public class FramedFlatInverseDoubleSlopeSlabCornerBlock extends FramedDoubleBlo
                 FBContent.BLOCK_FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER.value()
                         .defaultBlockState()
                         .setValue(FramedProperties.FACING_HOR, facing.getOpposite())
-                        .setValue(PropertyHolder.TOP_HALF, top)
-                        .setValue(FramedProperties.TOP, !top)
+                        .setValue(FramedProperties.TOP, top)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, !top)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope),
                 FBContent.BLOCK_FRAMED_FLAT_SLOPE_SLAB_CORNER.value()
                         .defaultBlockState()
                         .setValue(FramedProperties.FACING_HOR, facing)
-                        .setValue(PropertyHolder.TOP_HALF, !top)
-                        .setValue(FramedProperties.TOP, top)
+                        .setValue(FramedProperties.TOP, !top)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, top)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope)
         );
     }

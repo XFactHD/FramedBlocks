@@ -5,7 +5,6 @@ import io.github.xfacthd.framedblocks.api.block.blockentity.FramedDoubleBlockEnt
 import io.github.xfacthd.framedblocks.api.util.DirUtils;
 import io.github.xfacthd.framedblocks.api.util.MathUtils;
 import io.github.xfacthd.framedblocks.common.FBContent;
-import io.github.xfacthd.framedblocks.common.data.PropertyHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,7 +41,7 @@ public class FramedFlatDoubleSlopeSlabCornerBlockEntity extends FramedDoubleBloc
         }
 
         double y = vec.y();
-        if (getBlockState().getValue(PropertyHolder.TOP_HALF)) {
+        if (getBlockState().getValue(FramedProperties.TOP)) {
             y -= .5;
         }
         if (top) {

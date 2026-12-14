@@ -30,16 +30,16 @@ public final class SlopeEdgeSlabShapes implements ShapeGenerator {
     private static ShapeContainer generateShapes(List<BlockState> states, ShapeCache<SlopeEdgeShapes.ShapeKey> edgeShapes) {
         VoxelShape[] shapes = new VoxelShape[4 * 4];
         for (int i = 0; i < 4; i++) {
-            boolean topHalf = i >> 1 != 0;
-            boolean top = (i & 1) != 0;
+            boolean top = i >> 1 != 0;
+            boolean upsideDown = (i & 1) != 0;
 
-            SlopeType type = top ? SlopeType.TOP : SlopeType.BOTTOM;
-            boolean altType = top != topHalf;
+            SlopeType type = upsideDown ? SlopeType.TOP : SlopeType.BOTTOM;
+            boolean altType = upsideDown != top;
             VoxelShape slopeEdgeShape = edgeShapes.get(new SlopeEdgeShapes.ShapeKey(type, altType));
             if (!altType) {
                 slopeEdgeShape = slopeEdgeShape.move(0, 0, .5);
             }
-            VoxelShape slabEdgeShape = CommonShapes.SLAB_EDGE.get(new CommonShapes.DirBoolKey(Direction.NORTH, topHalf));
+            VoxelShape slabEdgeShape = CommonShapes.SLAB_EDGE.get(new CommonShapes.DirBoolKey(Direction.NORTH, top));
             VoxelShape shape = ShapeUtils.orUnoptimized(slabEdgeShape, slopeEdgeShape);
 
             ShapeUtils.makeHorizontalRotations(shape, Direction.NORTH, shapes, i * 4);
@@ -48,9 +48,9 @@ public final class SlopeEdgeSlabShapes implements ShapeGenerator {
         Map<BlockState, VoxelShape> map = new IdentityHashMap<>();
         for (BlockState state : states) {
             Direction dir = state.getValue(FramedProperties.FACING_HOR);
-            boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
             boolean top = state.getValue(FramedProperties.TOP);
-            int idx = dir.get2DDataValue() | (topHalf ? 0b1000 : 0) | (top ? 0b0100 : 0);
+            boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
+            int idx = dir.get2DDataValue() | (top ? 0b1000 : 0) | (upsideDown ? 0b0100 : 0);
             map.put(state, shapes[idx]);
         }
         return ShapeContainer.of(map);

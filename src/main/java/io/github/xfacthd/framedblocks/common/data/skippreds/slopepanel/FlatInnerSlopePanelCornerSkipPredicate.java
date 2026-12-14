@@ -225,10 +225,10 @@ public final class FlatInnerSlopePanelCornerSkipPredicate implements SideSkipPre
             Direction dir, HorizontalRotation rot, boolean front, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
-        boolean adjTopHalf = adjState.getValue(PropertyHolder.TOP_HALF);
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
+        boolean adjUpsideDown = adjState.getValue(PropertyHolder.UPSIDE_DOWN);
 
-        return SlopePanelDirs.FlatInnerSlopePanelCorner.getHalfDir(dir, rot, front, side).isEqualTo(SlopeEdgeDirs.SlopeEdgeSlab.getHalfDir(adjDir, adjTopHalf, adjTop, side.getOpposite()));
+        return SlopePanelDirs.FlatInnerSlopePanelCorner.getHalfDir(dir, rot, front, side).isEqualTo(SlopeEdgeDirs.SlopeEdgeSlab.getHalfDir(adjDir, adjTop, adjUpsideDown, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_SLOPE_EDGE_PANEL)

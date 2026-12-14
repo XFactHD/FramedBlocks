@@ -354,20 +354,20 @@ public final class SlopeEdgeDirs {
     }
 
     public static final class SlopeEdgeSlab {
-        public static QuarterTriangleDir getTriDir(Direction dir, boolean topHalf, boolean top, Direction side) {
+        public static QuarterTriangleDir getTriDir(Direction dir, boolean top, boolean upsideDown, Direction side) {
             if (side.getAxis() == dir.getClockWise().getAxis()) {
-                Direction backFace = top ? Direction.UP : Direction.DOWN;
-                return QuarterTriangleDir.fromDirections(dir, backFace, top != topHalf);
+                Direction backFace = upsideDown ? Direction.UP : Direction.DOWN;
+                return QuarterTriangleDir.fromDirections(dir, backFace, upsideDown != top);
             }
             return QuarterTriangleDir.NULL;
         }
 
-        public static HalfDir getHalfDir(Direction dir, boolean topHalf, boolean top, Direction side) {
+        public static HalfDir getHalfDir(Direction dir, boolean top, boolean upsideDown, Direction side) {
             if (side == dir) {
-                return HalfDir.fromDirections(side, topHalf ? Direction.UP : Direction.DOWN);
+                return HalfDir.fromDirections(side, top ? Direction.UP : Direction.DOWN);
             }
-            Direction frontFace = top ? Direction.DOWN : Direction.UP;
-            if (side == frontFace && topHalf != top) {
+            Direction frontFace = upsideDown ? Direction.DOWN : Direction.UP;
+            if (side == frontFace && top != upsideDown) {
                 return HalfDir.fromDirections(side, dir);
             }
             return HalfDir.NULL;

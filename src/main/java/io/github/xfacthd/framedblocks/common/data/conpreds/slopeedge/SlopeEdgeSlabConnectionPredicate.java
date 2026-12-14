@@ -12,9 +12,9 @@ public final class SlopeEdgeSlabConnectionPredicate implements ConnectionPredica
     @Override
     public boolean canConnectFullEdge(BlockState state, Direction side, @Nullable Direction edge) {
         Direction dir = state.getValue(FramedProperties.FACING_HOR);
-        boolean top = state.getValue(FramedProperties.TOP);
-        Direction backFace = top ? Direction.UP : Direction.DOWN;
-        boolean backFaceAligned = top == state.getValue(PropertyHolder.TOP_HALF);
+        boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
+        Direction backFace = upsideDown ? Direction.UP : Direction.DOWN;
+        boolean backFaceAligned = upsideDown == state.getValue(FramedProperties.TOP);
 
         if (side == backFace) {
             return backFaceAligned;
@@ -34,9 +34,9 @@ public final class SlopeEdgeSlabConnectionPredicate implements ConnectionPredica
     @Override
     public boolean canConnectDetailed(BlockState state, Direction side, Direction edge) {
         Direction dir = state.getValue(FramedProperties.FACING_HOR);
-        boolean top = state.getValue(FramedProperties.TOP);
-        Direction backFace = top ? Direction.UP : Direction.DOWN;
-        boolean backFaceAligned = top == state.getValue(PropertyHolder.TOP_HALF);
+        boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
+        Direction backFace = upsideDown ? Direction.UP : Direction.DOWN;
+        boolean backFaceAligned = upsideDown == state.getValue(FramedProperties.TOP);
 
         if (side == backFace) {
             return !backFaceAligned;

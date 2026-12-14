@@ -30,23 +30,23 @@ public class FramedSlopeEdgeSlabBlock extends FramedBlock implements SlopeToggle
         super(BlockType.FRAMED_SLOPE_EDGE_SLAB, props);
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.TOP, false)
-                .setValue(PropertyHolder.TOP_HALF, false)
+                .setValue(PropertyHolder.UPSIDE_DOWN, false)
         );
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FramedProperties.FACING_HOR, FramedProperties.TOP, PropertyHolder.TOP_HALF);
+        builder.add(FramedProperties.FACING_HOR, FramedProperties.TOP, PropertyHolder.UPSIDE_DOWN);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         return PlacementStateBuilder.of(this, context)
                 .withTargetOrHorizontalFacing()
-                .withTop(PropertyHolder.TOP_HALF)
+                .withTop()
                 .withCustom((state, modCtx) ->
-                        state.setValue(FramedProperties.TOP, modCtx.getPlayer() != null && modCtx.getPlayer().isShiftKeyDown())
+                        state.setValue(PropertyHolder.UPSIDE_DOWN, modCtx.getPlayer() != null && modCtx.getPlayer().isShiftKeyDown())
                 )
                 .withWater()
                 .build();
@@ -57,8 +57,8 @@ public class FramedSlopeEdgeSlabBlock extends FramedBlock implements SlopeToggle
         return switch (mode) {
             case PRIMARY -> super.rotate(state, direction, mode);
             case SECONDARY -> state.cycle(switch (direction) {
-                case CLOCKWISE -> PropertyHolder.TOP_HALF;
-                case COUNTERCLOCKWISE -> FramedProperties.TOP;
+                case CLOCKWISE -> FramedProperties.TOP;
+                case COUNTERCLOCKWISE -> PropertyHolder.UPSIDE_DOWN;
             });
         };
     }

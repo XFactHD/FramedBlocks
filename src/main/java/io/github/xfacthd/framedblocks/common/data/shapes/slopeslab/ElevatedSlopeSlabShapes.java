@@ -19,23 +19,23 @@ public final class ElevatedSlopeSlabShapes implements ShapeGenerator {
     public static final ElevatedSlopeSlabShapes INSTANCE = new ElevatedSlopeSlabShapes();
     public static final ShapeCache<Boolean> SHAPES = ShapeCache.createIdentity(map -> {
         map.put(Boolean.FALSE, ShapeUtils.orUnoptimized(
-                SlopeSlabShapes.SHAPES.get(SlopeSlabShape.BOTTOM_TOP_HALF),
+                SlopeSlabShapes.SHAPES.get(SlopeSlabShape.TOP_RIGHT_SIDE_UP),
                 Block.box(0, 0, 0, 16, 8, 16)
         ));
 
         map.put(Boolean.TRUE, ShapeUtils.orUnoptimized(
-                SlopeSlabShapes.SHAPES.get(SlopeSlabShape.TOP_BOTTOM_HALF),
+                SlopeSlabShapes.SHAPES.get(SlopeSlabShape.BOTTOM_UPSIDE_DOWN),
                 Block.box(0, 8, 0, 16, 16, 16)
         ));
     });
     public static final ShapeCache<Boolean> OCCLUSION_SHAPES = ShapeCache.createIdentity(map -> {
         map.put(Boolean.FALSE, ShapeUtils.orUnoptimized(
-                SlopeSlabShapes.OCCLUSION_SHAPES.get(SlopeSlabShape.BOTTOM_TOP_HALF),
+                SlopeSlabShapes.OCCLUSION_SHAPES.get(SlopeSlabShape.TOP_RIGHT_SIDE_UP),
                 Block.box(0, 0, 0, 16, 8, 16)
         ));
 
         map.put(Boolean.TRUE, ShapeUtils.orUnoptimized(
-                SlopeSlabShapes.OCCLUSION_SHAPES.get(SlopeSlabShape.TOP_BOTTOM_HALF),
+                SlopeSlabShapes.OCCLUSION_SHAPES.get(SlopeSlabShape.BOTTOM_UPSIDE_DOWN),
                 Block.box(0, 8, 0, 16, 16, 16)
         ));
     });

@@ -69,12 +69,12 @@ public class FramedInverseDoubleSlopeSlabBlock extends FramedDoubleBlock impleme
         BlockState defState = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value().defaultBlockState();
         return new DoubleBlockParts(
                 defState.setValue(FramedProperties.FACING_HOR, facing.getOpposite())
-                        .setValue(PropertyHolder.TOP_HALF, false)
-                        .setValue(FramedProperties.TOP, true)
+                        .setValue(FramedProperties.TOP, false)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, true)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope),
                 defState.setValue(FramedProperties.FACING_HOR, facing)
-                        .setValue(PropertyHolder.TOP_HALF, true)
-                        .setValue(FramedProperties.TOP, false)
+                        .setValue(FramedProperties.TOP, true)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, false)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope)
         );
     }

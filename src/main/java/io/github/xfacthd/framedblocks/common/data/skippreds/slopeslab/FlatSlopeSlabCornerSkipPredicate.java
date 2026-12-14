@@ -21,35 +21,35 @@ public final class FlatSlopeSlabCornerSkipPredicate implements SideSkipPredicate
         if (adjState.getBlock() instanceof IFramedBlock block && block.getBlockType() instanceof BlockType blockType) {
             Direction dir = state.getValue(FramedProperties.FACING_HOR);
             boolean top = state.getValue(FramedProperties.TOP);
-            boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
+            boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
 
             return switch (blockType) {
                 case FRAMED_FLAT_SLOPE_SLAB_CORNER -> testAgainstFlatSlopeSlabCorner(
-                        dir, top, topHalf, adjState, side
+                        dir, top, upsideDown, adjState, side
                 );
                 case FRAMED_SLOPE_SLAB -> testAgainstSlopeSlab(
-                        dir, top, topHalf, adjState, side
+                        dir, top, upsideDown, adjState, side
                 );
                 case FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER -> testAgainstFlatInnerSlopeSlabCorner(
-                        dir, top, topHalf, adjState, side
+                        dir, top, upsideDown, adjState, side
                 );
                 case FRAMED_SMALL_CORNER_SLOPE_PANEL_W -> testAgainstSmallCornerSlopePanelWall(
-                        dir, top, topHalf, adjState, side
+                        dir, top, upsideDown, adjState, side
                 );
                 case FRAMED_LARGE_CORNER_SLOPE_PANEL_W -> testAgainstLargeCornerSlopePanelWall(
-                        dir, top, topHalf, adjState, side
+                        dir, top, upsideDown, adjState, side
                 );
                 case FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL_W -> testAgainstSmallInnerCornerSlopePanelWall(
-                        dir, top, topHalf, adjState, side
+                        dir, top, upsideDown, adjState, side
                 );
                 case FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL_W -> testAgainstLargeInnerCornerSlopePanelWall(
-                        dir, top, topHalf, adjState, side
+                        dir, top, upsideDown, adjState, side
                 );
                 case FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W -> testAgainstSmallPrismCornerSlopePanelWall(
-                        dir, top, topHalf, adjState, side
+                        dir, top, upsideDown, adjState, side
                 );
                 case FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W -> testAgainstLargeInnerPrismCornerSlopePanelWall(
-                        dir, top, topHalf, adjState, side
+                        dir, top, upsideDown, adjState, side
                 );
                 default -> false;
             };
@@ -59,94 +59,94 @@ public final class FlatSlopeSlabCornerSkipPredicate implements SideSkipPredicate
 
     @CullTest.TestTarget(BlockType.FRAMED_FLAT_SLOPE_SLAB_CORNER)
     private static boolean testAgainstFlatSlopeSlabCorner(
-            Direction dir, boolean top, boolean topHalf, BlockState adjState, Direction side
+            Direction dir, boolean top, boolean upsideDown, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
-        boolean adjTopHalf = adjState.getValue(PropertyHolder.TOP_HALF);
+        boolean adjUpsideDown = adjState.getValue(PropertyHolder.UPSIDE_DOWN);
 
-        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, topHalf, side).isEqualTo(SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(adjDir, adjTop, adjTopHalf, side.getOpposite()));
+        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, upsideDown, side).isEqualTo(SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(adjDir, adjTop, adjUpsideDown, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_SLOPE_SLAB)
     private static boolean testAgainstSlopeSlab(
-            Direction dir, boolean top, boolean topHalf, BlockState adjState, Direction side
+            Direction dir, boolean top, boolean upsideDown, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
-        boolean adjTopHalf = adjState.getValue(PropertyHolder.TOP_HALF);
+        boolean adjUpsideDown = adjState.getValue(PropertyHolder.UPSIDE_DOWN);
 
-        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, topHalf, side).isEqualTo(SlopeSlabDirs.SlopeSlab.getTriDir(adjDir, adjTop, adjTopHalf, side.getOpposite()));
+        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, upsideDown, side).isEqualTo(SlopeSlabDirs.SlopeSlab.getTriDir(adjDir, adjTop, adjUpsideDown, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_FLAT_INNER_SLOPE_SLAB_CORNER)
     private static boolean testAgainstFlatInnerSlopeSlabCorner(
-            Direction dir, boolean top, boolean topHalf, BlockState adjState, Direction side
+            Direction dir, boolean top, boolean upsideDown, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         boolean adjTop = adjState.getValue(FramedProperties.TOP);
-        boolean adjTopHalf = adjState.getValue(PropertyHolder.TOP_HALF);
+        boolean adjUpsideDown = adjState.getValue(PropertyHolder.UPSIDE_DOWN);
 
-        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, topHalf, side).isEqualTo(SlopeSlabDirs.FlatInnerSlopeSlabCorner.getTriDir(adjDir, adjTop, adjTopHalf, side.getOpposite()));
+        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, upsideDown, side).isEqualTo(SlopeSlabDirs.FlatInnerSlopeSlabCorner.getTriDir(adjDir, adjTop, adjUpsideDown, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_SMALL_CORNER_SLOPE_PANEL_W)
     private static boolean testAgainstSmallCornerSlopePanelWall(
-            Direction dir, boolean top, boolean topHalf, BlockState adjState, Direction side
+            Direction dir, boolean top, boolean upsideDown, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
-        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, topHalf, side).isEqualTo(SlopePanelCornerDirs.SmallCornerSlopePanelWall.getTriDir(adjDir, adjRot, side.getOpposite()));
+        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, upsideDown, side).isEqualTo(SlopePanelCornerDirs.SmallCornerSlopePanelWall.getTriDir(adjDir, adjRot, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_LARGE_CORNER_SLOPE_PANEL_W)
     private static boolean testAgainstLargeCornerSlopePanelWall(
-            Direction dir, boolean top, boolean topHalf, BlockState adjState, Direction side
+            Direction dir, boolean top, boolean upsideDown, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
-        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, topHalf, side).isEqualTo(SlopePanelCornerDirs.LargeCornerSlopePanelWall.getTriDir(adjDir, adjRot, side.getOpposite()));
+        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, upsideDown, side).isEqualTo(SlopePanelCornerDirs.LargeCornerSlopePanelWall.getTriDir(adjDir, adjRot, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_SMALL_INNER_CORNER_SLOPE_PANEL_W)
     private static boolean testAgainstSmallInnerCornerSlopePanelWall(
-            Direction dir, boolean top, boolean topHalf, BlockState adjState, Direction side
+            Direction dir, boolean top, boolean upsideDown, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
-        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, topHalf, side).isEqualTo(SlopePanelCornerDirs.SmallInnerCornerSlopePanelWall.getTriDir(adjDir, adjRot, side.getOpposite()));
+        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, upsideDown, side).isEqualTo(SlopePanelCornerDirs.SmallInnerCornerSlopePanelWall.getTriDir(adjDir, adjRot, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_LARGE_INNER_CORNER_SLOPE_PANEL_W)
     private static boolean testAgainstLargeInnerCornerSlopePanelWall(
-            Direction dir, boolean top, boolean topHalf, BlockState adjState, Direction side
+            Direction dir, boolean top, boolean upsideDown, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
-        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, topHalf, side).isEqualTo(SlopePanelCornerDirs.LargeInnerCornerSlopePanelWall.getTriDir(adjDir, adjRot, side.getOpposite()));
+        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, upsideDown, side).isEqualTo(SlopePanelCornerDirs.LargeInnerCornerSlopePanelWall.getTriDir(adjDir, adjRot, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_SMALL_PRISM_CORNER_SLOPE_PANEL_W)
     private static boolean testAgainstSmallPrismCornerSlopePanelWall(
-            Direction dir, boolean top, boolean topHalf, BlockState adjState, Direction side
+            Direction dir, boolean top, boolean upsideDown, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
-        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, topHalf, side).isEqualTo(SlopePanelCornerDirs.SmallPrismCornerSlopePanelWall.getSideTriDir(adjDir, adjRot, side.getOpposite()));
+        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, upsideDown, side).isEqualTo(SlopePanelCornerDirs.SmallPrismCornerSlopePanelWall.getSideTriDir(adjDir, adjRot, side.getOpposite()));
     }
 
     @CullTest.TestTarget(BlockType.FRAMED_LARGE_INNER_PRISM_CORNER_SLOPE_PANEL_W)
     private static boolean testAgainstLargeInnerPrismCornerSlopePanelWall(
-            Direction dir, boolean top, boolean topHalf, BlockState adjState, Direction side
+            Direction dir, boolean top, boolean upsideDown, BlockState adjState, Direction side
     ) {
         Direction adjDir = adjState.getValue(FramedProperties.FACING_HOR);
         HorizontalRotation adjRot = adjState.getValue(PropertyHolder.ROTATION);
 
-        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, topHalf, side).isEqualTo(SlopePanelCornerDirs.LargeInnerPrismCornerSlopePanelWall.getSideTriDir(adjDir, adjRot, side.getOpposite()));
+        return SlopeSlabDirs.FlatSlopeSlabCorner.getTriDir(dir, top, upsideDown, side).isEqualTo(SlopePanelCornerDirs.LargeInnerPrismCornerSlopePanelWall.getSideTriDir(adjDir, adjRot, side.getOpposite()));
     }
 }

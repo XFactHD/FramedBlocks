@@ -38,7 +38,7 @@ public class FramedSlopeSlabBlock extends FramedBlock implements SlopeToggleBloc
         super(BlockType.FRAMED_SLOPE_SLAB, props);
         registerDefaultState(defaultBlockState()
                 .setValue(FramedProperties.TOP, false)
-                .setValue(PropertyHolder.TOP_HALF, false)
+                .setValue(PropertyHolder.UPSIDE_DOWN, false)
                 .setValue(FramedProperties.ALT_SLOPE, true)
         );
     }
@@ -46,16 +46,16 @@ public class FramedSlopeSlabBlock extends FramedBlock implements SlopeToggleBloc
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FramedProperties.FACING_HOR, FramedProperties.TOP, PropertyHolder.TOP_HALF);
+        builder.add(FramedProperties.FACING_HOR, FramedProperties.TOP, PropertyHolder.UPSIDE_DOWN);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return PlacementStateBuilder.of(this, ctx)
                 .withTargetOrHorizontalFacing()
-                .withTop(PropertyHolder.TOP_HALF)
+                .withTop()
                 .withCustom((state, modCtx) ->
-                        state.setValue(FramedProperties.TOP, modCtx.getPlayer() != null && modCtx.getPlayer().isShiftKeyDown())
+                        state.setValue(PropertyHolder.UPSIDE_DOWN, modCtx.getPlayer() != null && modCtx.getPlayer().isShiftKeyDown())
                 )
                 .withWater()
                 .build();
@@ -71,8 +71,8 @@ public class FramedSlopeSlabBlock extends FramedBlock implements SlopeToggleBloc
         return switch (mode) {
             case PRIMARY -> state.rotate(direction.toVanillaRotation());
             case SECONDARY -> state.cycle(switch (direction) {
-                case CLOCKWISE -> PropertyHolder.TOP_HALF;
-                case COUNTERCLOCKWISE -> FramedProperties.TOP;
+                case CLOCKWISE -> FramedProperties.TOP;
+                case COUNTERCLOCKWISE -> PropertyHolder.UPSIDE_DOWN;
             });
         };
     }
@@ -110,10 +110,10 @@ public class FramedSlopeSlabBlock extends FramedBlock implements SlopeToggleBloc
     public static StateCycleSpec createStateCycleSpec(Block block) {
         return StateCycleSpec.builder(block)
                 .property(FramedProperties.FACING_HOR, PropertyLabels.FACING)
-                .property(PropertyHolder.TOP_HALF, builder ->
+                .property(FramedProperties.TOP, builder ->
                         builder.printer(PropertyLabels.HALF, ValuePrinters.HALF_BOOL)
                 )
-                .property(FramedProperties.TOP, builder ->
+                .property(PropertyHolder.UPSIDE_DOWN, builder ->
                         builder.printer(PropertyLabels.ORIENTATION, PRINTER_ORIENTATION)
                 )
                 .build();

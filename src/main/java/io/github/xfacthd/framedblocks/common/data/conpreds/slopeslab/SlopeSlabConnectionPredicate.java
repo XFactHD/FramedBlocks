@@ -12,9 +12,9 @@ public final class SlopeSlabConnectionPredicate implements ConnectionPredicate {
     public boolean canConnectFullEdge(BlockState state, Direction side, @Nullable Direction edge) {
         Direction facing = state.getValue(FramedProperties.FACING_HOR);
         boolean top = state.getValue(FramedProperties.TOP);
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
-        Direction dirTwo = topHalf ? Direction.UP : Direction.DOWN;
-        boolean solidFace = top == topHalf;
+        boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
+        Direction dirTwo = top ? Direction.UP : Direction.DOWN;
+        boolean solidFace = upsideDown == top;
 
         if (solidFace && side == dirTwo) {
             return true;
@@ -32,20 +32,20 @@ public final class SlopeSlabConnectionPredicate implements ConnectionPredicate {
     public boolean canConnectDetailed(BlockState state, Direction side, Direction edge) {
         Direction facing = state.getValue(FramedProperties.FACING_HOR);
         boolean top = state.getValue(FramedProperties.TOP);
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
-        Direction dirTwo = top ? Direction.DOWN : Direction.UP;
+        boolean upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN);
+        Direction dirTwo = upsideDown ? Direction.DOWN : Direction.UP;
 
         if (side == facing) {
             return edge.getAxis() == facing.getClockWise().getAxis();
         }
-        if (top != topHalf && side == dirTwo.getOpposite()) {
+        if (upsideDown != top && side == dirTwo.getOpposite()) {
             return true;
         }
         if (side.getAxis() == facing.getClockWise().getAxis()) {
             return edge == facing;
         }
         if (side == facing.getOpposite() || side == dirTwo) {
-            return (top == topHalf ? edge != facing.getOpposite() : edge != facing) && edge != dirTwo.getOpposite();
+            return (upsideDown == top ? edge != facing.getOpposite() : edge != facing) && edge != dirTwo.getOpposite();
         }
         return false;
     }

@@ -33,14 +33,14 @@ import org.jspecify.annotations.Nullable;
 
 public class FramedDoubleSlopeSlabBlock extends FramedDoubleBlock implements SlopeToggleBlock {
     public static final NullCullPredicate NULL_CULL_PREDICATE = new NullCullPredicate(
-            state -> !state.getValue(PropertyHolder.TOP_HALF),
-            state -> state.getValue(PropertyHolder.TOP_HALF)
+            state -> !state.getValue(FramedProperties.TOP),
+            state -> state.getValue(FramedProperties.TOP)
     );
 
     public FramedDoubleSlopeSlabBlock(Properties props) {
         super(BlockType.FRAMED_DOUBLE_SLOPE_SLAB, props);
         registerDefaultState(defaultBlockState()
-                .setValue(PropertyHolder.TOP_HALF, false)
+                .setValue(FramedProperties.TOP, false)
                 .setValue(FramedProperties.ALT_SLOPE, true)
         );
     }
@@ -48,14 +48,14 @@ public class FramedDoubleSlopeSlabBlock extends FramedDoubleBlock implements Slo
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FramedProperties.FACING_HOR, PropertyHolder.TOP_HALF);
+        builder.add(FramedProperties.FACING_HOR, FramedProperties.TOP);
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return PlacementStateBuilder.of(this, ctx)
                 .withTargetOrHorizontalFacing()
-                .withTop(PropertyHolder.TOP_HALF)
+                .withTop()
                 .withWater()
                 .build();
     }
@@ -64,7 +64,7 @@ public class FramedDoubleSlopeSlabBlock extends FramedDoubleBlock implements Slo
     public BlockState rotate(BlockState state, RotationDirection direction, WrenchRotationMode mode) {
         return switch (mode) {
             case PRIMARY -> super.rotate(state, direction, mode);
-            case SECONDARY -> state.cycle(PropertyHolder.TOP_HALF);
+            case SECONDARY -> state.cycle(FramedProperties.TOP);
         };
     }
 
@@ -86,18 +86,18 @@ public class FramedDoubleSlopeSlabBlock extends FramedDoubleBlock implements Slo
     @Override
     public DoubleBlockParts calculateParts(BlockState state) {
         Direction facing = state.getValue(FramedProperties.FACING_HOR);
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
+        boolean topHalf = state.getValue(FramedProperties.TOP);
         boolean altSlope = state.getValue(FramedProperties.ALT_SLOPE);
 
         BlockState defState = FBContent.BLOCK_FRAMED_SLOPE_SLAB.value().defaultBlockState();
         return new DoubleBlockParts(
                 defState.setValue(FramedProperties.FACING_HOR, facing)
-                        .setValue(PropertyHolder.TOP_HALF, topHalf)
-                        .setValue(FramedProperties.TOP, false)
+                        .setValue(FramedProperties.TOP, topHalf)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, false)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope),
                 defState.setValue(FramedProperties.FACING_HOR, facing.getOpposite())
-                        .setValue(PropertyHolder.TOP_HALF, topHalf)
-                        .setValue(FramedProperties.TOP, true)
+                        .setValue(FramedProperties.TOP, topHalf)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, true)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope)
         );
     }
@@ -110,7 +110,7 @@ public class FramedDoubleSlopeSlabBlock extends FramedDoubleBlock implements Slo
     @Override
     public CamoGetter calculateCamoGetter(BlockState state, Direction side, @Nullable Direction edge) {
         Direction facing = state.getValue(FramedProperties.FACING_HOR);
-        boolean top = state.getValue(PropertyHolder.TOP_HALF);
+        boolean top = state.getValue(FramedProperties.TOP);
         Direction dirTwo = top ? Direction.UP : Direction.DOWN;
 
         if ((side == Direction.UP && top) || (side == facing.getOpposite() && edge == dirTwo)) {
@@ -126,7 +126,7 @@ public class FramedDoubleSlopeSlabBlock extends FramedDoubleBlock implements Slo
 
     @Override
     public SolidityCheck calculateSolidityCheck(BlockState state, Direction side) {
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
+        boolean topHalf = state.getValue(FramedProperties.TOP);
         if (topHalf && side == Direction.UP) {
             return SolidityCheck.SECOND;
         } else if (!topHalf && side == Direction.DOWN) {
@@ -149,7 +149,7 @@ public class FramedDoubleSlopeSlabBlock extends FramedDoubleBlock implements Slo
     public StateCycleSpec createStateCycleSpec() {
         return StateCycleSpec.builder(this)
                 .property(FramedProperties.FACING_HOR, PropertyLabels.FACING)
-                .property(PropertyHolder.TOP_HALF, builder ->
+                .property(FramedProperties.TOP, builder ->
                         builder.printer(PropertyLabels.ORIENTATION, FramedSlopeSlabBlock.PRINTER_ORIENTATION)
                 )
                 .build();

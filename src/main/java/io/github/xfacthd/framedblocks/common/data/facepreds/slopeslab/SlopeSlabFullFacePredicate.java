@@ -13,11 +13,11 @@ public final class SlopeSlabFullFacePredicate implements FullFacePredicate {
 
     @Override
     public boolean test(BlockState state, Direction side) {
-        boolean topHalf = state.getValue(PropertyHolder.TOP_HALF);
-        if (state.getValue(FramedProperties.TOP)) {
-            return topHalf && side == Direction.UP;
+        boolean top = state.getValue(FramedProperties.TOP);
+        if (state.getValue(PropertyHolder.UPSIDE_DOWN)) {
+            return top && side == Direction.UP;
         } else {
-            return !topHalf && side == Direction.DOWN;
+            return !top && side == Direction.DOWN;
         }
     }
 }

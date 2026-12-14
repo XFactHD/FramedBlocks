@@ -47,18 +47,18 @@ public final class FlatSlopeSlabCornerShapes implements ShapeGenerator {
         Map<BlockState, VoxelShape> map = new IdentityHashMap<>(states.size());
 
         int maskTop = 0b0100;
-        int maskTopHalf = 0b1000;
+        int maskUpsideDown = 0b1000;
         VoxelShape[] shapes = new VoxelShape[16];
-        ShapeUtils.makeHorizontalRotations(cache.get(SlopeSlabShape.BOTTOM_BOTTOM_HALF), Direction.NORTH, shapes, 0);
-        ShapeUtils.makeHorizontalRotations(cache.get(SlopeSlabShape.BOTTOM_TOP_HALF), Direction.NORTH, shapes, maskTopHalf);
-        ShapeUtils.makeHorizontalRotations(cache.get(SlopeSlabShape.TOP_BOTTOM_HALF), Direction.NORTH, shapes, maskTop);
-        ShapeUtils.makeHorizontalRotations(cache.get(SlopeSlabShape.TOP_TOP_HALF), Direction.NORTH, shapes, maskTop | maskTopHalf);
+        ShapeUtils.makeHorizontalRotations(cache.get(SlopeSlabShape.BOTTOM_RIGHT_SIDE_UP), Direction.NORTH, shapes, 0);
+        ShapeUtils.makeHorizontalRotations(cache.get(SlopeSlabShape.TOP_RIGHT_SIDE_UP), Direction.NORTH, shapes, maskTop);
+        ShapeUtils.makeHorizontalRotations(cache.get(SlopeSlabShape.BOTTOM_UPSIDE_DOWN), Direction.NORTH, shapes, maskUpsideDown);
+        ShapeUtils.makeHorizontalRotations(cache.get(SlopeSlabShape.TOP_UPSIDE_DOWN), Direction.NORTH, shapes, maskTop | maskUpsideDown);
 
         for (BlockState state : states) {
             Direction dir = state.getValue(FramedProperties.FACING_HOR);
             int top = state.getValue(FramedProperties.TOP) ? maskTop : 0;
-            int topHalf = state.getValue(PropertyHolder.TOP_HALF) ? maskTopHalf : 0;
-            int idx = dir.get2DDataValue() | top | topHalf;
+            int upsideDown = state.getValue(PropertyHolder.UPSIDE_DOWN) ? maskUpsideDown : 0;
+            int idx = dir.get2DDataValue() | top | upsideDown;
             map.put(state, shapes[idx]);
         }
 
@@ -67,24 +67,24 @@ public final class FlatSlopeSlabCornerShapes implements ShapeGenerator {
 
     private static ShapeCache<SlopeSlabShape> makeCache(ShapeCache<SlopeSlabShape> cache, BooleanOp joinOp) {
         return ShapeCache.createEnum(SlopeSlabShape.class, map -> {
-            VoxelShape shapeSlopeBottom = cache.get(SlopeSlabShape.BOTTOM_BOTTOM_HALF);
-            VoxelShape shapeSlopeTop = cache.get(SlopeSlabShape.TOP_BOTTOM_HALF);
+            VoxelShape shapeSlopeRightSideUp = cache.get(SlopeSlabShape.BOTTOM_RIGHT_SIDE_UP);
+            VoxelShape shapeSlopeUpsideDown = cache.get(SlopeSlabShape.BOTTOM_UPSIDE_DOWN);
 
-            VoxelShape shapeBottomBottomHalf = Shapes.joinUnoptimized(
-                    shapeSlopeBottom,
-                    ShapeUtils.rotateShapeUnoptimizedAroundY(Direction.NORTH, Direction.WEST, shapeSlopeBottom),
+            VoxelShape shapeBottomRightSideUp = Shapes.joinUnoptimized(
+                    shapeSlopeRightSideUp,
+                    ShapeUtils.rotateShapeUnoptimizedAroundY(Direction.NORTH, Direction.WEST, shapeSlopeRightSideUp),
                     joinOp
             );
-            map.put(SlopeSlabShape.BOTTOM_BOTTOM_HALF, shapeBottomBottomHalf);
-            map.put(SlopeSlabShape.BOTTOM_TOP_HALF, shapeBottomBottomHalf.move(0, .5, 0));
+            map.put(SlopeSlabShape.BOTTOM_RIGHT_SIDE_UP, shapeBottomRightSideUp);
+            map.put(SlopeSlabShape.TOP_RIGHT_SIDE_UP, shapeBottomRightSideUp.move(0, .5, 0));
 
-            VoxelShape shapeTopBottomHalf = Shapes.joinUnoptimized(
-                    shapeSlopeTop,
-                    ShapeUtils.rotateShapeUnoptimizedAroundY(Direction.NORTH, Direction.WEST, shapeSlopeTop),
+            VoxelShape shapeBottomUpsideDown = Shapes.joinUnoptimized(
+                    shapeSlopeUpsideDown,
+                    ShapeUtils.rotateShapeUnoptimizedAroundY(Direction.NORTH, Direction.WEST, shapeSlopeUpsideDown),
                     joinOp
             );
-            map.put(SlopeSlabShape.TOP_BOTTOM_HALF, shapeTopBottomHalf);
-            map.put(SlopeSlabShape.TOP_TOP_HALF, shapeTopBottomHalf.move(0, .5, 0));
+            map.put(SlopeSlabShape.BOTTOM_UPSIDE_DOWN, shapeBottomUpsideDown);
+            map.put(SlopeSlabShape.TOP_UPSIDE_DOWN, shapeBottomUpsideDown.move(0, .5, 0));
         });
     }
 }

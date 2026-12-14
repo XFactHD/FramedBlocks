@@ -89,8 +89,8 @@ public class FramedElevatedDoubleSlopeSlabBlock extends FramedDoubleBlock implem
                         .setValue(FramedProperties.ALT_SLOPE, altSlope),
                 FBContent.BLOCK_FRAMED_SLOPE_SLAB.value().defaultBlockState()
                         .setValue(FramedProperties.FACING_HOR, facing.getOpposite())
-                        .setValue(PropertyHolder.TOP_HALF, !top)
                         .setValue(FramedProperties.TOP, !top)
+                        .setValue(PropertyHolder.UPSIDE_DOWN, !top)
                         .setValue(FramedProperties.ALT_SLOPE, altSlope)
         );
     }

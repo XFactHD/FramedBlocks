@@ -29,15 +29,15 @@ public final class FlatInverseDoubleSlopeSlabCornerShapes implements ShapeGenera
         Map<BlockState, VoxelShape> map = new IdentityHashMap<>(states.size());
 
         VoxelShape shapeBot = ShapeUtils.orUnoptimized(
-                cache.get(SlopeSlabShape.BOTTOM_TOP_HALF),
+                cache.get(SlopeSlabShape.TOP_RIGHT_SIDE_UP),
                 ShapeUtils.rotateShapeUnoptimizedAroundY(
-                        Direction.NORTH, Direction.SOUTH, innerCache.get(SlopeSlabShape.TOP_BOTTOM_HALF)
+                        Direction.NORTH, Direction.SOUTH, innerCache.get(SlopeSlabShape.BOTTOM_UPSIDE_DOWN)
                 )
         );
         VoxelShape shapeTop = ShapeUtils.orUnoptimized(
-                cache.get(SlopeSlabShape.TOP_BOTTOM_HALF),
+                cache.get(SlopeSlabShape.BOTTOM_UPSIDE_DOWN),
                 ShapeUtils.rotateShapeUnoptimizedAroundY(
-                        Direction.NORTH, Direction.SOUTH, innerCache.get(SlopeSlabShape.BOTTOM_TOP_HALF)
+                        Direction.NORTH, Direction.SOUTH, innerCache.get(SlopeSlabShape.TOP_RIGHT_SIDE_UP)
                 )
         );
 
