@@ -36,8 +36,8 @@ public final class FramedSignScreen extends AbstractSignEditScreen {
     });
 
     private final SignBlock signBlock;
-    private final int signTopY;
-    private final int signBottomY;
+    private final int signOffY;
+    private final int signHeight;
     private final float signScale;
     private final int textYOffset;
     private final int textSpacing;
@@ -46,16 +46,16 @@ public final class FramedSignScreen extends AbstractSignEditScreen {
             FramedSignBlockEntity sign,
             SignTextSlot textSlot,
             Component title,
-            int signTopY,
-            int signBottomY,
+            int signOffY,
+            int signHeight,
             float signScale,
             int textYOffset,
             int textSpacing
     ) {
         super(sign, textSlot, Minecraft.getInstance().isTextFilteringEnabled(), title);
         this.signBlock = (SignBlock) sign.getBlockState().getBlock();
-        this.signTopY = signTopY;
-        this.signBottomY = signBottomY;
+        this.signOffY = signOffY;
+        this.signHeight = signHeight;
         this.signScale = signScale;
         this.textYOffset = textYOffset;
         this.textSpacing = textSpacing;
@@ -66,10 +66,13 @@ public final class FramedSignScreen extends AbstractSignEditScreen {
         int centerX = width / 2;
         int x0 = centerX - 48;
         int x1 = centerX + 48;
+        int centerY = height / 2;
+        int y0 = centerY - signOffY;
+        int y1 = centerY + (signHeight - signOffY);
         float yRot = Mth.positiveModulo(signBlock.getYRotationDegrees(sign.getBlockState()), 360F);
         BlockPictureInPictureRenderer.RenderConfig transform = TRANSFORMS[(int) (yRot * 16 / 360)];
         graphics.submitPictureInPictureRenderState(BlockPictureInPictureRenderer.RenderState.create(
-                (FramedSignBlockEntity) sign, transform, x0, signTopY, x1, signBottomY, signScale, graphics.peekScissorStack()
+                (FramedSignBlockEntity) sign, transform, x0, y0, x1, y1, signScale, graphics.peekScissorStack()
         ));
     }
 
@@ -83,19 +86,19 @@ public final class FramedSignScreen extends AbstractSignEditScreen {
         return textSpacing;
     }
 
-    private static FramedSignScreen normal(FramedSignBlockEntity sign, SignTextSlot textSlot, int signTopY, int signBottomY) {
-        return new FramedSignScreen(sign, textSlot, TITLE_NORMAL, signTopY, signBottomY, 62.5F * 1.5F, SignEditScreen.TEXT_Y_OFFSET, SignEditScreen.TEXT_SPACING);
+    private static FramedSignScreen normal(FramedSignBlockEntity sign, SignTextSlot textSlot, int signOffY, int signHeight) {
+        return new FramedSignScreen(sign, textSlot, TITLE_NORMAL, signOffY, signHeight, 62.5F * 1.5F, SignEditScreen.TEXT_Y_OFFSET, SignEditScreen.TEXT_SPACING);
     }
 
     public static FramedSignScreen standing(FramedSignBlockEntity sign, SignTextSlot textSlot) {
-        return normal(sign, textSlot, 121, 225);
+        return normal(sign, textSlot, 50, 104);
     }
 
     public static FramedSignScreen wall(FramedSignBlockEntity sign, SignTextSlot textSlot) {
-        return normal(sign, textSlot, 105, 179);
+        return normal(sign, textSlot, 58, 58);
     }
 
     public static FramedSignScreen hanging(FramedSignBlockEntity sign, SignTextSlot textSlot) {
-        return new FramedSignScreen(sign, textSlot, TITLE_HANGING, 92, 170, 62.5F * 1.15F, HangingSignEditScreen.TEXT_Y_OFFSET, HangingSignEditScreen.TEXT_SPACING);
+        return new FramedSignScreen(sign, textSlot, TITLE_HANGING, 80, 82, 62.5F * 1.15F, HangingSignEditScreen.TEXT_Y_OFFSET, HangingSignEditScreen.TEXT_SPACING);
     }
 }
