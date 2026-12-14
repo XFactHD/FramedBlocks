@@ -98,7 +98,6 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
                 .instrument(NoteBlockInstrument.BASS)
                 .strength(2F)
                 .sound(BlockSoundSets.WOOD)
-                //.emissiveRendering(FramedBlockInternals::isEmissiveRendering) // FIXME: this predicate needs to have level context reintroduced
                 .isViewBlocking(FramedBlockInternals::isViewBlocking)
                 .isSuffocating(FramedBlockInternals::isSuffocating);
 
@@ -197,6 +196,12 @@ public interface IFramedBlock extends EntityBlock, IBlockExtension {
         }
         AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
         return lightManager != null ? lightManager.getLightAt(pos) : 0;
+    }
+
+    @Override
+    default boolean isEmissiveRendering(BlockState state, BlockGetter level, BlockPos pos) {
+        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
+        return fbData != null && fbData.isCamoEmissive();
     }
 
     /// Append the dynamic drops (camos, modifiers, etc.) of this block to the given loot param builder.

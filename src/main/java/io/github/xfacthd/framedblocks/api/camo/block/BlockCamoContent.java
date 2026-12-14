@@ -86,9 +86,9 @@ public final class BlockCamoContent extends CamoContent<BlockCamoContent> implem
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public boolean isEmissive() {
-        // TODO: undo when level-awareness is reintroduced
-        return state.emissiveRendering(/*EmptyBlockGetter.INSTANCE, BlockPos.ZERO*/);
+        return state.emissiveRendering();
     }
 
     @Override

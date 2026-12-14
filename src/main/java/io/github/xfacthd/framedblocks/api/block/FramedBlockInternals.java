@@ -10,11 +10,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 final class FramedBlockInternals {
-    static boolean isEmissiveRendering(@SuppressWarnings("unused") BlockState state, BlockGetter level, BlockPos pos) {
-        AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
-        return fbData != null && fbData.isCamoEmissive();
-    }
-
     static boolean isViewBlocking(BlockState state, BlockGetter level, BlockPos pos, @SuppressWarnings("unused") AABB nearPlaneBox) {
         AbstractFramedBlockData fbData = level.getModelData(pos).get(AbstractFramedBlockData.PROPERTY);
         TriState viewBlocking;
