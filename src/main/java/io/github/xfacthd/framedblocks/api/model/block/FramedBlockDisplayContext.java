@@ -32,12 +32,12 @@ public final class FramedBlockDisplayContext extends BlockDisplayContext impleme
     }
 
     @Override
-    public BlockPos pos() {
+    public BlockPos blockPos() {
         return pos;
     }
 
     @Override
-    public BlockState state() {
+    public BlockState blockState() {
         return state;
     }
 

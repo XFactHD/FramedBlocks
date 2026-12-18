@@ -59,7 +59,7 @@ public final class QuadOutlineDebugRenderer implements BlockDebugRenderer<IFrame
         }
 
         List<BlockStateModelPart> srcParts = new ObjectArrayList<>();
-        renderData.model.collectParts(renderData, renderData.pos, renderData.state, RANDOM, srcParts);
+        renderData.model.collectParts(renderData, renderData.blockPos, renderData.blockState, RANDOM, srcParts);
         List<Line> lines = new ArrayList<>();
         for (BlockStateModelPart part : srcParts) {
             for (Direction side : DIRECTIONS) {
@@ -96,8 +96,8 @@ public final class QuadOutlineDebugRenderer implements BlockDebugRenderer<IFrame
     }
 
     private record QuadOutlineRenderState(
-            BlockState state,
-            BlockPos pos,
+            BlockState blockState,
+            BlockPos blockPos,
             ModelData modelData,
             BlockStateModel model,
             boolean sneak

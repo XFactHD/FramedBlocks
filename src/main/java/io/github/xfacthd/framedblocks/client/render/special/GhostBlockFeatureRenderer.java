@@ -63,12 +63,12 @@ public final class GhostBlockFeatureRenderer implements FeatureRenderer<GhostBlo
             pose.set(submit.pose);
 
             GhostBlockRenderer.GhostRenderState renderState = submit.renderState;
-            BlockState state = renderState.state();
+            BlockState state = renderState.blockState();
             BlockStateModel model = context.blockStateModelSet().get(state);
             BlockQuadOutput output = (_, _, _, quad, instance) ->
                     builder.putBakedQuad(pose, quad, instance);
 
-            blockRenderer.tesselateBlock(output, 0, 0, 0, renderState, renderState.pos(), state, model, 0);
+            blockRenderer.tesselateBlock(output, 0, 0, 0, renderState, renderState.blockPos(), state, model, 0);
         }
 
         groups.add(new Group(config, draw));

@@ -200,7 +200,7 @@ public final class GhostBlockRenderer {
     }
 
     private static void submitGhostBlock(SubmitNodeCollector submitNodeCollector, PoseStack poseStack, GhostRenderState renderState, Vec3 cameraPos) {
-        Vec3 offset = Vec3.atLowerCornerOf(renderState.pos).subtract(cameraPos);
+        Vec3 offset = Vec3.atLowerCornerOf(renderState.blockPos).subtract(cameraPos);
 
         poseStack.pushPose();
         Vector3fc renderOffset = renderState.offset;
@@ -245,8 +245,8 @@ public final class GhostBlockRenderer {
 
     record GhostRenderState(
             ClientLevel realLevel,
-            BlockPos pos,
-            BlockState state,
+            BlockPos blockPos,
+            BlockState blockState,
             Vector3fc offset,
             ModelData modelData
     ) implements DelegatingBlockRenderFakeLevel { }

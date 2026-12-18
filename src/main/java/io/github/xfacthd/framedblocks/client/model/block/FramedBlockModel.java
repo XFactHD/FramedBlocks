@@ -32,7 +32,7 @@ public final class FramedBlockModel implements BlockModel {
         BlockPos pos;
         if (context instanceof FramedBlockDisplayContext ctx) {
             level = ctx;
-            pos = ctx.pos();
+            pos = ctx.blockPos();
         } else {
             level = BlockAndTintGetter.EMPTY;
             pos = BlockPos.ZERO;

@@ -70,7 +70,7 @@ public final class QuadWindingDebugRenderer implements BlockDebugRenderer<IFrame
         boolean sneak = renderData.sneak;
         Vector3f vertNorm = new Vector3f();
         List<BlockStateModelPart> srcParts = new ObjectArrayList<>();
-        renderData.model.collectParts(renderData, renderData.pos, renderData.state, RANDOM, srcParts);
+        renderData.model.collectParts(renderData, renderData.blockPos, renderData.blockState, RANDOM, srcParts);
         for (BlockStateModelPart part : srcParts) {
             for (Direction side : DIRECTIONS) {
                 for (BakedQuad quad : part.getQuads(side)) {
@@ -139,8 +139,8 @@ public final class QuadWindingDebugRenderer implements BlockDebugRenderer<IFrame
     }
 
     private record QuadWindingRenderState(
-            BlockState state,
-            BlockPos pos,
+            BlockState blockState,
+            BlockPos blockPos,
             ModelData modelData,
             BlockStateModel model,
             Vec3 eyePos,

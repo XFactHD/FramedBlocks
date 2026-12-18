@@ -142,12 +142,12 @@ public final class FramedBannerFlagModel {
         }
 
         @Override
-        public BlockPos pos() {
+        public BlockPos blockPos() {
             return posTop;
         }
 
         @Override
-        public BlockState state() {
+        public BlockState blockState() {
             return state;
         }
 

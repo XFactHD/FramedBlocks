@@ -27,7 +27,7 @@ public non-sealed interface DelegatingBlockRenderFakeLevel extends BlockRenderFa
 
     @Override
     default int getBlockTint(BlockPos pos, ColorResolver resolver) {
-        if (pos.equals(pos())) {
+        if (pos.equals(blockPos())) {
             return realLevel().getBlockTint(pos, resolver);
         }
         return -1;
