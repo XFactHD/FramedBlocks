@@ -67,7 +67,7 @@ public final class AppliedEnergisticsCompat {
 
     static final class GuardedAccess {
         private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FramedConstants.MOD_ID);
-        private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, FramedConstants.MOD_ID);
+        private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, FramedConstants.MOD_ID);
         private static final DeferredDataComponentTypeRegister DATA_COMPONENTS = DeferredDataComponentTypeRegister.create(FramedConstants.MOD_ID);
 
         static final Holder<Item> ITEM_FRAMING_SAW_PATTERN = ITEMS.registerItem(SAW_PATTERN_ID.getPath(), props ->
