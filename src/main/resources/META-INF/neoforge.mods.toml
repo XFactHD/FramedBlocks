@@ -97,3 +97,18 @@ license="LGPL v3"
     versionRange="[${additionalplacements_version},)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.framedblocks]]
+    modId="ftbultimine"
+    type="optional"
+    versionRange="[${ftb_ultimine_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.framedblocks]]
+    modId="framed_blocks_ultimine"
+    type="incompatible"
+    reason="FramedBlocks has built-in FTB Ultimine integration"
+    versionRange="*"
+    ordering="NONE"
+    side="BOTH"

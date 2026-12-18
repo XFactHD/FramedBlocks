@@ -27,6 +27,7 @@ public final class CamoContainerFactories {
     private static final List<FactoryPredicatePair> APPLICATION_PREDICATES = new ArrayList<>();
     private static final Map<Item, Set<CamoContainerFactory<?>>> REMOVAL_ITEMS = new Reference2ObjectOpenHashMap<>();
     private static final Map<CamoContainerFactory<?>, List<Predicate<ItemStack>>> REMOVAL_PREDICATES = new Reference2ObjectOpenHashMap<>();
+    private static final List<Predicate<ItemStack>> FLAT_REMOVAL_PREDICATES = new ArrayList<>();
 
     public static void registerCamoFactories() {
         FramedRegistries.CAMO_CONTAINER_FACTORIES.forEach(factory ->
@@ -57,6 +58,10 @@ public final class CamoContainerFactories {
                 printMissing(builder, "removal", removable);
             }
             throw new IllegalStateException(builder.toString());
+        }
+
+        for (List<Predicate<ItemStack>> list : REMOVAL_PREDICATES.values()) {
+            FLAT_REMOVAL_PREDICATES.addAll(list);
         }
     }
 
@@ -98,6 +103,30 @@ public final class CamoContainerFactories {
                 if (predicate.test(stack)) {
                     return true;
                 }
+            }
+        }
+        return false;
+    }
+
+    public static boolean isCamoApplicator(ItemStack stack) {
+        if (APPLICATION_ITEMS.containsKey(stack.getItem())) {
+            return true;
+        }
+        for (FactoryPredicatePair pair : APPLICATION_PREDICATES) {
+            if (pair.predicate.test(stack)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean isCamoRemover(ItemStack stack) {
+        if (REMOVAL_ITEMS.containsKey(stack.getItem())) {
+            return true;
+        }
+        for (Predicate<ItemStack> predicate : FLAT_REMOVAL_PREDICATES) {
+            if (predicate.test(stack)) {
+                return true;
             }
         }
         return false;

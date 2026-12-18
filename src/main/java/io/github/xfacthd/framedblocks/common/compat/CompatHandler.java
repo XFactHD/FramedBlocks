@@ -9,6 +9,7 @@ import io.github.xfacthd.framedblocks.common.compat.create.CreateCompat;
 import io.github.xfacthd.framedblocks.common.compat.diagonalblocks.DiagonalBlocksCompat;
 import io.github.xfacthd.framedblocks.common.compat.jei.JeiCompat;
 import io.github.xfacthd.framedblocks.common.compat.searchables.SearchablesCompat;
+import io.github.xfacthd.framedblocks.common.compat.ultimine.UltimineCompat;
 import net.neoforged.bus.api.IEventBus;
 
 public final class CompatHandler {
@@ -21,6 +22,7 @@ public final class CompatHandler {
         DiagonalBlocksCompat.init(modBus);
         JeiCompat.init();
         SearchablesCompat.init();
+        UltimineCompat.init();
     }
 
     public static void commonSetup() {

@@ -193,6 +193,17 @@ repositories {
             includeGroup('fuzs.diagonalblocks')
         }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'FTB Maven'
+                url = 'https://maven.ftb.dev/releases'
+            }
+        }
+        filter {
+            includeGroup('dev.ftb.mods')
+        }
+    }
 }
 
 // Sets up a dependency configuration called 'localRuntime'.
@@ -242,6 +253,10 @@ dependencies {
 
     compileOnly("curse.maven:additionalplacements-674852:${additionalplacements_coord}")
     //localRuntime("curse.maven:additionalplacements-674852:${additionalplacements_coord}")
+
+    compileOnly("dev.ftb.mods:ftb-ultimine:${ftb_ultimine_version}")
+    compileOnly("dev.ftb.mods:ftb-ultimine-neoforge:${ftb_ultimine_version}")
+    //localRuntime("dev.ftb.mods:ftb-ultimine-neoforge:${ftb_ultimine_version}")
 }
 
 tasks.withType(ProcessResources).configureEach {
@@ -260,7 +275,8 @@ tasks.withType(ProcessResources).configureEach {
             ae2_version: ae2_version,
             jade_version: jade_version,
             searchables_version: searchables_version,
-            additionalplacements_version: additionalplacements_version
+            additionalplacements_version: additionalplacements_version,
+            ftb_ultimine_version: ftb_ultimine_version
     ]
     inputs.properties replaceProperties
 
