@@ -21,6 +21,7 @@ import io.github.xfacthd.framedblocks.common.data.cullupdate.CullingUpdateTracke
 import io.github.xfacthd.framedblocks.common.data.dynreg.DynamicRegistrySetup;
 import io.github.xfacthd.framedblocks.common.data.facepreds.FullFacePredicates;
 import io.github.xfacthd.framedblocks.common.data.overlaypreds.BlockOverlayPredicates;
+import io.github.xfacthd.framedblocks.common.data.shapes.ShapeGenerators;
 import io.github.xfacthd.framedblocks.common.data.shapes.ShapeReloader;
 import io.github.xfacthd.framedblocks.common.data.skippreds.SideSkipPredicates;
 import io.github.xfacthd.framedblocks.common.item.FramedBlueprintItem;
@@ -71,6 +72,7 @@ public final class FramedBlocks {
             NeoForge.EVENT_BUS.addListener(FramedBlocks::onAddDebugReloadListener);
         }
 
+        ShapeGenerators.GENERATORS.initialize();
         FullFacePredicates.PREDICATES.initialize();
         SideSkipPredicates.PREDICATES.initialize();
         ConnectionPredicates.PREDICATES.initialize();
