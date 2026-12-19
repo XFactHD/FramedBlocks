@@ -1,5 +1,6 @@
 package io.github.xfacthd.framedblocks.common.util;
 
+import com.google.common.base.Stopwatch;
 import com.mojang.logging.LogUtils;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.data.BlockType;
@@ -30,6 +31,7 @@ public abstract class BlockTypeMap<T> {
     }
 
     public final void initialize() {
+        Stopwatch stopwatch = Stopwatch.createStarted();
         if (setDefault != null) {
             for (BlockType type : TYPES) {
                 if (setDefault.test(type)) {
@@ -41,6 +43,8 @@ public abstract class BlockTypeMap<T> {
         if (!Utils.PRODUCTION) {
             check();
         }
+        stopwatch.stop();
+        LOGGER.debug("BlockTypeMap '{}' took {} to initialize", getClass().getSimpleName(), stopwatch);
     }
 
     protected abstract void fill();
@@ -51,12 +55,12 @@ public abstract class BlockTypeMap<T> {
             if (values[i] == null) {
                 missing++;
                 LOGGER.error(
-                        "Type '{}' missing mapping in '{}'", TYPES[i], getClass().getSimpleName()
+                        "Type '{}' missing mapping in BlockTypeMap '{}'", TYPES[i], getClass().getSimpleName()
                 );
             }
         }
         if (missing > 0) {
-            LOGGER.error("Found {} missing mappings in '{}'", missing, getClass().getSimpleName());
+            LOGGER.error("Found {} missing mappings in BlockTypeMap '{}'", missing, getClass().getSimpleName());
         }
     }
 
