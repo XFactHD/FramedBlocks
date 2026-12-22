@@ -11,7 +11,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.Mirror;
@@ -23,7 +22,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.function.IntFunction;
 
 public enum NullableDirection implements StringRepresentable, Printable {
     NONE(null),
@@ -34,9 +32,8 @@ public enum NullableDirection implements StringRepresentable, Printable {
     WEST(Direction.WEST),
     EAST(Direction.EAST);
 
-    private static final IntFunction<NullableDirection> BY_ID = ByIdMap.continuous(NullableDirection::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
     public static final Codec<NullableDirection> CODEC = StringRepresentable.fromEnum(NullableDirection::values);
-    public static final StreamCodec<ByteBuf, NullableDirection> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, NullableDirection::ordinal);
+    public static final StreamCodec<ByteBuf, NullableDirection> STREAM_CODEC = ByteBufCodecs.enumCodec(NullableDirection.class, NullableDirection::ordinal);
     public static final List<NullableDirection> CYCLE_ORDER = Util.make(() -> {
         List<NullableDirection> values = new ArrayList<>(List.of(values()));
         values.sort(Comparator.comparingInt(dir -> dir == NONE ? 0 : ValueOrders.FACING.indexOf(dir.toDirection()) + 1));

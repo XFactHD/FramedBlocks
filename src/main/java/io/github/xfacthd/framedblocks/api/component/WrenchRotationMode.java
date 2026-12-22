@@ -7,13 +7,11 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.TriState;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Locale;
-import java.util.function.IntFunction;
 
 /// Specifies the rotation mode of a Framed Wrench.
 public enum WrenchRotationMode implements StringRepresentable {
@@ -25,8 +23,7 @@ public enum WrenchRotationMode implements StringRepresentable {
     ;
 
     public static final Codec<WrenchRotationMode> CODEC = StringRepresentable.fromEnum(WrenchRotationMode::values);
-    private static final IntFunction<WrenchRotationMode> BY_ID = ByIdMap.continuous(WrenchRotationMode::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
-    public static final StreamCodec<ByteBuf, WrenchRotationMode> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, WrenchRotationMode::ordinal);
+    public static final StreamCodec<ByteBuf, WrenchRotationMode> STREAM_CODEC = ByteBufCodecs.enumCodec(WrenchRotationMode.class, WrenchRotationMode::ordinal);
 
     private final String name = toString().toLowerCase(Locale.ROOT);
     private final Component translatedName = I18nUtils.translate("desc", "framed_wrench.mode." + name);

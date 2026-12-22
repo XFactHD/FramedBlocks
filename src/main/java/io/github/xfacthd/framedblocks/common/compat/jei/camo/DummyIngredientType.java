@@ -4,12 +4,10 @@ import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.Locale;
-import java.util.function.IntFunction;
 
 public enum DummyIngredientType implements StringRepresentable {
     EMPTY,
@@ -18,10 +16,8 @@ public enum DummyIngredientType implements StringRepresentable {
     EMPTY_DOUBLE_FRAMES,
     ;
 
-    private static final DummyIngredientType[] TYPES = values();
-    private static final IntFunction<DummyIngredientType> BY_ID = ByIdMap.continuous(DummyIngredientType::ordinal, TYPES, ByIdMap.OutOfBoundsStrategy.ZERO);
     public static final Codec<DummyIngredientType> CODEC = StringRepresentable.fromEnum(DummyIngredientType::values);
-    public static final StreamCodec<ByteBuf, DummyIngredientType> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, DummyIngredientType::ordinal);
+    public static final StreamCodec<ByteBuf, DummyIngredientType> STREAM_CODEC = ByteBufCodecs.enumCodec(DummyIngredientType.class, DummyIngredientType::ordinal);
 
     private final String name = toString().toLowerCase(Locale.ROOT);
 

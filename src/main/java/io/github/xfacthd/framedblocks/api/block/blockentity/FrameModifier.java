@@ -23,7 +23,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
-import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -73,8 +72,7 @@ public enum FrameModifier implements StringRepresentable {
 
     static final FrameModifier[] MODIFIERS = values();
     public static final int COUNT = MODIFIERS.length;
-    private static final IntFunction<FrameModifier> BY_ID = ByIdMap.continuous(FrameModifier::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
-    public static final StreamCodec<ByteBuf, FrameModifier> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, FrameModifier::ordinal);
+    public static final StreamCodec<ByteBuf, FrameModifier> STREAM_CODEC = ByteBufCodecs.enumCodec(FrameModifier.class, FrameModifier::ordinal, ByIdMap.OutOfBoundsStrategy.WRAP);
 
     private final String name = toString().toLowerCase(Locale.ROOT);
     private final FlagGetter flagGetter;

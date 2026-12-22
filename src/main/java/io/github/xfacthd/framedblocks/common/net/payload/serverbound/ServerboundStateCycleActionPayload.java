@@ -10,8 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ByIdMap;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.IntFunction;
-
 public record ServerboundStateCycleActionPayload(Action action) implements CustomPacketPayload {
     public static final Type<ServerboundStateCycleActionPayload> TYPE = Utils.payloadType("toggle_state_cycle");
     public static final StreamCodec<ByteBuf, ServerboundStateCycleActionPayload> STREAM_CODEC = Action.STREAM_CODEC
@@ -45,7 +43,6 @@ public record ServerboundStateCycleActionPayload(Action action) implements Custo
         CYCLE_BACKWARD,
         ;
 
-        private static final IntFunction<Action> BY_ID = ByIdMap.continuous(Action::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
-        private static final StreamCodec<ByteBuf, Action> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, Action::ordinal);
+        private static final StreamCodec<ByteBuf, Action> STREAM_CODEC = ByteBufCodecs.enumCodec(Action.class, Action::ordinal, ByIdMap.OutOfBoundsStrategy.WRAP);
     }
 }
