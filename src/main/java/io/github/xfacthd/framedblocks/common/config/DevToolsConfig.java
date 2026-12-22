@@ -66,24 +66,15 @@ public final class DevToolsConfig {
             ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
             CONNECTION_DEBUG_VALUE = builder
-                    .comment(
-                            "Enable debug renderer for testing ConnectionPredicates.",
-                            "BlockEntities from add-ons must be registered to the renderer via AttachDebugRenderersEvent."
-                    )
+                    .comment("Enable debug renderer for testing ConnectionPredicates.")
                     .translation(translate(KEY_CONNECTION_DEBUG))
                     .define(KEY_CONNECTION_DEBUG, false);
             QUAD_WINDING_DEBUG_VALUE = builder
-                    .comment(
-                            "Enable quad-winding debug renderer to check for issues with quad winding on transformed quads.",
-                            "BlockEntities from add-ons must be registered to the renderer via AttachDebugRenderersEvent."
-                    )
+                    .comment("Enable quad-winding debug renderer to check for issues with quad winding on transformed quads.")
                     .translation(translate(KEY_QUAD_WINDING_DEBUG))
                     .define(KEY_QUAD_WINDING_DEBUG, false);
             QUAD_OUTLINE_DEBUG_VALUE = builder
-                    .comment(
-                            "Enable quad-outline debug renderer to check for issues with quad bounds on transformed quads.",
-                            "BlockEntities from add-ons must be registered to the renderer via AttachDebugRenderersEvent."
-                    )
+                    .comment("Enable quad-outline debug renderer to check for issues with quad bounds on transformed quads.")
                     .translation(translate(KEY_QUAD_OUTLINE_DEBUG))
                     .define(KEY_QUAD_OUTLINE_DEBUG, false);
             STATE_MERGER_DEBUG_VALUE = builder
