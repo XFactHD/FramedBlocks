@@ -3,7 +3,6 @@ package io.github.xfacthd.framedblocks.api.camo;
 import com.google.common.base.Preconditions;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
-import io.github.xfacthd.framedblocks.api.FramedBlocksAPI;
 import io.github.xfacthd.framedblocks.api.camo.empty.EmptyCamoContainer;
 import io.github.xfacthd.framedblocks.api.internal.InternalAPI;
 import io.github.xfacthd.framedblocks.api.util.network.ValidatingDecoder;
@@ -35,7 +34,7 @@ import java.util.Optional;
 /// Various helpers for interacting with camo containers, hiding ugly casts.
 public final class CamoContainerHelper {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final Registry<CamoContainerFactory<?>> REGISTRY = FramedBlocksAPI.INSTANCE.getCamoContainerFactoryRegistry();
+    private static final Registry<CamoContainerFactory<?>> REGISTRY = InternalAPI.INSTANCE.getCamoContainerRegistry();
     /// Type-dispatched codec for (de)serializing arbitrary camos.
     public static final Codec<CamoContainer<?, ?>> CODEC = REGISTRY.byNameCodec()
             .dispatch(CamoContainer::getFactory, CamoContainerFactory::codec);

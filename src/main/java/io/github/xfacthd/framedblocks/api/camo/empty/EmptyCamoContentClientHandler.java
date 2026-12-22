@@ -1,6 +1,5 @@
 package io.github.xfacthd.framedblocks.api.camo.empty;
 
-import io.github.xfacthd.framedblocks.api.FramedBlocksAPI;
 import io.github.xfacthd.framedblocks.api.camo.CamoContentClientHandler;
 import io.github.xfacthd.framedblocks.api.model.util.ModelUtils;
 import it.unimi.dsi.fastutil.ints.IntList;
@@ -20,12 +19,12 @@ final class EmptyCamoContentClientHandler extends CamoContentClientHandler<Empty
 
     @Override
     public BlockStateModel getOrCreateModel(EmptyCamoContent camo) {
-        return ModelUtils.getModel(FramedBlocksAPI.INSTANCE.getDefaultModelState());
+        return ModelUtils.getModel(FramedConstants.Objects.FRAMED_CUBE.value().defaultBlockState());
     }
 
     @Override
     public Particle createParticle(ClientLevel level, double x, double y, double z, double sx, double sy, double sz, BlockPos pos, EmptyCamoContent camo, int tintColor) {
-        BlockState state = FramedBlocksAPI.INSTANCE.getDefaultModelState();
+        BlockState state = FramedConstants.Objects.FRAMED_CUBE.value().defaultBlockState();
         return new TerrainParticle(level, x, y, z, 0.0D, 0.0D, 0.0D, state, pos);
     }
 

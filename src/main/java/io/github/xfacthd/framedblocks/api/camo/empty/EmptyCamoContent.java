@@ -1,8 +1,8 @@
 package io.github.xfacthd.framedblocks.api.camo.empty;
 
-import io.github.xfacthd.framedblocks.api.FramedBlocksAPI;
 import io.github.xfacthd.framedblocks.api.camo.CamoContentClientHandler;
 import io.github.xfacthd.framedblocks.api.camo.CamoContent;
+import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.MutableComponent;
@@ -35,7 +35,7 @@ public final class EmptyCamoContent extends CamoContent<EmptyCamoContent> {
     @Override
     @SuppressWarnings("deprecation")
     public float getExplosionResistance(BlockGetter level, BlockPos pos, Explosion explosion) {
-        return FramedBlocksAPI.INSTANCE.getDefaultModelState().getBlock().getExplosionResistance();
+        return FramedConstants.Objects.FRAMED_CUBE.value().getExplosionResistance();
     }
 
     @Override
@@ -76,7 +76,7 @@ public final class EmptyCamoContent extends CamoContent<EmptyCamoContent> {
     @Override
     @SuppressWarnings("deprecation")
     public Optional<ResourceKey<BlockSoundSet>> getSounds() {
-        return FramedBlocksAPI.INSTANCE.getDefaultModelState().getSounds();
+        return FramedConstants.Objects.FRAMED_CUBE.value().defaultBlockState().getSounds();
     }
 
     @Override

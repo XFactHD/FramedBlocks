@@ -13,6 +13,7 @@ import io.github.xfacthd.framedblocks.api.shapes.ShapeCache;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -31,6 +32,8 @@ import java.util.SequencedMap;
 @ApiStatus.Internal
 public interface InternalAPI {
     InternalAPI INSTANCE = Utils.loadService(InternalAPI.class);
+
+    Registry<CamoContainerFactory<?>> getCamoContainerRegistry();
 
     @Nullable CamoContainerFactory<?> findCamoFactory(ItemStack stack);
 

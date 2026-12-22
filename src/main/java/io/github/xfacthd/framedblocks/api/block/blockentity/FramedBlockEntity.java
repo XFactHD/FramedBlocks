@@ -1,7 +1,6 @@
 package io.github.xfacthd.framedblocks.api.block.blockentity;
 
 import com.mojang.logging.LogUtils;
-import io.github.xfacthd.framedblocks.api.FramedBlocksAPI;
 import io.github.xfacthd.framedblocks.api.block.FramedProperties;
 import io.github.xfacthd.framedblocks.api.block.IBlockType;
 import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
@@ -15,6 +14,7 @@ import io.github.xfacthd.framedblocks.api.camo.CamoList;
 import io.github.xfacthd.framedblocks.api.camo.applicator.CamoApplicator;
 import io.github.xfacthd.framedblocks.api.camo.empty.EmptyCamoContainer;
 import io.github.xfacthd.framedblocks.api.component.FrameConfig;
+import io.github.xfacthd.framedblocks.api.internal.InternalAPI;
 import io.github.xfacthd.framedblocks.api.util.ConfigView;
 import io.github.xfacthd.framedblocks.api.util.FramedConstants;
 import io.github.xfacthd.framedblocks.api.util.Utils;
@@ -1003,7 +1003,7 @@ public non-sealed class FramedBlockEntity extends BlockEntity implements IFramed
                     "Framed Block of type \"{}\" at position {} contains an invalid camo of type \"{}\" containing \"{}\", removing camo! This might be caused by a config or tag change!",
                     BuiltInRegistries.BLOCK.getKey(getBlockState().getBlock()),
                     worldPosition,
-                    FramedBlocksAPI.INSTANCE.getCamoContainerFactoryRegistry().getKey(camo.getFactory()),
+                    InternalAPI.INSTANCE.getCamoContainerRegistry().getKey(camo.getFactory()),
                     camo.getContent().getCamoId()
             );
             return EmptyCamoContainer.EMPTY;

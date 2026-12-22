@@ -16,6 +16,7 @@ import io.github.xfacthd.framedblocks.api.shapes.ShapeCache;
 import io.github.xfacthd.framedblocks.api.util.Utils;
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipe;
 import io.github.xfacthd.framedblocks.common.crafting.saw.FramingSawRecipeAdditive;
+import io.github.xfacthd.framedblocks.common.data.FramedRegistries;
 import io.github.xfacthd.framedblocks.common.data.appearance.AppearanceHelper;
 import io.github.xfacthd.framedblocks.common.data.attachment.PlacementStateCycleStorage;
 import io.github.xfacthd.framedblocks.common.data.camo.CamoContainerFactories;
@@ -27,6 +28,7 @@ import io.github.xfacthd.framedblocks.common.item.block.placement.MultiBlockStat
 import io.github.xfacthd.framedblocks.common.item.block.placement.SingleBlockStateCycleSpec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -44,6 +46,11 @@ import java.util.Map;
 import java.util.SequencedMap;
 
 public final class InternalApiImpl implements InternalAPI {
+    @Override
+    public Registry<CamoContainerFactory<?>> getCamoContainerRegistry() {
+        return FramedRegistries.CAMO_CONTAINER_FACTORIES;
+    }
+
     @Override
     public @Nullable CamoContainerFactory<?> findCamoFactory(ItemStack stack) {
         return CamoContainerFactories.findCamoFactory(stack);
