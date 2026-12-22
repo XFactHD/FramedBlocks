@@ -44,7 +44,7 @@ public final class ShapeReloader implements ResourceManagerReloadListener {
             CACHES.forEach(ShapeCache::reload);
             LOOKUPS.forEach(ReloadableShapeLookup::reload);
         } catch (Throwable t) {
-            LogUtils.getLogger().error("Encountered an error while reloading shapes", t);
+            LOGGER.error("Encountered an error while reloading shapes", t);
             return false;
         }
         watch.stop();
