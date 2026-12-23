@@ -50,7 +50,7 @@ public final class KeyMappings {
 
         if (isKeyPressed(UPDATE_CULLING)) {
             HitResult hit = Minecraft.getInstance().hitResult;
-            if (hit instanceof BlockHitResult blockHit && level.getBlockEntity(blockHit.getBlockPos()) instanceof IFramedBlockEntity be) {
+            if (hit instanceof BlockHitResult blockHit && blockHit.getType() != HitResult.Type.MISS && level.getBlockEntity(blockHit.getBlockPos()) instanceof IFramedBlockEntity be) {
                 try {
                     be.updateCulling(true, true);
                 } catch (Throwable throwable) {

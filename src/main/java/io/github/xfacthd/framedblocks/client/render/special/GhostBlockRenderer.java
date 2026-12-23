@@ -88,7 +88,7 @@ public final class GhostBlockRenderer {
         if (player.isSpectator()) {
             return;
         }
-        if (!(minecraft.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) {
+        if (!(minecraft.hitResult instanceof BlockHitResult hit) || hit.getType() == HitResult.Type.MISS) {
             return;
         }
 

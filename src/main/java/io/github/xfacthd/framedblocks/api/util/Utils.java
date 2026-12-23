@@ -247,7 +247,7 @@ public final class Utils {
     /// @param hitResult The hit result to format
     /// @return the text representation of the hit result
     public static String formatHitResult(@Nullable HitResult hitResult) {
-        if (hitResult == null) {
+        if (hitResult == null || hitResult.getType() == HitResult.Type.MISS) {
             return "~~NULL~~";
         }
 

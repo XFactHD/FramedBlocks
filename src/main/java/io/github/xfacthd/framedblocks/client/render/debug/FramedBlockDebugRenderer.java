@@ -28,7 +28,7 @@ public final class FramedBlockDebugRenderer {
     @SuppressWarnings("unchecked")
     private static void onExtractRenderState(ExtractLevelRenderStateEvent event) {
         HitResult hit = Minecraft.getInstance().hitResult;
-        if (!(hit instanceof BlockHitResult blockHit)) {
+        if (!(hit instanceof BlockHitResult blockHit) || blockHit.getType() == HitResult.Type.MISS) {
             return;
         }
 

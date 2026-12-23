@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -134,7 +135,7 @@ public class FramedItemFrameRenderer implements BlockEntityRenderer<FramedItemFr
         if (Minecraft.getInstance().gui.hud.isHidden() || !stack.has(DataComponents.CUSTOM_NAME)) {
             return;
         }
-        if (!(Minecraft.getInstance().hitResult instanceof BlockHitResult hitResult)) {
+        if (!(Minecraft.getInstance().hitResult instanceof BlockHitResult hitResult) || hitResult.getType() == HitResult.Type.MISS) {
             return;
         }
         if (!blockEntity.getBlockPos().equals(hitResult.getBlockPos())) {

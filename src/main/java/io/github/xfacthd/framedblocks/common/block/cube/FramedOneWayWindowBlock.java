@@ -72,7 +72,7 @@ public class FramedOneWayWindowBlock extends FramedBlock {
                     level.setBlockAndUpdate(pos, state.setValue(PropertyHolder.NULLABLE_FACE, NullableDirection.NONE));
                 } else {
                     HitResult hit = player.pick(10D, 0, false);
-                    if (!(hit instanceof BlockHitResult blockHit)) {
+                    if (!(hit instanceof BlockHitResult blockHit) || blockHit.getType() == HitResult.Type.MISS) {
                         return false;
                     }
 

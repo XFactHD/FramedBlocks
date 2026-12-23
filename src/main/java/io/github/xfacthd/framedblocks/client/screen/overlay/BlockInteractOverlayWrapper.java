@@ -137,7 +137,7 @@ final class BlockInteractOverlayWrapper {
 
     private static BlockInteractOverlay.@Nullable Target getTargettedBlock(Player player) {
         HitResult hit = Minecraft.getInstance().hitResult;
-        if (hit instanceof BlockHitResult blockHit) {
+        if (hit instanceof BlockHitResult blockHit && blockHit.getType() != HitResult.Type.MISS) {
             Level level = player.level();
             BlockPos pos = blockHit.getBlockPos();
             return new BlockInteractOverlay.Target(level, pos, level.getBlockState(pos), blockHit.getDirection(), player);

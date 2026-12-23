@@ -52,7 +52,7 @@ public class FramedCollapsibleBlockEntity extends FramedBlockEntity implements C
 
     public void handleDeform(Player player) {
         HitResult hit = player.pick(10D, 1F, false);
-        if (!(hit instanceof BlockHitResult blockHit)) {
+        if (!(hit instanceof BlockHitResult blockHit) || blockHit.getType() == HitResult.Type.MISS) {
             return;
         }
 

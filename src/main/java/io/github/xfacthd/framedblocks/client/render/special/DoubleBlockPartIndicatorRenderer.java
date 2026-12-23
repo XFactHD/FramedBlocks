@@ -45,7 +45,7 @@ public final class DoubleBlockPartIndicatorRenderer {
         }
 
         HitResult hit = Minecraft.getInstance().hitResult;
-        if (!(hit instanceof BlockHitResult blockHit)) {
+        if (!(hit instanceof BlockHitResult blockHit) || blockHit.getType() == HitResult.Type.MISS) {
             return;
         }
 
