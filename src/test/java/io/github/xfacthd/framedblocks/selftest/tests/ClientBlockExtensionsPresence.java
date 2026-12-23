@@ -13,7 +13,7 @@ public final class ClientBlockExtensionsPresence {
 
         blocks.forEach(block -> {
             if (!(IClientBlockExtensions.of(block) instanceof FramedClientBlockExtensions)) {
-                reporter.warn("Block '{}' does not provide FramedBlockClientExtensions", block);
+                reporter.warn("Block '{}' does not provide FramedClientBlockExtensions", block);
             }
         });
 

@@ -1,6 +1,7 @@
 package io.github.xfacthd.framedblocks.common.util;
 
 import com.mojang.serialization.DataResult;
+import io.github.xfacthd.framedblocks.api.block.IFramedBlock;
 import io.github.xfacthd.framedblocks.common.FBContent;
 import io.github.xfacthd.framedblocks.common.menu.slot.SlotFactory;
 import net.minecraft.core.Direction;
@@ -13,6 +14,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.neoforged.neoforge.common.util.Lazy;
@@ -27,6 +29,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public final class FramedUtils {
     private static final Lazy<Set<Item>> RAIL_ITEMS = Lazy.of(() -> {
@@ -170,6 +173,15 @@ public final class FramedUtils {
             }
             throw new IllegalArgumentException(messagePrefix + value);
         };
+    }
+
+    public static String printMergedState(BlockState state) {
+        Set<Property<?>> excludedProperties = ((IFramedBlock) state.getBlock()).getStateMerger().getHandledProperties();
+        String properties = state.getValues()
+                .filter(value -> !excludedProperties.contains(value.property()))
+                .map(Property.Value::toString)
+                .collect(Collectors.joining(","));
+        return "[" + properties + "]";
     }
 
     private FramedUtils() { }

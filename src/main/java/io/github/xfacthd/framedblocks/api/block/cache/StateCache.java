@@ -10,7 +10,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.VisibleForTesting;
 import org.jspecify.annotations.Nullable;
 
 /// Cache for constant metadata related to a specific [BlockState].
@@ -106,11 +105,6 @@ public class StateCache {
         this.edgeOverlay = EdgeOverlayMask.NEVER;
     }
 
-    /// {@return whether this block has any full face (i.e. a face covering the entire surface at the block volume's outer perimeter)}
-    public final boolean hasAnyFullFace() {
-        return fullFace != 0;
-    }
-
     /// {@return whether the given side is a full face (i.e. a face covering the entire surface at the block volume's outer perimeter)}
     ///
     /// @param side The side to check against
@@ -148,13 +142,6 @@ public class StateCache {
     /// @return whether a "detailed" connection is possible
     public final boolean canConnectDetailed(Direction side, Direction edge) {
         return conDetailed != 0 && (conDetailed & getSideEdgeMask(side, edge)) != 0;
-    }
-
-    /// {@return whether this block has any edges with support for "detailed" connections}
-    @VisibleForTesting
-    @ApiStatus.Internal
-    public final boolean hasAnyDetailedConnections() {
-        return conDetailed != 0;
     }
 
     /// {@return whether this block supports the {@linkplain BlockOverlay#solidTexture solid texture} of a {@link BlockOverlay} on the given face}

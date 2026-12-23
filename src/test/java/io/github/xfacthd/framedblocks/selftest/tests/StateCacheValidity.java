@@ -1,6 +1,5 @@
 package io.github.xfacthd.framedblocks.selftest.tests;
 
-import com.mojang.datafixers.util.Pair;
 import io.github.xfacthd.framedblocks.api.block.cache.DoubleBlockStateCache;
 import io.github.xfacthd.framedblocks.api.block.cache.StateCache;
 import io.github.xfacthd.framedblocks.api.block.doubleblock.DoubleBlockParts;
@@ -9,7 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.StateDefinition;
 
-import java.util.Arrays;
 import java.util.List;
 
 public final class StateCacheValidity {
@@ -24,18 +22,6 @@ public final class StateCacheValidity {
                 .map(StateDefinition::getPossibleStates)
                 .flatMap(List::stream).forEach(state -> {
                     StateCache cache = state.framedblocks$getCache();
-
-                    boolean anyFullFace = Arrays.stream(DIRECTIONS).anyMatch(cache::isFullFace);
-                    if (anyFullFace != cache.hasAnyFullFace()) {
-                        reporter.warn("StateCache of BlockState '{}' has inconsistency on 'anyFullFace' flag", state);
-                    }
-
-                    boolean anyDetailedCon = Arrays.stream(DIRECTIONS)
-                            .flatMap(dir -> Arrays.stream(DIRECTIONS).map(edge -> Pair.of(dir, edge)))
-                            .anyMatch(pair -> cache.canConnectDetailed(pair.getFirst(), pair.getSecond()));
-                    if (anyDetailedCon != cache.hasAnyDetailedConnections()) {
-                        reporter.warn("StateCache of BlockState '{}' has inconsistency on 'anyFullFace' flag", state);
-                    }
 
                     if (cache instanceof DoubleBlockStateCache doubleCache) {
                         if (doubleCache.getTopInteractionMode() == null) {
