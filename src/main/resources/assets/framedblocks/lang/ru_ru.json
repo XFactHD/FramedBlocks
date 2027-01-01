@@ -405,7 +405,7 @@
   "tooltip.framedblocks.one_way_window.face.west": "Запад",
   "tooltip.framedblocks.one_way_window.face_abbr.down": "В",
   "tooltip.framedblocks.one_way_window.face_abbr.east": "В",
-  "tooltip.framedblocks.one_way_window.face_abbr.none": "-",
+  "tooltip.framedblocks.one_way_window.face_abbr.none": "—",
   "tooltip.framedblocks.one_way_window.face_abbr.north": "С",
   "tooltip.framedblocks.one_way_window.face_abbr.south": "Ю",
   "tooltip.framedblocks.one_way_window.face_abbr.up": "Вв",
@@ -430,5 +430,9 @@
   "tooltip.framedblocks.y_slope.horizontal": "горизонтальную",
   "tooltip.framedblocks.y_slope.side": "правую",
   "tooltip.framedblocks.y_slope.toggle": "Ударьте рамным ключом, чтобы переключиться на %s грани",
-  "tooltip.framedblocks.y_slope.vertical": "вертикальную"
+  "tooltip.framedblocks.y_slope.vertical": "вертикальную",
+  "item.framedblocks.framed_axe": "Подставной топор",
+  "config.framedblocks.client.showCamoCraftingInJei": "Рецепты применения камуфляжа в JEI",
+  "desc.framedblocks.framed_axe.retain_camo": "Обрамленные блоки, сломанные этим топором, сохраняют свое камуфляж вместо того, чтобы сбрасывать его отдельно.",
+  "label.framedblocks.jade.camo.details_prefix": " %s"
 }
